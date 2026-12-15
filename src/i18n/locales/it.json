@@ -741,6 +741,10 @@
       "friends": {
         "title": "Amici",
         "description": "Richieste di amicizia e i tuoi amici"
+      },
+      "vip": {
+        "title": "Liste VIP",
+        "description": "Profili e liste di attrezzatura di professionisti dell’outdoor"
       }
     },
     "block": {
@@ -909,5 +913,149 @@
     },
     "failed": "Non ha funzionato. Riprova.",
     "rowHint": "Apre la conversazione. Tieni premuto per altre opzioni."
+  },
+  "offers": {
+    "title": "Offerte",
+    "intro": "Offerte di prezzo personali dei negozi per articoli della tua lista dei desideri.",
+    "showAll": "Mostra scadute e rifiutate",
+    "unknownMerchant": "Negozio",
+    "unknownProduct": "Articolo",
+    "rowHint": "Apre l’offerta",
+    "discount": "{{amount}}% di sconto",
+    "accept": "Accetta l’offerta",
+    "status": {
+      "pending": "Nuova",
+      "viewed": "Vista",
+      "accepted": "Accettata",
+      "declined": "Rifiutata",
+      "expired": "Scaduta",
+      "converted": "Acquistata"
+    },
+    "expiry": {
+      "expired": "Scaduta",
+      "soon": "Scade presto",
+      "days": "ancora {{amount}} g",
+      "hours": "ancora {{amount}} h"
+    },
+    "empty": {
+      "title": "Ancora nessuna offerta",
+      "message": "Quando un negozio ti invia un’offerta di prezzo per qualcosa della tua lista dei desideri, la trovi qui.",
+      "messageAll": "Non ci sono ancora offerte."
+    },
+    "error": {
+      "title": "Impossibile caricare le offerte",
+      "message": "Controlla la connessione e riprova."
+    },
+    "detail": {
+      "title": "Offerta",
+      "from": "Da {{merchant}}",
+      "offerPrice": "Prezzo dell’offerta",
+      "regularPrice": "Prezzo normale",
+      "validUntil": "Valida fino al {{date}} ({{left}})",
+      "message": "Messaggio del negozio",
+      "acceptedNote": "Hai accettato questa offerta. {{merchant}} può vedere la tua risposta.",
+      "declinedNote": "Hai rifiutato questa offerta.",
+      "expiredNote": "Questa offerta è scaduta.",
+      "notFound": {
+        "title": "Offerta non trovata",
+        "message": "Potrebbe essere stata ritirata o appartenere a un altro account."
+      }
+    },
+    "decline": {
+      "action": "Rifiuta",
+      "title": "Rifiutare questa offerta?",
+      "message": "L’azione non si può annullare.",
+      "confirm": "Rifiuta offerta"
+    },
+    "respond": {
+      "notPossible": "Non è più possibile rispondere a questa offerta. Forse è scaduta.",
+      "failed": "Non ha funzionato. Riprova."
+    },
+    "report": {
+      "action": "Segnala offerta",
+      "title": "Segnala questa offerta",
+      "message": "Cosa non va?",
+      "done": "Grazie. Esamineremo l’offerta.",
+      "failed": "Non è stato possibile inviare la segnalazione. Riprova.",
+      "reasons": {
+        "spam": "Spam o indesiderata",
+        "misleading": "Informazioni ingannevoli",
+        "inappropriate": "Contenuto inappropriato",
+        "other": "Altro"
+      }
+    },
+    "block": {
+      "action": "Blocca {{merchant}}",
+      "title": "Bloccare {{merchant}}?",
+      "message": "Non riceverai più offerte da questo negozio. Puoi togliere il blocco in Offerte.",
+      "confirm": "Blocca negozio",
+      "failed": "Non è stato possibile bloccare il negozio. Riprova."
+    },
+    "blocked": {
+      "row": "Negozi bloccati",
+      "title": "Negozi bloccati",
+      "since": "Bloccato il {{date}}",
+      "unblock": "Sblocca",
+      "failed": "Non è stato possibile togliere il blocco. Riprova.",
+      "empty": {
+        "title": "Nessun negozio bloccato",
+        "message": "I negozi che blocchi da un’offerta compaiono qui."
+      }
+    }
+  },
+  "vip": {
+    "title": "Liste VIP",
+    "intro": "Liste di attrezzatura e consigli di professionisti e creator dell’outdoor.",
+    "searchPlaceholder": "Cerca VIP",
+    "featured": "In evidenza",
+    "verified": "Verificato",
+    "followers": "Follower: {{items}}",
+    "rowHint": "Apre il profilo",
+    "openLinkHint": "Si apre nel browser",
+    "error": {
+      "title": "Impossibile caricare i profili VIP",
+      "message": "Controlla la connessione e riprova."
+    },
+    "noResults": {
+      "title": "Nessun VIP trovato",
+      "message": "Prova con un altro termine di ricerca."
+    },
+    "empty": {
+      "title": "Ancora nessun profilo VIP",
+      "message": "Presto qui compariranno professionisti selezionati dell’outdoor."
+    },
+    "follow": {
+      "action": "Segui",
+      "following": "Segui già",
+      "failed": "Non ha funzionato. Riprova."
+    },
+    "social": {
+      "website": "Sito web",
+      "youtube": "YouTube",
+      "instagram": "Instagram",
+      "twitter": "X (Twitter)"
+    },
+    "profile": {
+      "notFound": {
+        "title": "Profilo non trovato",
+        "message": "Forse è stato rimosso."
+      },
+      "curated": "Il profilo di {{name}} è curato dalla community di Gearshack.",
+      "links": "Sul web",
+      "videos": "Video in evidenza",
+      "video": "Video su YouTube",
+      "loadouts": "Liste di attrezzatura",
+      "noLoadouts": "Ancora nessuna lista.",
+      "loadoutHint": "Apre la lista"
+    },
+    "loadout": {
+      "notFound": "Lista non trovata",
+      "source": "Fonte",
+      "viewOriginal": "Vedi l’originale",
+      "noItems": "Questa lista non mostra ancora i suoi elementi.",
+      "copy": "Copia nelle mie liste",
+      "copyName": "{{name}} (copia)",
+      "copyFailed": "Non è stato possibile copiare la lista. Riprova."
+    }
   }
 }

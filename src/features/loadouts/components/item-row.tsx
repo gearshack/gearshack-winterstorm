@@ -16,7 +16,8 @@ export interface ItemRowProps {
   item: WeightEntry;
   weightUnit: WeightDisplayUnit;
   locale: string;
-  onPress: (item: WeightEntry) => void;
+  /** Ohne `onPress` ist die Zeile reine Anzeige (z. B. in einer fremden VIP-Packliste): kein Knopf, kein Hinweis. */
+  onPress?: (item: WeightEntry) => void;
 }
 
 function ItemRowBase({ item, weightUnit, locale, onPress }: ItemRowProps) {
@@ -37,13 +38,15 @@ function ItemRowBase({ item, weightUnit, locale, onPress }: ItemRowProps) {
   return (
     <Pressable
       testID={`loadout-item-${entry.id}`}
-      accessibilityRole="button"
+      accessibilityRole={onPress ? 'button' : undefined}
+      accessible
       accessibilityLabel={[name, item.brand, entry.quantity > 1 ? `×${entry.quantity}` : null, total, ...flags.map((flag) => flag.label)].filter(Boolean).join(', ')}
-      accessibilityHint={t('loadouts.item.openHint')}
-      onPress={() => onPress(item)}
+      accessibilityHint={onPress ? t('loadouts.item.openHint') : undefined}
+      disabled={!onPress}
+      onPress={onPress ? () => onPress(item) : undefined}
       style={({ pressed }) => [
         styles.row,
-        { backgroundColor: pressed ? palette.surfaceMuted : palette.surface, borderColor: palette.border },
+        { backgroundColor: pressed && onPress ? palette.surfaceMuted : palette.surface, borderColor: palette.border },
       ]}>
       <Thumbnail uri={item.imageUri} size={48} fallbackIcon="gear" />
       <View style={styles.text}>

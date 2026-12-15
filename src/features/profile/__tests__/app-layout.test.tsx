@@ -69,6 +69,14 @@ describe('(app)/_layout', () => {
     expect(mockRealtime).toHaveBeenCalledWith(true);
   });
 
+  it('zeigt den Community-Tab auch, wenn nur der VIP-Bereich offen ist', async () => {
+    mockProfile = profile();
+    mockFlags = { community: false, messaging: false, vip_area: true };
+    await renderScreen(<AppTabsLayout />);
+    expect(screen.getByTestId('tab-community')).toHaveTextContent('visible');
+    expect(mockRealtime).toHaveBeenCalledWith(false);
+  });
+
   it('versteckt Zähler und Echtzeit, solange Nachrichten aus sind', async () => {
     mockProfile = profile();
     mockUnread = 9;
@@ -77,7 +85,7 @@ describe('(app)/_layout', () => {
     expect(mockRealtime).toHaveBeenCalledWith(false);
   });
 
-  it('versteckt den Community-Tab, wenn weder Community noch Nachrichten offen sind', async () => {
+  it('versteckt den Community-Tab, wenn weder Community noch Nachrichten noch VIP offen sind', async () => {
     mockProfile = profile();
     mockFlags = {};
     await renderScreen(<AppTabsLayout />);

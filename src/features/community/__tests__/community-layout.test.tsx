@@ -67,9 +67,9 @@ describe('CommunityLayout', () => {
 });
 
 describe('CommunityLayout: Tab-Schalter', () => {
-  it('lässt mehrere Schalter zu: Community oder Nachrichten öffnet den Tab', async () => {
+  it('lässt mehrere Schalter zu: Community, Nachrichten oder VIP-Bereich öffnet den Tab', async () => {
     await renderScreen(<CommunityLayout />);
-    expect(mockFlagKeys[0]).toEqual(['community', 'messaging']);
+    expect(mockFlagKeys[0]).toEqual(['community', 'messaging', 'vip_area']);
   });
 });
 
@@ -126,6 +126,22 @@ describe('CommunityHubScreen', () => {
     await renderScreen(<CommunityHubScreen />);
     expect(mockUseFriendRequests).toHaveBeenLastCalledWith(false);
     expect(screen.queryByTestId('community-section-friends')).toBeNull();
+  });
+
+  it('zeigt den VIP-Bereich nur, wenn sein Schalter an ist, und öffnet ihn', async () => {
+    mockFlags = { vip_area: true, community_bulletin: false };
+    await renderScreen(<CommunityHubScreen />);
+    expect(screen.getByText('VIP loadouts')).toBeTruthy();
+    expect(screen.getByText('Profiles and packing lists of outdoor pros')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('community-section-vip'));
+    expect(routerMock.router.push).toHaveBeenCalledWith('/community/vip');
+  });
+
+  it('blendet den VIP-Bereich aus, solange sein Schalter aus ist', async () => {
+    mockFlags = { community: true, community_bulletin: true, vip_area: false };
+    await renderScreen(<CommunityHubScreen />);
+    expect(screen.queryByTestId('community-section-vip')).toBeNull();
+    expect(screen.getByTestId('community-section-board')).toBeTruthy();
   });
 
   it('versteckt einen Bereich, dessen Schalter aus ist', async () => {

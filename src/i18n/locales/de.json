@@ -741,6 +741,10 @@
       "friends": {
         "title": "Freunde",
         "description": "Freundschaftsanfragen und deine Freunde"
+      },
+      "vip": {
+        "title": "VIP-Packlisten",
+        "description": "Profile und Packlisten von Outdoor-Profis"
       }
     },
     "block": {
@@ -909,5 +913,149 @@
     },
     "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
     "rowHint": "Öffnet die Unterhaltung. Lange drücken für weitere Optionen."
+  },
+  "offers": {
+    "title": "Angebote",
+    "intro": "Persönliche Preisangebote von Händlern für Artikel auf deiner Wunschliste.",
+    "showAll": "Abgelaufene und abgelehnte zeigen",
+    "unknownMerchant": "Händler",
+    "unknownProduct": "Artikel",
+    "rowHint": "Öffnet das Angebot",
+    "discount": "{{amount}} % Rabatt",
+    "accept": "Angebot annehmen",
+    "status": {
+      "pending": "Neu",
+      "viewed": "Angesehen",
+      "accepted": "Angenommen",
+      "declined": "Abgelehnt",
+      "expired": "Abgelaufen",
+      "converted": "Gekauft"
+    },
+    "expiry": {
+      "expired": "Abgelaufen",
+      "soon": "Endet bald",
+      "days": "noch {{amount}} T.",
+      "hours": "noch {{amount}} Std."
+    },
+    "empty": {
+      "title": "Noch keine Angebote",
+      "message": "Wenn dir ein Händler ein Preisangebot für etwas auf deiner Wunschliste schickt, erscheint es hier.",
+      "messageAll": "Es gibt noch gar keine Angebote."
+    },
+    "error": {
+      "title": "Angebote konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es erneut."
+    },
+    "detail": {
+      "title": "Angebot",
+      "from": "Von {{merchant}}",
+      "offerPrice": "Angebotspreis",
+      "regularPrice": "Normalpreis",
+      "validUntil": "Gültig bis {{date}} ({{left}})",
+      "message": "Nachricht des Händlers",
+      "acceptedNote": "Du hast dieses Angebot angenommen. {{merchant}} kann deine Antwort sehen.",
+      "declinedNote": "Du hast dieses Angebot abgelehnt.",
+      "expiredNote": "Dieses Angebot ist abgelaufen.",
+      "notFound": {
+        "title": "Angebot nicht gefunden",
+        "message": "Es wurde vielleicht zurückgezogen oder gehört zu einem anderen Konto."
+      }
+    },
+    "decline": {
+      "action": "Ablehnen",
+      "title": "Angebot ablehnen?",
+      "message": "Das lässt sich nicht rückgängig machen.",
+      "confirm": "Angebot ablehnen"
+    },
+    "respond": {
+      "notPossible": "Dieses Angebot lässt sich nicht mehr beantworten. Vielleicht ist es abgelaufen.",
+      "failed": "Das hat nicht geklappt. Bitte versuche es erneut."
+    },
+    "report": {
+      "action": "Angebot melden",
+      "title": "Dieses Angebot melden",
+      "message": "Was stimmt damit nicht?",
+      "done": "Danke. Wir prüfen das Angebot.",
+      "failed": "Die Meldung konnte nicht gesendet werden. Bitte versuche es erneut.",
+      "reasons": {
+        "spam": "Spam oder unerwünscht",
+        "misleading": "Irreführende Angaben",
+        "inappropriate": "Unangemessener Inhalt",
+        "other": "Etwas anderes"
+      }
+    },
+    "block": {
+      "action": "{{merchant}} blockieren",
+      "title": "{{merchant}} blockieren?",
+      "message": "Du bekommst keine Angebote mehr von diesem Händler. Die Sperre lässt sich unter Angebote wieder aufheben.",
+      "confirm": "Händler blockieren",
+      "failed": "Der Händler konnte nicht blockiert werden. Bitte versuche es erneut."
+    },
+    "blocked": {
+      "row": "Blockierte Händler",
+      "title": "Blockierte Händler",
+      "since": "Blockiert am {{date}}",
+      "unblock": "Freigeben",
+      "failed": "Die Sperre konnte nicht aufgehoben werden. Bitte versuche es erneut.",
+      "empty": {
+        "title": "Keine blockierten Händler",
+        "message": "Händler, die du bei einem Angebot blockierst, erscheinen hier."
+      }
+    }
+  },
+  "vip": {
+    "title": "VIP-Packlisten",
+    "intro": "Packlisten und Ausrüstungstipps von Outdoor-Profis und Creatorn.",
+    "searchPlaceholder": "VIPs suchen",
+    "featured": "Hervorgehoben",
+    "verified": "Bestätigt",
+    "followers": "Follower: {{items}}",
+    "rowHint": "Öffnet das Profil",
+    "openLinkHint": "Öffnet im Browser",
+    "error": {
+      "title": "VIP-Profile konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es erneut."
+    },
+    "noResults": {
+      "title": "Keine VIPs gefunden",
+      "message": "Versuche einen anderen Suchbegriff."
+    },
+    "empty": {
+      "title": "Noch keine VIP-Profile",
+      "message": "Ausgewählte Outdoor-Profis erscheinen hier bald."
+    },
+    "follow": {
+      "action": "Folgen",
+      "following": "Gefolgt",
+      "failed": "Das hat nicht geklappt. Bitte versuche es erneut."
+    },
+    "social": {
+      "website": "Webseite",
+      "youtube": "YouTube",
+      "instagram": "Instagram",
+      "twitter": "X (Twitter)"
+    },
+    "profile": {
+      "notFound": {
+        "title": "Profil nicht gefunden",
+        "message": "Es wurde vielleicht entfernt."
+      },
+      "curated": "Das Profil von {{name}} wird von der Gearshack-Community gepflegt.",
+      "links": "Im Netz",
+      "videos": "Ausgewählte Videos",
+      "video": "Video auf YouTube",
+      "loadouts": "Packlisten",
+      "noLoadouts": "Noch keine Packlisten.",
+      "loadoutHint": "Öffnet die Packliste"
+    },
+    "loadout": {
+      "notFound": "Packliste nicht gefunden",
+      "source": "Quelle",
+      "viewOriginal": "Original ansehen",
+      "noItems": "Diese Packliste zeigt ihre Einträge noch nicht.",
+      "copy": "In meine Packlisten kopieren",
+      "copyName": "{{name}} (Kopie)",
+      "copyFailed": "Die Packliste konnte nicht kopiert werden. Bitte versuche es erneut."
+    }
   }
 }

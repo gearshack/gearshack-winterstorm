@@ -100,10 +100,13 @@ export function countUnread(list: readonly AppNotification[]): number {
 }
 
 /** Wohin eine Benachrichtigung beim Antippen führt: ein Bildschirm der App, eine Seite im Web oder nirgendwohin. */
-export type NotificationTarget = { type: 'route'; href: '/community/friends' | '/community/messages' } | { type: 'web'; path: string } | null;
+export type NotificationTarget = { type: 'route'; href: '/community/friends' | '/community/messages' | `/settings/offers/${string}` } | { type: 'web'; path: string } | null;
 
 /** Freigabe-Kennung eines geteilten Packlisten-Kommentars: das Web erlaubt Buchstaben, Ziffern und Bindestriche. */
 const SHARE_TOKEN = /^[a-zA-Z0-9-]+$/;
+
+/** Kennungen von Angeboten sind UUIDs; alles andere wird nicht in einen Pfad eingesetzt. */
+const OFFER_ID = /^[0-9a-fA-F-]{8,64}$/;
 
 export function notificationTarget(n: AppNotification): NotificationTarget {
   switch (n.kind) {
@@ -112,6 +115,9 @@ export function notificationTarget(n: AppNotification): NotificationTarget {
       return { type: 'route', href: '/community/friends' };
     case 'message':
       return { type: 'route', href: '/community/messages' };
+    case 'offer':
+      // Das Web öffnet die Angebotsliste mit der Kennung des Angebots in `reference_id`; die App springt gleich zum Angebot.
+      return n.referenceId && OFFER_ID.test(n.referenceId) ? { type: 'route', href: `/settings/offers/${n.referenceId}` } : null;
     case 'comment':
       // Das Web legt die Kennung der geteilten Packliste in `reference_type` ab (nicht in `reference_id`).
       return n.referenceType && SHARE_TOKEN.test(n.referenceType) ? { type: 'web', path: `/shakedown/${n.referenceType}` } : null;

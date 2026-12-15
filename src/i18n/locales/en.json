@@ -741,6 +741,10 @@
       "friends": {
         "title": "Friends",
         "description": "Friend requests and your friends"
+      },
+      "vip": {
+        "title": "VIP loadouts",
+        "description": "Profiles and packing lists of outdoor pros"
       }
     },
     "block": {
@@ -909,5 +913,149 @@
     },
     "failed": "That did not work. Please try again.",
     "rowHint": "Opens the conversation. Press and hold for more options."
+  },
+  "offers": {
+    "title": "Offers",
+    "intro": "Personal price offers from retailers for items on your wish list.",
+    "showAll": "Show expired and declined",
+    "unknownMerchant": "Retailer",
+    "unknownProduct": "Item",
+    "rowHint": "Opens the offer",
+    "discount": "{{amount}}% off",
+    "accept": "Accept offer",
+    "status": {
+      "pending": "New",
+      "viewed": "Seen",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "expired": "Expired",
+      "converted": "Purchased"
+    },
+    "expiry": {
+      "expired": "Expired",
+      "soon": "Ends soon",
+      "days": "{{amount}} d left",
+      "hours": "{{amount}} h left"
+    },
+    "empty": {
+      "title": "No offers yet",
+      "message": "When a retailer sends you a price offer for something on your wish list, it shows up here.",
+      "messageAll": "There are no offers at all yet."
+    },
+    "error": {
+      "title": "Offers could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "detail": {
+      "title": "Offer",
+      "from": "From {{merchant}}",
+      "offerPrice": "Offer price",
+      "regularPrice": "Regular price",
+      "validUntil": "Valid until {{date}} ({{left}})",
+      "message": "Message from the retailer",
+      "acceptedNote": "You accepted this offer. {{merchant}} can see your answer.",
+      "declinedNote": "You declined this offer.",
+      "expiredNote": "This offer has expired.",
+      "notFound": {
+        "title": "Offer not found",
+        "message": "It may have been withdrawn or belongs to another account."
+      }
+    },
+    "decline": {
+      "action": "Decline",
+      "title": "Decline this offer?",
+      "message": "This cannot be undone.",
+      "confirm": "Decline offer"
+    },
+    "respond": {
+      "notPossible": "This offer can no longer be answered. It may have expired.",
+      "failed": "That did not work. Please try again."
+    },
+    "report": {
+      "action": "Report offer",
+      "title": "Report this offer",
+      "message": "What is wrong with it?",
+      "done": "Thank you. We will review the offer.",
+      "failed": "The report could not be sent. Please try again.",
+      "reasons": {
+        "spam": "Spam or unwanted",
+        "misleading": "Misleading information",
+        "inappropriate": "Inappropriate content",
+        "other": "Something else"
+      }
+    },
+    "block": {
+      "action": "Block {{merchant}}",
+      "title": "Block {{merchant}}?",
+      "message": "You will not get offers from this retailer any more. You can lift the block under Offers.",
+      "confirm": "Block retailer",
+      "failed": "The retailer could not be blocked. Please try again."
+    },
+    "blocked": {
+      "row": "Blocked retailers",
+      "title": "Blocked retailers",
+      "since": "Blocked on {{date}}",
+      "unblock": "Unblock",
+      "failed": "The block could not be lifted. Please try again.",
+      "empty": {
+        "title": "No blocked retailers",
+        "message": "Retailers you block from an offer appear here."
+      }
+    }
+  },
+  "vip": {
+    "title": "VIP loadouts",
+    "intro": "Packing lists and gear tips from outdoor pros and creators.",
+    "searchPlaceholder": "Search VIPs",
+    "featured": "Featured",
+    "verified": "Verified",
+    "followers": "Followers: {{items}}",
+    "rowHint": "Opens the profile",
+    "openLinkHint": "Opens in the browser",
+    "error": {
+      "title": "VIP profiles could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "noResults": {
+      "title": "No VIPs found",
+      "message": "Try a different search term."
+    },
+    "empty": {
+      "title": "No VIP profiles yet",
+      "message": "Featured outdoor pros will show up here soon."
+    },
+    "follow": {
+      "action": "Follow",
+      "following": "Following",
+      "failed": "That did not work. Please try again."
+    },
+    "social": {
+      "website": "Website",
+      "youtube": "YouTube",
+      "instagram": "Instagram",
+      "twitter": "X (Twitter)"
+    },
+    "profile": {
+      "notFound": {
+        "title": "Profile not found",
+        "message": "It may have been removed."
+      },
+      "curated": "{{name}}’s profile is maintained by the Gearshack community.",
+      "links": "On the web",
+      "videos": "Featured videos",
+      "video": "Video on YouTube",
+      "loadouts": "Loadouts",
+      "noLoadouts": "No loadouts yet.",
+      "loadoutHint": "Opens the loadout"
+    },
+    "loadout": {
+      "notFound": "Loadout not found",
+      "source": "Source",
+      "viewOriginal": "View original",
+      "noItems": "This loadout does not list its items yet.",
+      "copy": "Copy to my loadouts",
+      "copyName": "{{name}} (copy)",
+      "copyFailed": "The loadout could not be copied. Please try again."
+    }
   }
 }

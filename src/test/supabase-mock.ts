@@ -35,7 +35,7 @@ function resolve(key: string, args: unknown[] = []): MockResult {
   return typeof found === 'function' ? found(args) : found;
 }
 
-const METHODS = ['select', 'insert', 'update', 'delete', 'upsert', 'eq', 'neq', 'lt', 'gt', 'in', 'or', 'order', 'limit', 'range', 'single', 'maybeSingle'];
+const METHODS = ['select', 'insert', 'update', 'delete', 'upsert', 'eq', 'neq', 'lt', 'gt', 'in', 'is', 'or', 'order', 'limit', 'range', 'single', 'maybeSingle'];
 
 export const supabase = {
   from(table: string) {

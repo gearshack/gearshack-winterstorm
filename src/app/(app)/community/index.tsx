@@ -13,7 +13,7 @@ import { fontFamily, radius, spacing } from '@/theme/tokens';
 import { usePalette } from '@/theme/use-theme';
 
 interface Section {
-  key: 'board' | 'messages' | 'friends';
+  key: 'board' | 'messages' | 'friends' | 'vip';
   /** Schalter des Webs, der den Bereich freigibt (hängt am Schalter `community`). */
   flag: string;
   href: Href;
@@ -24,6 +24,7 @@ const SECTIONS: readonly Section[] = [
   { key: 'board', flag: 'community_bulletin', href: '/community/board', icon: 'comment' },
   { key: 'messages', flag: 'messaging', href: '/community/messages', icon: 'messages' },
   { key: 'friends', flag: 'messaging', href: '/community/friends', icon: 'friends' },
+  { key: 'vip', flag: 'vip_area', href: '/community/vip', icon: 'star' },
 ];
 
 /** Einstieg in die Community: je ein Eintrag für jeden Bereich, den der Nutzer sehen darf. */

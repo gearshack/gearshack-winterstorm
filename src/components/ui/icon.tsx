@@ -33,6 +33,7 @@ const symbols = {
   minus: { ios: 'minus', android: 'remove' },
   trip: { ios: 'map', android: 'map' },
   photo: { ios: 'photo', android: 'image' },
+  play: { ios: 'play.fill', android: 'play_arrow' },
   send: { ios: 'arrow.up', android: 'send' },
   search: { ios: 'magnifyingglass', android: 'search' },
   sort: { ios: 'arrow.up.arrow.down', android: 'swap_vert' },

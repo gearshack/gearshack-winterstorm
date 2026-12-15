@@ -94,6 +94,15 @@ describe('NotificationsScreen', () => {
     expect(mockMarkRead).toHaveBeenCalledWith('n4', expect.any(Object));
   });
 
+  it('öffnet ein Angebot direkt in der App', async () => {
+    const id = '6b1d9f0e-1c1c-4a0e-9d6a-0f2f6a7d1b11';
+    mockQuery = { data: [{ ...request, id: 'n7', type: 'offer_received', kind: 'offer', referenceId: id, message: 'New offer' }], isLoading: false, isError: false, isRefetching: false };
+    await renderScreen(<NotificationsScreen />);
+    await fireEvent.press(screen.getByTestId('notification-n7'));
+    expect(routerMock.router.push).toHaveBeenLastCalledWith(`/settings/offers/${id}`);
+    expect(mockMarkRead).toHaveBeenCalledWith('n7', expect.any(Object));
+  });
+
   it('meldet einen Fehler beim Markieren', async () => {
     const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
     await renderScreen(<NotificationsScreen />);

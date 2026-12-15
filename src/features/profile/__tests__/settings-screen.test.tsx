@@ -20,12 +20,16 @@ jest.mock('@/features/auth/session-provider', () => ({ useSession: () => ({ sess
 let mockUnreadNotifications = 0;
 jest.mock('@/features/social/notification-queries', () => ({ useUnreadNotificationCount: () => mockUnreadNotifications }));
 
+let mockOfferSummary = { total: 0, fresh: 0 };
+jest.mock('@/features/offers/queries', () => ({ useOfferSummary: () => mockOfferSummary }));
+
 let mockProfile: ReturnType<typeof profile> | null | undefined;
 jest.mock('@/features/profile/queries', () => ({ useProfile: () => ({ data: mockProfile }) }));
 
 beforeEach(() => {
   jest.clearAllMocks();
   mockUnreadNotifications = 0;
+  mockOfferSummary = { total: 0, fresh: 0 };
   mockProfile = profile({ displayName: 'Jyn Berg', weightUnit: 'kg', currency: 'USD' });
   mockSignOut.mockResolvedValue(undefined);
 });
@@ -72,6 +76,23 @@ describe('SettingsScreen', () => {
     mockUnreadNotifications = 0;
     await renderScreen(<SettingsScreen />);
     expect(screen.getByLabelText('Notifications')).toBeTruthy();
+  });
+
+  it('zeigt den Eintrag Angebote erst, wenn es Angebote gibt, mit der Zahl neuer', async () => {
+    const first = await renderScreen(<SettingsScreen />);
+    expect(screen.queryByTestId('settings-offers')).toBeNull();
+    await first.unmount();
+
+    mockOfferSummary = { total: 3, fresh: 2 };
+    const second = await renderScreen(<SettingsScreen />);
+    expect(screen.getByLabelText('Offers, 2')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('settings-offers'));
+    expect(routerMock.router.push).toHaveBeenCalledWith('/settings/offers');
+    await second.unmount();
+
+    mockOfferSummary = { total: 3, fresh: 0 };
+    await renderScreen(<SettingsScreen />);
+    expect(screen.getByLabelText('Offers')).toBeTruthy();
   });
 
   it('öffnet die Rechtstexte der Web-App im Browserfenster', async () => {

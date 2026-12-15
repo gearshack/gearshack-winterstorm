@@ -74,10 +74,22 @@ describe('notificationTarget', () => {
     expect(notificationTarget(notification({ kind: 'comment', referenceType: null }))).toBeNull();
   });
 
+  it('öffnet ein Angebot über die Kennung in reference_id', () => {
+    const id = '6b1d9f0e-1c1c-4a0e-9d6a-0f2f6a7d1b11';
+    expect(notificationTarget(notification({ kind: 'offer', referenceId: id }))).toEqual({ type: 'route', href: `/settings/offers/${id}` });
+  });
+
+  it('öffnet kein Angebot ohne oder mit unbrauchbarer Kennung (Schutz vor Pfadtricks)', () => {
+    expect(notificationTarget(notification({ kind: 'offer', referenceId: null }))).toBeNull();
+    expect(notificationTarget(notification({ kind: 'offer', referenceId: '../blocked' }))).toBeNull();
+    expect(notificationTarget(notification({ kind: 'offer', referenceId: 'abc' }))).toBeNull();
+    expect(notificationTarget(notification({ kind: 'offer', referenceId: 'a/b/c/d/e/f/g/h' }))).toBeNull();
+  });
+
   it('hat für alles andere kein Ziel', () => {
     expect(notificationTarget(notification({ kind: 'system' }))).toBeNull();
     expect(notificationTarget(notification({ kind: 'enrichment' }))).toBeNull();
-    expect(notificationTarget(notification({ kind: 'offer' }))).toBeNull();
+    expect(notificationTarget(notification({ kind: 'merchant' }))).toBeNull();
   });
 });
 

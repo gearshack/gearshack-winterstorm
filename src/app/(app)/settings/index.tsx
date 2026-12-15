@@ -13,6 +13,7 @@ import { Text } from '@/components/ui/text';
 import { signOut } from '@/features/auth/actions';
 import { useSession } from '@/features/auth/session-provider';
 import { Avatar } from '@/features/community/components/avatar';
+import { useOfferSummary } from '@/features/offers/queries';
 import { useProfile } from '@/features/profile/queries';
 import { useUnreadNotificationCount } from '@/features/social/notification-queries';
 import { env } from '@/lib/env';
@@ -36,6 +37,7 @@ export default function SettingsScreen() {
   const { session } = useSession();
   const { data: profile } = useProfile();
   const unreadNotifications = useUnreadNotificationCount();
+  const offerSummary = useOfferSummary();
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -82,6 +84,7 @@ export default function SettingsScreen() {
 
         <SettingsGroup>
           <SettingsRow testID="settings-notifications" title={t('notifications.title')} value={unreadNotifications > 0 ? String(unreadNotifications) : undefined} onPress={() => router.push('/settings/notifications')} />
+          {offerSummary.total > 0 ? <SettingsRow testID="settings-offers" title={t('offers.title')} value={offerSummary.fresh > 0 ? String(offerSummary.fresh) : undefined} onPress={() => router.push('/settings/offers')} /> : null}
         </SettingsGroup>
 
         <SettingsGroup title={t('settings.preferences.title')}>

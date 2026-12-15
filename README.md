@@ -29,10 +29,13 @@ Dieses Repo enthält das **Grundgerüst** und die Fachbereiche **Inventar**, **L
 - **Freunde:** Anfragen annehmen, ablehnen oder zurückziehen, Freundesliste, Anfrage aus dem Chat senden (Schalter `messaging`).
 - **Benachrichtigungen und Privatsphäre:** Liste mit Gelesen-Markierung und Löschen, Zähler in den Einstellungen; wer schreiben darf
   und ob man in der Mitgliedersuche erscheint.
+- **Angebote:** Angebote von Händlern annehmen, ablehnen, melden und Händler blockieren (Einstellungen, erscheint ab dem ersten Angebot).
+- **VIP-Bereich:** Verzeichnis und Profile von Outdoor-Profis mit Folgen, Links und Videos, ihre Packlisten ansehen und als eigene kopieren.
+  Folgt dem Schalter `vip_area` des Webs.
 - **Einstellungen:** Profil bearbeiten, Gewichtseinheit und Währung, Blockierte verwalten, Rechtstexte, Support, Abmelden und
   **Konto löschen** (30 Tage Frist, danach wiederherstellbar; Apple 5.1.1 v).
 
-Noch nicht enthalten: Folgen, Wiki, Shakedowns, Angebote, In-App-Kauf für das Abo,
+Noch nicht enthalten: Folgen von Mitgliedern, Wiki, Shakedowns, In-App-Kauf für das Abo,
 Push, Fehler-Tracking.
 
 ## Loslegen
