@@ -26,12 +26,13 @@ Die bestehenden Web-Einträge bleiben unverändert.
 
 ### Apple
 
-Authentication → Providers → Apple muss aktiv sein (falls die Web-App Apple noch nicht nutzt:
-Services ID und Schlüssel im Apple-Developer-Konto anlegen und hier eintragen). Für den nativen
-Ablauf der App (`signInWithIdToken`) gilt:
+Authentication → Providers → Apple muss aktiv sein. Stand 2026-12-15 ist Apple im Projekt noch
+**aus** (Google ist an). Für den nativen Ablauf der App (`signInWithIdToken`) gilt:
 
-- **Client IDs**: Die Services ID steht an **erster** Stelle, die Bundle-ID der App
-  (`app.gearshack.app`, siehe unten) kommt als weiterer Eintrag dahinter, durch Komma getrennt.
+- **Client IDs**: Die Bundle-ID der App (`app.gearshack.app`, siehe unten) eintragen. Beim nativen
+  Ablauf akzeptiert Supabase jede ID der Liste, ein Schlüssel ist dafür nicht nötig.
+- Soll Apple später auch im Web laufen: Services ID und Schlüssel im Apple-Developer-Konto anlegen,
+  die Services ID an **erste** Stelle der Client IDs setzen. Der Schlüssel läuft nach 6 Monaten ab.
 - Das Apple-Developer-Konto liegt bei Jyn.
 
 ### Google
@@ -42,8 +43,8 @@ aus dem Abschnitt oben neu.
 
 ## 3. Bundle-ID bestätigen
 
-In `app.config.ts` steht vorläufig `app.gearshack.app` (iOS `bundleIdentifier` und Android `package`).
-**Vor dem ersten Eintrag in App Store Connect bestätigen.** Sie lässt sich danach nicht mehr ändern.
+In `app.config.ts` steht `app.gearshack.app` (iOS `bundleIdentifier` und Android `package`).
+Jyn hat sie am 2026-12-15 bestätigt. Nach dem ersten Eintrag in App Store Connect lässt sie sich nicht mehr ändern.
 
 ## 4. Apple Developer und App Store Connect
 
