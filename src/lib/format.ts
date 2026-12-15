@@ -39,6 +39,14 @@ export function formatDate(value: string | Date | null | undefined, locale: stri
   return new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date);
 }
 
+/** Uhrzeit ("14:05" bzw. "2:05 PM") eines ISO-Zeitstempels in der Landesschreibweise; leer bei ungültigen Werten. */
+export function formatTime(value: string | Date | null | undefined, locale: string): string {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat(locale, { timeStyle: 'short' }).format(date);
+}
+
 /** Liest "YYYY-MM-DD" als lokales Datum (new Date('2026-12-15') wäre UTC und kann den Tag verschieben). */
 export function parseDateOnly(value: string): Date {
   const [year, month, day] = value.split('-').map(Number);

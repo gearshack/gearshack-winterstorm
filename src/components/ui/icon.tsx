@@ -4,6 +4,7 @@ import type { ColorValue } from 'react-native';
 /** Alle in der App genutzten Symbole: SF Symbols auf iOS, Material Symbols auf Android. */
 const symbols = {
   add: { ios: 'plus', android: 'add' },
+  archive: { ios: 'archivebox', android: 'archive' },
   back: { ios: 'chevron.left', android: 'arrow_back' },
   calendar: { ios: 'calendar', android: 'calendar_today' },
   camera: { ios: 'camera', android: 'photo_camera' },
@@ -11,6 +12,7 @@ const symbols = {
   chevron: { ios: 'chevron.right', android: 'chevron_right' },
   close: { ios: 'xmark', android: 'close' },
   comment: { ios: 'bubble.left', android: 'chat_bubble' },
+  compose: { ios: 'square.and.pencil', android: 'edit_square' },
   consumable: { ios: 'fork.knife', android: 'restaurant' },
   delete: { ios: 'trash', android: 'delete' },
   edit: { ios: 'pencil', android: 'edit' },
@@ -20,6 +22,8 @@ const symbols = {
   link: { ios: 'link', android: 'link' },
   loadout: { ios: 'list.bullet.clipboard', android: 'checklist' },
   location: { ios: 'mappin.and.ellipse', android: 'location_on' },
+  messages: { ios: 'bubble.left.and.bubble.right', android: 'forum' },
+  mute: { ios: 'bell.slash', android: 'notifications_off' },
   luxury: { ios: 'sparkles', android: 'auto_awesome' },
   more: { ios: 'ellipsis', android: 'more_horiz' },
   minus: { ios: 'minus', android: 'remove' },

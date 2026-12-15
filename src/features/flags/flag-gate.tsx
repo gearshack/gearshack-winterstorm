@@ -8,8 +8,8 @@ import { spacing } from '@/theme/tokens';
 import { useFeatureFlag } from './queries';
 
 export interface FlagGateProps extends PropsWithChildren {
-  /** Schalter des Webs (`feature_flags.feature_key`), der den Bereich freigibt. */
-  flag: string;
+  /** Schalter des Webs (`feature_flags.feature_key`), der den Bereich freigibt; bei mehreren genügt einer. */
+  flag: string | readonly string[];
   /** Wohin es geht, wenn der Schalter für den Nutzer aus ist (auch bei einem direkten Link). */
   redirectTo: Href;
 }

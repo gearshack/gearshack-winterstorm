@@ -7,18 +7,22 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { useFeatureFlags } from '@/features/flags/queries';
-import { radius, spacing } from '@/theme/tokens';
+import { useUnreadTotal } from '@/features/messaging/queries';
+import { fontFamily, radius, spacing } from '@/theme/tokens';
 import { usePalette } from '@/theme/use-theme';
 
 interface Section {
-  key: 'board';
+  key: 'board' | 'messages';
   /** Schalter des Webs, der den Bereich freigibt (hängt am Schalter `community`). */
   flag: string;
   href: Href;
   icon: IconName;
 }
 
-const SECTIONS: readonly Section[] = [{ key: 'board', flag: 'community_bulletin', href: '/community/board', icon: 'comment' }];
+const SECTIONS: readonly Section[] = [
+  { key: 'board', flag: 'community_bulletin', href: '/community/board', icon: 'comment' },
+  { key: 'messages', flag: 'messaging', href: '/community/messages', icon: 'messages' },
+];
 
 /** Einstieg in die Community: je ein Eintrag für jeden Bereich, den der Nutzer sehen darf. */
 export default function CommunityHubScreen() {
@@ -26,6 +30,7 @@ export default function CommunityHubScreen() {
   const palette = usePalette();
   const { flags } = useFeatureFlags();
   const sections = SECTIONS.filter((section) => flags[section.flag] === true);
+  const unread = useUnreadTotal(flags.messaging === true);
 
   return (
     <>
@@ -50,6 +55,13 @@ export default function CommunityHubScreen() {
                     {t(`community.hub.${section.key}.description`)}
                   </Text>
                 </View>
+                {section.key === 'messages' && unread > 0 ? (
+                  <View style={[styles.unread, { backgroundColor: palette.primary }]} accessibilityLabel={t('messages.row.unread', { items: String(unread) })}>
+                    <Text variant="caption" style={{ color: palette.onPrimary, fontFamily: fontFamily.sansSemiBold }}>
+                      {unread > 99 ? '99+' : String(unread)}
+                    </Text>
+                  </View>
+                ) : null}
                 <Icon name="chevron" size={14} color={palette.textMuted} />
               </View>
             </Card>
@@ -65,4 +77,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   iconCircle: { width: 44, height: 44, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
   text: { flex: 1, gap: spacing.xxs },
+  unread: { minWidth: 22, height: 22, paddingHorizontal: 6, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
 });

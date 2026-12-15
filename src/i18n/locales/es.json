@@ -718,6 +718,10 @@
       "board": {
         "title": "Tablón",
         "description": "Haz preguntas, comparte consejos y encuentra compañía para tu próxima salida."
+      },
+      "messages": {
+        "title": "Mensajes",
+        "description": "Escribe a otros miembros de la comunidad."
       }
     },
     "block": {
@@ -727,6 +731,104 @@
       "confirm": "Bloquear",
       "done": "{{name}} está bloqueado.",
       "failed": "No se pudo bloquear a la persona. Inténtalo de nuevo."
+    }
+  },
+  "messages": {
+    "title": "Mensajes",
+    "inbox": "Bandeja de entrada",
+    "archived": "Archivados",
+    "compose": "Nuevo mensaje",
+    "unknownConversation": "Conversación",
+    "empty": {
+      "title": "Aún no hay mensajes",
+      "message": "Empieza una conversación con alguien de la comunidad.",
+      "action": "Nuevo mensaje"
+    },
+    "emptyArchived": {
+      "title": "Nada archivado",
+      "message": "Las conversaciones que archives aparecerán aquí."
+    },
+    "error": {
+      "title": "No se pudieron cargar los mensajes",
+      "message": "Comprueba tu conexión e inténtalo de nuevo."
+    },
+    "row": {
+      "unread": "{{items}} sin leer",
+      "hint": "Abre la conversación. Mantén pulsado para ver más opciones."
+    },
+    "preview": {
+      "none": "Aún no hay mensajes",
+      "you": "Tú: {{text}}",
+      "image": "Foto",
+      "voice": "Mensaje de voz",
+      "location": "Ubicación",
+      "gear_reference": "Artículo de equipo",
+      "gear_trade": "Intercambio de equipo",
+      "trip_invitation": "Invitación a una salida",
+      "unsupported": "Mensaje"
+    },
+    "thread": {
+      "placeholder": "Mensaje",
+      "send": "Enviar",
+      "sending": "Enviando…",
+      "failed": "No enviado. Toca para intentarlo de nuevo.",
+      "retryHint": "Vuelve a enviar el mensaje.",
+      "actionsHint": "Mantén pulsado para ver más opciones.",
+      "you": "Tú",
+      "today": "Hoy",
+      "yesterday": "Ayer",
+      "counter": "{{used}} de {{max}} caracteres",
+      "unsupportedHint": "Este tipo de mensaje solo se puede ver en la aplicación web.",
+      "empty": {
+        "title": "Saluda",
+        "message": "Escribe el primer mensaje."
+      },
+      "loadOlderFailed": "No se pudieron cargar los mensajes anteriores. Toca para intentarlo de nuevo.",
+      "error": {
+        "title": "No se pudo cargar la conversación",
+        "message": "Comprueba tu conexión e inténtalo de nuevo."
+      },
+      "notFound": {
+        "title": "Conversación no encontrada",
+        "message": "Puede que se haya eliminado."
+      },
+      "blocked": "Has bloqueado a esta persona. Puedes quitar el bloqueo en Ajustes para volver a escribirle.",
+      "notAllowed": "No puedes enviar mensajes a esta persona.",
+      "sendFailed": "No se pudo enviar el mensaje. Inténtalo de nuevo."
+    },
+    "actions": {
+      "mute": "Silenciar",
+      "unmute": "Dejar de silenciar",
+      "archive": "Archivar",
+      "unarchive": "Mover a la bandeja de entrada",
+      "deleteForMe": "Eliminar para mí",
+      "deleteForAll": "Eliminar para todos",
+      "report": "Denunciar mensaje",
+      "retry": "Enviar de nuevo",
+      "discard": "Descartar",
+      "failed": "No ha funcionado. Inténtalo de nuevo."
+    },
+    "new": {
+      "title": "Nuevo mensaje",
+      "searchPlaceholder": "Buscar por nombre",
+      "hint": "Busca a un miembro por su nombre. Solo aparecen los miembros que se pueden encontrar.",
+      "tooShort": "Escribe al menos 2 caracteres.",
+      "empty": {
+        "title": "No se encontró a nadie",
+        "message": "Prueba con otro nombre. Los miembros que no son visibles en la búsqueda no aparecen."
+      },
+      "cannotMessage": "No se le puede escribir",
+      "error": {
+        "title": "La búsqueda ha fallado",
+        "message": "Comprueba tu conexión e inténtalo de nuevo."
+      },
+      "startFailed": "No se pudo abrir la conversación. Inténtalo de nuevo.",
+      "notAllowed": "Esta persona no acepta mensajes tuyos."
+    },
+    "report": {
+      "titleMessage": "Denunciar este mensaje",
+      "titleUser": "Denunciar a {{name}}",
+      "message": "¿Por qué quieres denunciarlo? También puedes bloquear a esta persona."
     }
   }
 }

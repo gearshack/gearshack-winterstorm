@@ -13,7 +13,7 @@ Jede Phase ist ein eigener Pull Request mit Tests. Vor dem Abschluss: `npm run l
 | 3 | Loadouts: Packlisten, Gewichtsauswertung, Teile aus dem Inventar hinzufügen, Duplizieren | fertig (Teilen per Link folgt, siehe „Bekannte Lücken“) |
 | 4 | Trips (Web: „Trip Reports“): Liste, Detail mit Auswertung „genutzt / nicht genutzt“, Anlegen und Bearbeiten, Tour aus einer Packliste planen; Feature-Schalter des Webs | fertig (Bereich erscheint erst, wenn der Schalter `trip_reports` an ist, siehe „Bekannte Lücken“) |
 | 5 | Community: Pinnwand, Wiki, Shakedowns | Pinnwand fertig (Liste mit Suche und Schlagwörtern, Beitrag mit Antworten, Schreiben und Ändern, Melden, Blockieren); Wiki und Shakedowns zurückgestellt (in Produktion fast ohne Inhalt: kein veröffentlichter Wiki-Artikel, 2 Shakedowns), kommen zuletzt |
-| 6 | Nachrichten, Freunde, Folgen, Benachrichtigungen, Push | offen |
+| 6 | Nachrichten, Freunde, Folgen, Benachrichtigungen, Push | 6a Nachrichten fertig (Unterhaltungsliste mit Archiv und Stummschalten, Chat mit Senden/Wiederholen, neue Unterhaltung per Suche, Löschen, Melden und Blockieren, Echtzeit, Zähler am Community-Tab); Freunde, Folgen, Benachrichtigungen und Push offen (Push braucht Zugangsdaten von Jyn) |
 | 7 | VIP-Loadouts und Angebote | offen |
 | 8 | Abo per In-App-Kauf (StoreKit), Abgleich mit dem Konto im Web | offen, braucht Produkte in App Store Connect |
 | 9 | Einstellungen, Profil, Konto löschen (Apple 5.1.1 v), Datenexport | Einstellungen fertig (Profil bearbeiten, Einheiten und Währung, Blockierte verwalten, Rechtliches, Support, Konto löschen und wiederherstellen); Datenexport und Abo-Zeile folgen (Abo mit Phase 8) |
@@ -37,7 +37,7 @@ Bereich nur, wenn er für den Nutzer an ist. Stand der Produktionsdatenbank am 2
 | -------- | ----- |
 | `trip_reports` | aus für alle: der Touren-Tab der App bleibt verborgen, bis er eingeschaltet wird (gilt dann auch im Web) |
 | `community` (Pinnwand, Shakedowns, Wiki, Social) | an, aber nur für Admins: der Community-Tab der App bleibt für alle anderen verborgen (Kinder `community_bulletin`, `community_wiki`, `community_shakedowns` hängen daran) |
-| `messaging` | aus |
+| `messaging` | aus: Nachrichten erscheinen im Community-Tab (Tab und Echtzeit laufen, sobald `community` oder `messaging` an ist; die Bildschirme der Pinnwand hängen an `community_bulletin`, die der Nachrichten an `messaging`) |
 | `vip_area` | aus, vorgesehen für VIP und Admins |
 
 Neue Phasen prüfen ihren Schalter, bevor sie einen Bereich zeigen.
@@ -71,4 +71,12 @@ Neue Phasen prüfen ihren Schalter, bevor sie einen Bereich zeigen.
   im Web-Nachrichtenbereich) und blendet Beiträge und Antworten in der App aus; aufheben lässt sich die Sperre in den Einstellungen
   („Blockierte Nutzer“). Nicht umgesetzt: Banner, Ankündigungen und Freunde-Leiste der Community-Startseite, Verknüpfungen
   eines Beitrags mit Packliste, Shakedown oder Marktplatz-Artikel (werden als Hinweis gezeigt, aber nicht angelegt).
+- Nachrichten: Die App sendet nur Text (bis 2000 Zeichen, Grenze der App). Bilder, Sprache, Ort, Ausrüstung und Tour-Einladungen aus dem
+  Web werden angezeigt (Bild mit Vorschau, der Rest als Karte mit Hinweis), aber nicht gesendet. Nicht umgesetzt: Reaktionen, „schreibt
+  gerade“, Online-Status, Lesebestätigungen, Suche im Verlauf, Gruppen anlegen und verwalten, Freundschaftsanfragen (Phase 6b). Die
+  Datenbank prüft beim Einfügen weder Sperre noch Privatsphäre; die App ruft deshalb vor dem Senden und vor dem Anlegen einer
+  Unterhaltung `can_message_user` auf (Server-Regel bleibt Sache des Webs). **Für den Server:** `search_users_with_block_status` prüft
+  anders als die übrigen Funktionen nicht, ob die übergebene Nutzer-ID zum Anrufer gehört (`caller_identity_guard`). Push-
+  Benachrichtigungen brauchen APNs-Zugang (Apple-Konto) und eine Gerätetabelle; das Web nutzt Firebase, die App braucht einen eigenen Weg
+  (Expo Notifications mit APNs-Schlüssel), den Jyn einrichten muss.
 - Registrierung per Apple/Google umgeht das Web-Flag `public_signup` (gewollt: Registrierung ist offen).

@@ -48,8 +48,10 @@ export function useFeatureFlags() {
 /**
  * Ist dieser Bereich für den Nutzer freigeschaltet? Solange die Schalter laden oder nicht geladen werden konnten,
  * gilt er als aus (wie im Web). `isLoading` erlaubt, bis zur Antwort einen Platzhalter zu zeigen.
+ * Bei mehreren Schaltern genügt einer (z. B. der Community-Tab, wenn Community oder Nachrichten offen sind).
  */
-export function useFeatureFlag(key: string): { enabled: boolean; isLoading: boolean } {
+export function useFeatureFlag(key: string | readonly string[]): { enabled: boolean; isLoading: boolean } {
   const { flags, isLoading } = useFeatureFlags();
-  return { enabled: flags[key] === true, isLoading };
+  const keys = typeof key === 'string' ? [key] : key;
+  return { enabled: keys.some((k) => flags[k] === true), isLoading };
 }

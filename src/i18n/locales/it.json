@@ -718,6 +718,10 @@
       "board": {
         "title": "Bacheca",
         "description": "Fai domande, condividi consigli e trova compagnia per la tua prossima uscita."
+      },
+      "messages": {
+        "title": "Messaggi",
+        "description": "Scrivi ad altri membri della community."
       }
     },
     "block": {
@@ -727,6 +731,104 @@
       "confirm": "Blocca",
       "done": "{{name}} è bloccato.",
       "failed": "Non è stato possibile bloccare la persona. Riprova."
+    }
+  },
+  "messages": {
+    "title": "Messaggi",
+    "inbox": "In arrivo",
+    "archived": "Archiviati",
+    "compose": "Nuovo messaggio",
+    "unknownConversation": "Conversazione",
+    "empty": {
+      "title": "Ancora nessun messaggio",
+      "message": "Inizia una conversazione con qualcuno della community.",
+      "action": "Nuovo messaggio"
+    },
+    "emptyArchived": {
+      "title": "Niente di archiviato",
+      "message": "Le conversazioni che archivi compaiono qui."
+    },
+    "error": {
+      "title": "Impossibile caricare i messaggi",
+      "message": "Controlla la connessione e riprova."
+    },
+    "row": {
+      "unread": "{{items}} da leggere",
+      "hint": "Apre la conversazione. Tieni premuto per altre opzioni."
+    },
+    "preview": {
+      "none": "Ancora nessun messaggio",
+      "you": "Tu: {{text}}",
+      "image": "Foto",
+      "voice": "Messaggio vocale",
+      "location": "Posizione",
+      "gear_reference": "Articolo di attrezzatura",
+      "gear_trade": "Scambio di attrezzatura",
+      "trip_invitation": "Invito a un'uscita",
+      "unsupported": "Messaggio"
+    },
+    "thread": {
+      "placeholder": "Messaggio",
+      "send": "Invia",
+      "sending": "Invio in corso…",
+      "failed": "Non inviato. Tocca per riprovare.",
+      "retryHint": "Invia di nuovo il messaggio.",
+      "actionsHint": "Tieni premuto per altre opzioni.",
+      "you": "Tu",
+      "today": "Oggi",
+      "yesterday": "Ieri",
+      "counter": "{{used}} di {{max}} caratteri",
+      "unsupportedHint": "Questo tipo di messaggio si può vedere solo nell'app web.",
+      "empty": {
+        "title": "Saluta",
+        "message": "Scrivi il primo messaggio."
+      },
+      "loadOlderFailed": "Impossibile caricare i messaggi precedenti. Tocca per riprovare.",
+      "error": {
+        "title": "Impossibile caricare la conversazione",
+        "message": "Controlla la connessione e riprova."
+      },
+      "notFound": {
+        "title": "Conversazione non trovata",
+        "message": "Potrebbe essere stata rimossa."
+      },
+      "blocked": "Hai bloccato questa persona. Puoi togliere il blocco nelle impostazioni per scriverle di nuovo.",
+      "notAllowed": "Non puoi inviare messaggi a questa persona.",
+      "sendFailed": "Impossibile inviare il messaggio. Riprova."
+    },
+    "actions": {
+      "mute": "Silenzia",
+      "unmute": "Riattiva le notifiche",
+      "archive": "Archivia",
+      "unarchive": "Sposta in arrivo",
+      "deleteForMe": "Elimina per me",
+      "deleteForAll": "Elimina per tutti",
+      "report": "Segnala messaggio",
+      "retry": "Invia di nuovo",
+      "discard": "Scarta",
+      "failed": "Non ha funzionato. Riprova."
+    },
+    "new": {
+      "title": "Nuovo messaggio",
+      "searchPlaceholder": "Cerca per nome",
+      "hint": "Cerca un membro per nome. Compaiono solo i membri che possono essere trovati.",
+      "tooShort": "Digita almeno 2 caratteri.",
+      "empty": {
+        "title": "Nessuno trovato",
+        "message": "Prova un altro nome. I membri che non sono rintracciabili non compaiono."
+      },
+      "cannotMessage": "Non può ricevere messaggi",
+      "error": {
+        "title": "La ricerca non è riuscita",
+        "message": "Controlla la connessione e riprova."
+      },
+      "startFailed": "Impossibile aprire la conversazione. Riprova.",
+      "notAllowed": "Questa persona non accetta messaggi da te."
+    },
+    "report": {
+      "titleMessage": "Segnala questo messaggio",
+      "titleUser": "Segnala {{name}}",
+      "message": "Perché vuoi segnalarlo? Puoi anche bloccare questa persona."
     }
   }
 }

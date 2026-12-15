@@ -7,6 +7,7 @@ import * as routerMock from '@/test/expo-router-mock';
 import { renderScreen } from '@/test/render';
 
 let mockFlag: { enabled: boolean; isLoading: boolean };
+const mockFlagKeys: unknown[] = [];
 let mockFlags: Record<string, boolean>;
 
 jest.mock('expo-router', () => {
@@ -16,12 +17,20 @@ jest.mock('expo-router', () => {
   return { ...mock, Stack };
 });
 jest.mock('@/features/flags/queries', () => ({
-  useFeatureFlag: () => mockFlag,
+  useFeatureFlag: (key: unknown) => {
+    mockFlagKeys.push(key);
+    return mockFlag;
+  },
   useFeatureFlags: () => ({ flags: mockFlags, isLoading: false, isError: false }),
 }));
 
+let mockUnread = 0;
+jest.mock('@/features/messaging/queries', () => ({ useUnreadTotal: () => mockUnread }));
+
 beforeEach(() => {
   jest.clearAllMocks();
+  mockUnread = 0;
+  mockFlagKeys.length = 0;
   mockFlag = { enabled: true, isLoading: false };
   mockFlags = { community: true, community_bulletin: true };
 });
@@ -47,12 +56,41 @@ describe('CommunityLayout', () => {
   });
 });
 
+describe('CommunityLayout: Tab-Schalter', () => {
+  it('lässt mehrere Schalter zu: Community oder Nachrichten öffnet den Tab', async () => {
+    await renderScreen(<CommunityLayout />);
+    expect(mockFlagKeys[0]).toEqual(['community', 'messaging']);
+  });
+});
+
 describe('CommunityHubScreen', () => {
   it('zeigt die Pinnwand und öffnet sie', async () => {
     await renderScreen(<CommunityHubScreen />);
     expect(screen.getByText('Board')).toBeTruthy();
     await fireEvent.press(screen.getByTestId('community-section-board'));
     expect(routerMock.router.push).toHaveBeenCalledWith('/community/board');
+  });
+
+  it('zeigt Nachrichten mit Zähler, wenn der Schalter an ist', async () => {
+    mockFlags = { messaging: true, community_bulletin: false };
+    mockUnread = 3;
+    await renderScreen(<CommunityHubScreen />);
+    expect(screen.getByText('Messages')).toBeTruthy();
+    expect(screen.getByText('3')).toBeTruthy();
+    expect(screen.queryByTestId('community-section-board')).toBeNull();
+    await fireEvent.press(screen.getByTestId('community-section-messages'));
+    expect(routerMock.router.push).toHaveBeenCalledWith('/community/messages');
+  });
+
+  it('kürzt große Zähler und zeigt bei null keinen', async () => {
+    mockFlags = { messaging: true };
+    mockUnread = 250;
+    const first = await renderScreen(<CommunityHubScreen />);
+    expect(screen.getByText('99+')).toBeTruthy();
+    await first.unmount();
+    mockUnread = 0;
+    await renderScreen(<CommunityHubScreen />);
+    expect(screen.queryByText('0')).toBeNull();
   });
 
   it('versteckt einen Bereich, dessen Schalter aus ist', async () => {

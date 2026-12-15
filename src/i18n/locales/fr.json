@@ -718,6 +718,10 @@
       "board": {
         "title": "Babillard",
         "description": "Pose des questions, partage des conseils et trouve des compagnons pour ta prochaine sortie."
+      },
+      "messages": {
+        "title": "Messages",
+        "description": "Écrivez à d'autres membres de la communauté."
       }
     },
     "block": {
@@ -727,6 +731,104 @@
       "confirm": "Bloquer",
       "done": "{{name}} est bloqué.",
       "failed": "La personne n'a pas pu être bloquée. Réessaie."
+    }
+  },
+  "messages": {
+    "title": "Messages",
+    "inbox": "Boîte de réception",
+    "archived": "Archivés",
+    "compose": "Nouveau message",
+    "unknownConversation": "Conversation",
+    "empty": {
+      "title": "Aucun message pour l'instant",
+      "message": "Commencez une conversation avec quelqu'un de la communauté.",
+      "action": "Nouveau message"
+    },
+    "emptyArchived": {
+      "title": "Rien d'archivé",
+      "message": "Les conversations que vous archivez apparaissent ici."
+    },
+    "error": {
+      "title": "Impossible de charger les messages",
+      "message": "Vérifiez votre connexion et réessayez."
+    },
+    "row": {
+      "unread": "{{items}} non lus",
+      "hint": "Ouvre la conversation. Appuyez longuement pour plus d'options."
+    },
+    "preview": {
+      "none": "Aucun message pour l'instant",
+      "you": "Vous : {{text}}",
+      "image": "Photo",
+      "voice": "Message vocal",
+      "location": "Position",
+      "gear_reference": "Article d'équipement",
+      "gear_trade": "Échange d'équipement",
+      "trip_invitation": "Invitation à une sortie",
+      "unsupported": "Message"
+    },
+    "thread": {
+      "placeholder": "Message",
+      "send": "Envoyer",
+      "sending": "Envoi…",
+      "failed": "Non envoyé. Touchez pour réessayer.",
+      "retryHint": "Renvoie le message.",
+      "actionsHint": "Appuyez longuement pour plus d'options.",
+      "you": "Vous",
+      "today": "Aujourd'hui",
+      "yesterday": "Hier",
+      "counter": "{{used}} sur {{max}} caractères",
+      "unsupportedHint": "Ce type de message ne peut être consulté que dans l'application web.",
+      "empty": {
+        "title": "Dites bonjour",
+        "message": "Écrivez le premier message."
+      },
+      "loadOlderFailed": "Impossible de charger les messages plus anciens. Touchez pour réessayer.",
+      "error": {
+        "title": "Impossible de charger la conversation",
+        "message": "Vérifiez votre connexion et réessayez."
+      },
+      "notFound": {
+        "title": "Conversation introuvable",
+        "message": "Elle a peut-être été supprimée."
+      },
+      "blocked": "Vous avez bloqué cette personne. Vous pouvez lever le blocage dans les réglages pour lui écrire de nouveau.",
+      "notAllowed": "Vous ne pouvez pas envoyer de messages à cette personne.",
+      "sendFailed": "Le message n'a pas pu être envoyé. Veuillez réessayer."
+    },
+    "actions": {
+      "mute": "Mettre en sourdine",
+      "unmute": "Réactiver les notifications",
+      "archive": "Archiver",
+      "unarchive": "Remettre dans la boîte de réception",
+      "deleteForMe": "Supprimer pour moi",
+      "deleteForAll": "Supprimer pour tous",
+      "report": "Signaler le message",
+      "retry": "Renvoyer",
+      "discard": "Supprimer",
+      "failed": "Cela n'a pas fonctionné. Veuillez réessayer."
+    },
+    "new": {
+      "title": "Nouveau message",
+      "searchPlaceholder": "Rechercher par nom",
+      "hint": "Recherchez un membre par son nom. Seuls les membres qui peuvent être trouvés apparaissent.",
+      "tooShort": "Saisissez au moins 2 caractères.",
+      "empty": {
+        "title": "Personne trouvé",
+        "message": "Essayez un autre nom. Les membres qui ne sont pas visibles dans la recherche n'apparaissent pas."
+      },
+      "cannotMessage": "Ne peut pas recevoir de messages",
+      "error": {
+        "title": "La recherche a échoué",
+        "message": "Vérifiez votre connexion et réessayez."
+      },
+      "startFailed": "Impossible d'ouvrir la conversation. Veuillez réessayer.",
+      "notAllowed": "Cette personne n'accepte pas vos messages."
+    },
+    "report": {
+      "titleMessage": "Signaler ce message",
+      "titleUser": "Signaler {{name}}",
+      "message": "Pourquoi souhaitez-vous le signaler ? Vous pouvez aussi bloquer cette personne."
     }
   }
 }

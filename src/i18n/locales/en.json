@@ -718,6 +718,10 @@
       "board": {
         "title": "Board",
         "description": "Ask questions, share tips and find company for your next trip."
+      },
+      "messages": {
+        "title": "Messages",
+        "description": "Write to other members of the community."
       }
     },
     "block": {
@@ -727,6 +731,104 @@
       "confirm": "Block",
       "done": "{{name}} is blocked.",
       "failed": "The user could not be blocked. Please try again."
+    }
+  },
+  "messages": {
+    "title": "Messages",
+    "inbox": "Inbox",
+    "archived": "Archived",
+    "compose": "New message",
+    "unknownConversation": "Conversation",
+    "empty": {
+      "title": "No messages yet",
+      "message": "Start a conversation with someone from the community.",
+      "action": "New message"
+    },
+    "emptyArchived": {
+      "title": "Nothing archived",
+      "message": "Conversations you archive show up here."
+    },
+    "error": {
+      "title": "Messages could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "row": {
+      "unread": "{{items}} unread",
+      "hint": "Opens the conversation. Press and hold for more options."
+    },
+    "preview": {
+      "none": "No messages yet",
+      "you": "You: {{text}}",
+      "image": "Photo",
+      "voice": "Voice message",
+      "location": "Location",
+      "gear_reference": "Gear item",
+      "gear_trade": "Gear trade",
+      "trip_invitation": "Trip invitation",
+      "unsupported": "Message"
+    },
+    "thread": {
+      "placeholder": "Message",
+      "send": "Send",
+      "sending": "Sending…",
+      "failed": "Not sent. Tap to try again.",
+      "retryHint": "Sends the message again.",
+      "actionsHint": "Press and hold for more options.",
+      "you": "You",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "counter": "{{used}} of {{max}} characters",
+      "unsupportedHint": "This kind of message can only be viewed in the web app.",
+      "empty": {
+        "title": "Say hello",
+        "message": "Write the first message."
+      },
+      "loadOlderFailed": "Older messages could not be loaded. Tap to try again.",
+      "error": {
+        "title": "The conversation could not be loaded",
+        "message": "Check your connection and try again."
+      },
+      "notFound": {
+        "title": "Conversation not found",
+        "message": "It may have been removed."
+      },
+      "blocked": "You blocked this person. You can unblock them in Settings to write again.",
+      "notAllowed": "You cannot send messages to this person.",
+      "sendFailed": "The message could not be sent. Please try again."
+    },
+    "actions": {
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "archive": "Archive",
+      "unarchive": "Move to inbox",
+      "deleteForMe": "Delete for me",
+      "deleteForAll": "Delete for everyone",
+      "report": "Report message",
+      "retry": "Send again",
+      "discard": "Discard",
+      "failed": "That did not work. Please try again."
+    },
+    "new": {
+      "title": "New message",
+      "searchPlaceholder": "Search by name",
+      "hint": "Search for a member by name. Only members who can be found appear here.",
+      "tooShort": "Type at least 2 characters.",
+      "empty": {
+        "title": "No one found",
+        "message": "Try another name. Members who are not discoverable do not appear."
+      },
+      "cannotMessage": "Cannot be messaged",
+      "error": {
+        "title": "The search failed",
+        "message": "Check your connection and try again."
+      },
+      "startFailed": "The conversation could not be opened. Please try again.",
+      "notAllowed": "This person does not accept messages from you."
+    },
+    "report": {
+      "titleMessage": "Report this message",
+      "titleUser": "Report {{name}}",
+      "message": "Why do you want to report it? You can also block this person."
     }
   }
 }
