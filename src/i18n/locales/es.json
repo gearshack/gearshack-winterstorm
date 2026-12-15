@@ -87,17 +87,102 @@
   },
   "settings": {
     "account": "Cuenta",
-    "signedInAs": "Sesión iniciada como",
     "language": "Idioma",
     "languageHint": "Gearshack usa el idioma de tu dispositivo. Puedes cambiarlo para esta app en los ajustes del sistema.",
-    "openSystemSettings": "Abrir los ajustes del sistema",
     "about": "Acerca de",
     "version": "Versión",
-    "signOutError": "No se ha podido cerrar la sesión. Vuelve a intentarlo."
-  },
-  "placeholder": {
-    "title": "Próximamente",
-    "body": "{{section}} se construirá en una de las próximas fases. Hasta entonces encontrarás todo en la app web."
+    "signOutError": "No se ha podido cerrar la sesión. Vuelve a intentarlo.",
+    "languageValue": "Idioma del dispositivo",
+    "support": "Contactar con soporte",
+    "signingOut": "Cerrando sesión…",
+    "saveFailed": "No se pudieron guardar tus cambios. Inténtalo de nuevo.",
+    "legal": {
+      "privacy": "Política de privacidad",
+      "terms": "Condiciones de uso",
+      "imprint": "Aviso legal"
+    },
+    "profile": {
+      "open": "Editar perfil",
+      "title": "Editar perfil",
+      "displayName": "Nombre visible",
+      "trailName": "Apodo de ruta",
+      "trailNamePlaceholder": "Opcional",
+      "bio": "Sobre ti",
+      "bioCounter": "{{used}} de {{max}} caracteres",
+      "webHint": "La foto de perfil y la ubicación se pueden cambiar por ahora en la app web.",
+      "errors": {
+        "displayName": {
+          "tooShort": "Escribe al menos {{min}} caracteres.",
+          "tooLong": "El nombre puede tener como máximo {{max}} caracteres."
+        },
+        "trailName": {
+          "tooShort": "Un apodo de ruta necesita al menos {{min}} caracteres.",
+          "tooLong": "Un apodo de ruta puede tener como máximo {{max}} caracteres."
+        },
+        "bio": "La descripción puede tener como máximo {{max}} caracteres."
+      }
+    },
+    "preferences": {
+      "title": "Preferencias",
+      "units": "Unidades y moneda",
+      "weightUnit": "Unidad de peso",
+      "weightExample": "Ejemplo: 1.250 g se muestra como {{example}}.",
+      "currency": "Moneda",
+      "currencyExample": "Ejemplo: un precio de 1.234,50 se muestra como {{example}}."
+    },
+    "safety": {
+      "title": "Privacidad y seguridad",
+      "blocked": "Usuarios bloqueados",
+      "footer": "Las personas que bloquees no pueden iniciar una conversación contigo y ya no verás sus publicaciones."
+    },
+    "blocked": {
+      "title": "Usuarios bloqueados",
+      "intro": "No ves publicaciones ni respuestas de estas personas.",
+      "unblock": "Desbloquear",
+      "unblockFailed": "No se pudo quitar el bloqueo. Inténtalo de nuevo.",
+      "empty": {
+        "title": "Ningún usuario bloqueado",
+        "message": "Puedes bloquear a personas desde sus publicaciones en el tablón de la comunidad."
+      },
+      "error": {
+        "title": "No se pudo cargar la lista",
+        "message": "Revisa tu conexión e inténtalo de nuevo."
+      }
+    },
+    "delete": {
+      "action": "Eliminar cuenta",
+      "title": "Eliminar cuenta",
+      "noticeTitle": "Tu cuenta se eliminará en {{days}} días",
+      "notice": "Marcamos tu cuenta para eliminarla hoy y la eliminamos definitivamente pasados {{days}} días. Si inicias sesión antes, puedes recuperarla.",
+      "whatTitle": "Qué se elimina",
+      "what": "Tu perfil, tu inventario de equipo, tus loadouts, viajes, publicaciones, mensajes y el resto de datos vinculados a tu cuenta.",
+      "subscriptionTitle": "Suscripción",
+      "subscription": "Eliminar la cuenta no cancela una suscripción. Cancélala en los ajustes de tu ID de Apple para que no se te cobre más.",
+      "manageSubscriptions": "Gestionar suscripciones",
+      "confirmLabel": "Escribe {{word}} para confirmar",
+      "confirmTitle": "¿Eliminar tu cuenta?",
+      "confirmMessage": "Tu cuenta se eliminará definitivamente pasados {{days}} días.",
+      "confirmAction": "Eliminar cuenta",
+      "errors": {
+        "sanctioned": "Esta cuenta no se puede eliminar ahora mismo. Ponte en contacto con soporte.",
+        "failed": "No se pudo eliminar tu cuenta. Inténtalo de nuevo."
+      }
+    },
+    "deleted": {
+      "title": "Tu cuenta está marcada para eliminación",
+      "message": "Se eliminará definitivamente el {{date}}. Hasta entonces puedes recuperarla.",
+      "restore": "Recuperar cuenta",
+      "restoreFailed": "No se pudo recuperar tu cuenta. Inténtalo de nuevo.",
+      "expired": "El plazo para recuperarla ha terminado. Tu cuenta se está eliminando."
+    },
+    "suspended": {
+      "title": "Tu cuenta está suspendida",
+      "message": "Ponte en contacto con soporte: {{email}}."
+    },
+    "error": {
+      "title": "No se pudieron cargar tus ajustes",
+      "message": "Revisa tu conexión e inténtalo de nuevo."
+    }
   },
   "inventory": {
     "title": "Inventario",

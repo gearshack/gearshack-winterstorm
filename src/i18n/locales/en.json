@@ -87,17 +87,102 @@
   },
   "settings": {
     "account": "Account",
-    "signedInAs": "Signed in as",
     "language": "Language",
     "languageHint": "Gearshack uses your device language. You can change it for this app in the system settings.",
-    "openSystemSettings": "Open system settings",
     "about": "About",
     "version": "Version",
-    "signOutError": "Sign out failed. Please try again."
-  },
-  "placeholder": {
-    "title": "Coming soon",
-    "body": "{{section}} will be built in an upcoming phase. Until then you'll find everything in the web app."
+    "signOutError": "Sign out failed. Please try again.",
+    "languageValue": "Device language",
+    "support": "Contact support",
+    "signingOut": "Signing out…",
+    "saveFailed": "Your changes could not be saved. Please try again.",
+    "legal": {
+      "privacy": "Privacy policy",
+      "terms": "Terms of service",
+      "imprint": "Legal notice"
+    },
+    "profile": {
+      "open": "Edit profile",
+      "title": "Edit profile",
+      "displayName": "Display name",
+      "trailName": "Trail name",
+      "trailNamePlaceholder": "Optional",
+      "bio": "About you",
+      "bioCounter": "{{used}} of {{max}} characters",
+      "webHint": "Profile photo and location can be changed in the web app for now.",
+      "errors": {
+        "displayName": {
+          "tooShort": "Please enter at least {{min}} characters.",
+          "tooLong": "The name can have at most {{max}} characters."
+        },
+        "trailName": {
+          "tooShort": "A trail name needs at least {{min}} characters.",
+          "tooLong": "A trail name can have at most {{max}} characters."
+        },
+        "bio": "The description can have at most {{max}} characters."
+      }
+    },
+    "preferences": {
+      "title": "Preferences",
+      "units": "Units and currency",
+      "weightUnit": "Weight unit",
+      "weightExample": "Example: 1,250 g is shown as {{example}}.",
+      "currency": "Currency",
+      "currencyExample": "Example: a price of 1,234.50 is shown as {{example}}."
+    },
+    "safety": {
+      "title": "Privacy and safety",
+      "blocked": "Blocked users",
+      "footer": "People you block cannot start a conversation with you, and you no longer see their posts."
+    },
+    "blocked": {
+      "title": "Blocked users",
+      "intro": "You do not see posts or replies from these people.",
+      "unblock": "Unblock",
+      "unblockFailed": "The block could not be removed. Please try again.",
+      "empty": {
+        "title": "No blocked users",
+        "message": "You can block people from their posts on the community board."
+      },
+      "error": {
+        "title": "The list could not be loaded",
+        "message": "Check your connection and try again."
+      }
+    },
+    "delete": {
+      "action": "Delete account",
+      "title": "Delete account",
+      "noticeTitle": "Your account is deleted after {{days}} days",
+      "notice": "We mark your account for deletion today and delete it for good after {{days}} days. If you sign in again before then, you can restore it.",
+      "whatTitle": "What is deleted",
+      "what": "Your profile, gear inventory, loadouts, trips, posts, messages and all other data linked to your account.",
+      "subscriptionTitle": "Subscription",
+      "subscription": "Deleting your account does not cancel a subscription. Cancel it in your Apple ID settings so you are not charged again.",
+      "manageSubscriptions": "Manage subscriptions",
+      "confirmLabel": "Type {{word}} to confirm",
+      "confirmTitle": "Delete your account?",
+      "confirmMessage": "Your account will be deleted for good after {{days}} days.",
+      "confirmAction": "Delete account",
+      "errors": {
+        "sanctioned": "This account cannot be deleted right now. Please contact support.",
+        "failed": "Your account could not be deleted. Please try again."
+      }
+    },
+    "deleted": {
+      "title": "Your account is marked for deletion",
+      "message": "It will be deleted for good on {{date}}. Until then you can restore it.",
+      "restore": "Restore account",
+      "restoreFailed": "Your account could not be restored. Please try again.",
+      "expired": "The restore period is over. Your account is being deleted."
+    },
+    "suspended": {
+      "title": "Your account is suspended",
+      "message": "Please contact support at {{email}}."
+    },
+    "error": {
+      "title": "Your settings could not be loaded",
+      "message": "Check your connection and try again."
+    }
   },
   "inventory": {
     "title": "Inventory",

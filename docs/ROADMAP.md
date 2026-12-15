@@ -12,11 +12,11 @@ Jede Phase ist ein eigener Pull Request mit Tests. Vor dem Abschluss: `npm run l
 | 2 | Inventar: Liste, Suche, Filter, Detail, Anlegen/Bearbeiten, Foto-Upload | fertig |
 | 3 | Loadouts: Packlisten, Gewichtsauswertung, Teile aus dem Inventar hinzufügen, Duplizieren | fertig (Teilen per Link folgt, siehe „Bekannte Lücken“) |
 | 4 | Trips (Web: „Trip Reports“): Liste, Detail mit Auswertung „genutzt / nicht genutzt“, Anlegen und Bearbeiten, Tour aus einer Packliste planen; Feature-Schalter des Webs | fertig (Bereich erscheint erst, wenn der Schalter `trip_reports` an ist, siehe „Bekannte Lücken“) |
-| 5 | Community: Pinnwand, Wiki, Shakedowns | Pinnwand fertig (Liste mit Suche und Schlagwörtern, Beitrag mit Antworten, Schreiben und Ändern, Melden, Blockieren); Wiki und Shakedowns folgen |
+| 5 | Community: Pinnwand, Wiki, Shakedowns | Pinnwand fertig (Liste mit Suche und Schlagwörtern, Beitrag mit Antworten, Schreiben und Ändern, Melden, Blockieren); Wiki und Shakedowns zurückgestellt (in Produktion fast ohne Inhalt: kein veröffentlichter Wiki-Artikel, 2 Shakedowns), kommen zuletzt |
 | 6 | Nachrichten, Freunde, Folgen, Benachrichtigungen, Push | offen |
 | 7 | VIP-Loadouts und Angebote | offen |
 | 8 | Abo per In-App-Kauf (StoreKit), Abgleich mit dem Konto im Web | offen, braucht Produkte in App Store Connect |
-| 9 | Einstellungen, Profil, Konto löschen (Apple 5.1.1 v), Datenexport | offen |
+| 9 | Einstellungen, Profil, Konto löschen (Apple 5.1.1 v), Datenexport | Einstellungen fertig (Profil bearbeiten, Einheiten und Währung, Blockierte verwalten, Rechtliches, Support, Konto löschen und wiederherstellen); Datenexport und Abo-Zeile folgen (Abo mit Phase 8) |
 | 10 | Fehler-Tracking (Sentry), Datenschutz-Manifest, Barrierefreiheit-Durchgang, App-Store-Material | offen |
 
 ## Was nur Jyn erledigen kann
@@ -44,8 +44,17 @@ Neue Phasen prüfen ihren Schalter, bevor sie einen Bereich zeigen.
 
 ## Bekannte Lücken
 
-- Kontolöschung in der Web-API verlangt ein Passwort. Nutzer mit Apple- oder Google-Login haben keines: dafür braucht es eine andere
-  Bestätigung (Phase 9, benötigt eine kleine Änderung im Web-Backend).
+- Konto löschen: Die Web-API verlangt ein Passwort, das Nutzer mit Apple-, Google- oder Magic-Link-Anmeldung nicht haben. Die App
+  braucht die API nicht: Die Datenbank erlaubt das Vormerken der Löschung (`account_status` auf `deleted`, `deleted_at` gesetzt) und das
+  Zurücknehmen innerhalb von 30 Tagen ausdrücklich als Selbstbedienung (Trigger `trg_protect_profiles_status`); das Passwort ist nur
+  eine Hürde der Web-Oberfläche. Die App bestätigt durch Eintippen von DELETE, meldet ab und zeigt beim nächsten Anmelden eine
+  Seite zum Wiederherstellen. Die endgültige Löschung nach 30 Tagen macht der Server (Supabase Edge Function, nicht in diesen
+  Repos). **Offen für den Server:** Apple verlangt, beim endgültigen Löschen das Token von „Mit Apple anmelden“ zu widerrufen; das
+  geht nur serverseitig mit dem Apple-Schlüssel und gehört in diese Funktion.
+- Einstellungen: Profilfoto, Ort und Links pflegt man vorerst im Web (Foto-Upload braucht die Web-API, siehe Bearer-Auth). Datenexport
+  (DSGVO) gibt es nur im Web. Benachrichtigungs- und Privatsphäre-Einstellungen kommen mit Phase 6, die Abo-Zeile mit Phase 8.
+  Die Sprache folgt dem System (Pro-App-Sprache in den iOS-Einstellungen); die Rechtstexte öffnen im Browserfenster der App
+  (`/legal/privacy`, `/legal/agb`, `/legal/impressum` der Web-App, im Container nicht prüfbar).
 - Loadouts: Teilen per Link fehlt noch. Die Web-App legt dafür einen Schnappschuss in `loadout_shares` an (Format in
   `app/api/loadouts/[id]/share/route.ts`); das soll die App über die Web-API tun statt das Format nachzubauen. Das Titelbild
   der Packliste wird angezeigt, aber nicht in der App erzeugt (KI-Bild und Foto-Upload brauchen die Web-API).
@@ -59,7 +68,7 @@ Neue Phasen prüfen ihren Schalter, bevor sie einen Bereich zeigen.
   beim Anlegen über seine API an). Benachrichtigungen bei Antworten fehlen, weil Clients keine `notifications` anlegen dürfen (kommt mit
   Phase 6 über den Server). Die Meldegründe der App sind die der Datenbank (`spam`, `harassment`, `inappropriate_content`, `other`;
   die Web-Validierung nennt zusätzlich `off_topic`, das die Datenbank ablehnt). Blockieren schreibt in `user_blocks` (dieselbe Liste wie
-  im Web-Nachrichtenbereich) und blendet Beiträge und Antworten in der App aus; die Liste der Blockierten zum Aufheben kommt mit
-  Phase 9 (Einstellungen). Nicht umgesetzt: Banner, Ankündigungen und Freunde-Leiste der Community-Startseite, Verknüpfungen
+  im Web-Nachrichtenbereich) und blendet Beiträge und Antworten in der App aus; aufheben lässt sich die Sperre in den Einstellungen
+  („Blockierte Nutzer“). Nicht umgesetzt: Banner, Ankündigungen und Freunde-Leiste der Community-Startseite, Verknüpfungen
   eines Beitrags mit Packliste, Shakedown oder Marktplatz-Artikel (werden als Hinweis gezeigt, aber nicht angelegt).
 - Registrierung per Apple/Google umgeht das Web-Flag `public_signup` (gewollt: Registrierung ist offen).

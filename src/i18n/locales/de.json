@@ -87,17 +87,102 @@
   },
   "settings": {
     "account": "Konto",
-    "signedInAs": "Angemeldet als",
     "language": "Sprache",
     "languageHint": "Gearshack nutzt die Sprache deines Geräts. Du kannst sie für diese App in den Systemeinstellungen ändern.",
-    "openSystemSettings": "Systemeinstellungen öffnen",
     "about": "Über die App",
     "version": "Version",
-    "signOutError": "Abmelden fehlgeschlagen. Bitte erneut versuchen."
-  },
-  "placeholder": {
-    "title": "Kommt bald",
-    "body": "{{section}} wird in einer der nächsten Phasen gebaut. Bis dahin findest du alles in der Web-App."
+    "signOutError": "Abmelden fehlgeschlagen. Bitte erneut versuchen.",
+    "languageValue": "Gerätesprache",
+    "support": "Support kontaktieren",
+    "signingOut": "Abmelden…",
+    "saveFailed": "Deine Änderungen konnten nicht gespeichert werden. Bitte versuche es noch einmal.",
+    "legal": {
+      "privacy": "Datenschutzerklärung",
+      "terms": "Allgemeine Geschäftsbedingungen",
+      "imprint": "Impressum"
+    },
+    "profile": {
+      "open": "Profil bearbeiten",
+      "title": "Profil bearbeiten",
+      "displayName": "Anzeigename",
+      "trailName": "Trailname",
+      "trailNamePlaceholder": "Optional",
+      "bio": "Über dich",
+      "bioCounter": "{{used}} von {{max}} Zeichen",
+      "webHint": "Profilfoto und Ort kannst du vorerst in der Web-App ändern.",
+      "errors": {
+        "displayName": {
+          "tooShort": "Bitte gib mindestens {{min}} Zeichen ein.",
+          "tooLong": "Der Name darf höchstens {{max}} Zeichen haben."
+        },
+        "trailName": {
+          "tooShort": "Ein Trailname braucht mindestens {{min}} Zeichen.",
+          "tooLong": "Ein Trailname darf höchstens {{max}} Zeichen haben."
+        },
+        "bio": "Die Beschreibung darf höchstens {{max}} Zeichen haben."
+      }
+    },
+    "preferences": {
+      "title": "Einstellungen",
+      "units": "Einheiten und Währung",
+      "weightUnit": "Gewichtseinheit",
+      "weightExample": "Beispiel: 1.250 g erscheinen als {{example}}.",
+      "currency": "Währung",
+      "currencyExample": "Beispiel: ein Preis von 1.234,50 erscheint als {{example}}."
+    },
+    "safety": {
+      "title": "Datenschutz und Sicherheit",
+      "blocked": "Blockierte Nutzer",
+      "footer": "Wen du blockierst, kann keine Unterhaltung mit dir beginnen, und du siehst die Beiträge nicht mehr."
+    },
+    "blocked": {
+      "title": "Blockierte Nutzer",
+      "intro": "Beiträge und Antworten dieser Personen siehst du nicht.",
+      "unblock": "Entsperren",
+      "unblockFailed": "Die Sperre konnte nicht aufgehoben werden. Bitte versuche es noch einmal.",
+      "empty": {
+        "title": "Keine blockierten Nutzer",
+        "message": "Du kannst Personen über ihre Beiträge auf der Pinnwand blockieren."
+      },
+      "error": {
+        "title": "Die Liste konnte nicht geladen werden",
+        "message": "Prüfe deine Verbindung und versuche es noch einmal."
+      }
+    },
+    "delete": {
+      "action": "Konto löschen",
+      "title": "Konto löschen",
+      "noticeTitle": "Dein Konto wird nach {{days}} Tagen gelöscht",
+      "notice": "Wir merken dein Konto heute zur Löschung vor und löschen es nach {{days}} Tagen endgültig. Meldest du dich vorher wieder an, kannst du es wiederherstellen.",
+      "whatTitle": "Was gelöscht wird",
+      "what": "Dein Profil, dein Inventar, deine Loadouts, Touren, Beiträge, Nachrichten und alle weiteren Daten, die mit deinem Konto verknüpft sind.",
+      "subscriptionTitle": "Abo",
+      "subscription": "Mit dem Löschen des Kontos endet ein Abo nicht. Kündige es in den Einstellungen deiner Apple-ID, damit nichts mehr abgebucht wird.",
+      "manageSubscriptions": "Abos verwalten",
+      "confirmLabel": "Zum Bestätigen {{word}} eintippen",
+      "confirmTitle": "Konto löschen?",
+      "confirmMessage": "Dein Konto wird nach {{days}} Tagen endgültig gelöscht.",
+      "confirmAction": "Konto löschen",
+      "errors": {
+        "sanctioned": "Dieses Konto kann gerade nicht gelöscht werden. Bitte wende dich an den Support.",
+        "failed": "Dein Konto konnte nicht gelöscht werden. Bitte versuche es noch einmal."
+      }
+    },
+    "deleted": {
+      "title": "Dein Konto ist zur Löschung vorgemerkt",
+      "message": "Es wird am {{date}} endgültig gelöscht. Bis dahin kannst du es wiederherstellen.",
+      "restore": "Konto wiederherstellen",
+      "restoreFailed": "Dein Konto konnte nicht wiederhergestellt werden. Bitte versuche es noch einmal.",
+      "expired": "Die Frist zum Wiederherstellen ist abgelaufen. Dein Konto wird gelöscht."
+    },
+    "suspended": {
+      "title": "Dein Konto ist gesperrt",
+      "message": "Bitte wende dich an den Support: {{email}}."
+    },
+    "error": {
+      "title": "Deine Einstellungen konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es noch einmal."
+    }
   },
   "inventory": {
     "title": "Inventar",

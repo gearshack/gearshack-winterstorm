@@ -87,17 +87,102 @@
   },
   "settings": {
     "account": "Compte",
-    "signedInAs": "Connecté en tant que",
     "language": "Langue",
     "languageHint": "Gearshack utilise la langue de votre appareil. Vous pouvez la modifier pour cette app dans les réglages système.",
-    "openSystemSettings": "Ouvrir les réglages système",
     "about": "À propos",
     "version": "Version",
-    "signOutError": "Échec de la déconnexion. Veuillez réessayer."
-  },
-  "placeholder": {
-    "title": "Bientôt disponible",
-    "body": "{{section}} sera développé dans une prochaine phase. D'ici là, vous trouverez tout dans l'application web."
+    "signOutError": "Échec de la déconnexion. Veuillez réessayer.",
+    "languageValue": "Langue de l'appareil",
+    "support": "Contacter le support",
+    "signingOut": "Déconnexion…",
+    "saveFailed": "Tes modifications n'ont pas pu être enregistrées. Réessaie.",
+    "legal": {
+      "privacy": "Politique de confidentialité",
+      "terms": "Conditions d'utilisation",
+      "imprint": "Mentions légales"
+    },
+    "profile": {
+      "open": "Modifier le profil",
+      "title": "Modifier le profil",
+      "displayName": "Nom affiché",
+      "trailName": "Nom de sentier",
+      "trailNamePlaceholder": "Facultatif",
+      "bio": "À propos de toi",
+      "bioCounter": "{{used}} sur {{max}} caractères",
+      "webHint": "La photo de profil et le lieu se modifient pour l'instant dans l'application web.",
+      "errors": {
+        "displayName": {
+          "tooShort": "Saisis au moins {{min}} caractères.",
+          "tooLong": "Le nom peut comporter {{max}} caractères au maximum."
+        },
+        "trailName": {
+          "tooShort": "Un nom de sentier demande au moins {{min}} caractères.",
+          "tooLong": "Un nom de sentier peut comporter {{max}} caractères au maximum."
+        },
+        "bio": "La description peut comporter {{max}} caractères au maximum."
+      }
+    },
+    "preferences": {
+      "title": "Préférences",
+      "units": "Unités et devise",
+      "weightUnit": "Unité de poids",
+      "weightExample": "Exemple : 1 250 g s'affiche comme {{example}}.",
+      "currency": "Devise",
+      "currencyExample": "Exemple : un prix de 1 234,50 s'affiche comme {{example}}."
+    },
+    "safety": {
+      "title": "Confidentialité et sécurité",
+      "blocked": "Utilisateurs bloqués",
+      "footer": "Les personnes que tu bloques ne peuvent pas démarrer de conversation avec toi, et tu ne vois plus leurs publications."
+    },
+    "blocked": {
+      "title": "Utilisateurs bloqués",
+      "intro": "Tu ne vois ni les publications ni les réponses de ces personnes.",
+      "unblock": "Débloquer",
+      "unblockFailed": "Le blocage n'a pas pu être levé. Réessaie.",
+      "empty": {
+        "title": "Aucun utilisateur bloqué",
+        "message": "Tu peux bloquer des personnes depuis leurs publications sur le babillard de la communauté."
+      },
+      "error": {
+        "title": "La liste n'a pas pu être chargée",
+        "message": "Vérifie ta connexion et réessaie."
+      }
+    },
+    "delete": {
+      "action": "Supprimer le compte",
+      "title": "Supprimer le compte",
+      "noticeTitle": "Ton compte sera supprimé dans {{days}} jours",
+      "notice": "Nous marquons ton compte pour suppression aujourd'hui et le supprimons définitivement après {{days}} jours. Si tu te reconnectes avant, tu peux le restaurer.",
+      "whatTitle": "Ce qui est supprimé",
+      "what": "Ton profil, ton inventaire de matériel, tes loadouts, sorties, publications, messages et toutes les autres données liées à ton compte.",
+      "subscriptionTitle": "Abonnement",
+      "subscription": "Supprimer le compte n'annule pas un abonnement. Annule-le dans les réglages de ton identifiant Apple pour ne plus être débité.",
+      "manageSubscriptions": "Gérer les abonnements",
+      "confirmLabel": "Saisis {{word}} pour confirmer",
+      "confirmTitle": "Supprimer ton compte ?",
+      "confirmMessage": "Ton compte sera supprimé définitivement après {{days}} jours.",
+      "confirmAction": "Supprimer le compte",
+      "errors": {
+        "sanctioned": "Ce compte ne peut pas être supprimé pour le moment. Contacte le support.",
+        "failed": "Ton compte n'a pas pu être supprimé. Réessaie."
+      }
+    },
+    "deleted": {
+      "title": "Ton compte est marqué pour suppression",
+      "message": "Il sera supprimé définitivement le {{date}}. D'ici là, tu peux le restaurer.",
+      "restore": "Restaurer le compte",
+      "restoreFailed": "Ton compte n'a pas pu être restauré. Réessaie.",
+      "expired": "Le délai de restauration est dépassé. Ton compte est en cours de suppression."
+    },
+    "suspended": {
+      "title": "Ton compte est suspendu",
+      "message": "Contacte le support : {{email}}."
+    },
+    "error": {
+      "title": "Tes réglages n'ont pas pu être chargés",
+      "message": "Vérifie ta connexion et réessaie."
+    }
   },
   "inventory": {
     "title": "Inventaire",

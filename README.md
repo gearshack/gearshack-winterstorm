@@ -6,7 +6,7 @@ bleibt Quelle für Daten, Backend und Texte.
 
 ## Stand
 
-Dieses Repo enthält das **Grundgerüst** und die Fachbereiche **Inventar**, **Loadouts** und **Trips** (Plan und Fortschritt: [docs/ROADMAP.md](docs/ROADMAP.md)):
+Dieses Repo enthält das **Grundgerüst** und die Fachbereiche **Inventar**, **Loadouts**, **Trips**, **Community (Pinnwand)** und **Einstellungen** (Plan und Fortschritt: [docs/ROADMAP.md](docs/ROADMAP.md)):
 
 - Projektstruktur, Navigation (Expo Router, Tab-Leiste mit Inventar, Loadouts, Trips, Community, Einstellungen)
 - Supabase-Client mit Session in der Keychain (verschlüsselter Speicher des Geräts)
@@ -22,10 +22,13 @@ Dieses Repo enthält das **Grundgerüst** und die Fachbereiche **Inventar**, **L
   Ausrüstung abhaken, Anlegen und Bearbeiten, Tour aus einer Packliste planen (Schnappschuss der Ausrüstung), Löschen. Der Bereich folgt
   dem Feature-Schalter `trip_reports` des Webs und erscheint erst, wenn er an ist.
 - **Feature-Schalter:** Die App wertet die Schalter des Webs aus (`feature_flags`), damit sie nur zeigt, was dort freigegeben ist.
-- Community und die Einstellungen sind noch Platzhalter.
+- **Community:** Pinnwand mit Suche und Schlagwörtern, Beiträge mit Antworten, Schreiben und Ändern, Melden und Blockieren
+  (Apple 1.2). Der Bereich folgt dem Schalter `community` des Webs.
+- **Einstellungen:** Profil bearbeiten, Gewichtseinheit und Währung, Blockierte verwalten, Rechtstexte, Support, Abmelden und
+  **Konto löschen** (30 Tage Frist, danach wiederherstellbar; Apple 5.1.1 v).
 
-Noch nicht enthalten: Nachrichten, Social, Community, Angebote, In-App-Kauf für das Abo,
-Push, Konto löschen in der App, Fehler-Tracking.
+Noch nicht enthalten: Nachrichten, Social, Wiki, Shakedowns, Angebote, In-App-Kauf für das Abo,
+Push, Fehler-Tracking.
 
 ## Loslegen
 

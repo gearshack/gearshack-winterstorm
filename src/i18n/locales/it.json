@@ -87,17 +87,102 @@
   },
   "settings": {
     "account": "Account",
-    "signedInAs": "Accesso effettuato come",
     "language": "Lingua",
     "languageHint": "Gearshack usa la lingua del dispositivo. Puoi cambiarla per questa app nelle impostazioni di sistema.",
-    "openSystemSettings": "Apri le impostazioni di sistema",
     "about": "Informazioni",
     "version": "Versione",
-    "signOutError": "Disconnessione non riuscita. Riprova."
-  },
-  "placeholder": {
-    "title": "Presto disponibile",
-    "body": "{{section}} verrà realizzato in una delle prossime fasi. Fino ad allora trovi tutto nell'app web."
+    "signOutError": "Disconnessione non riuscita. Riprova.",
+    "languageValue": "Lingua del dispositivo",
+    "support": "Contatta l'assistenza",
+    "signingOut": "Disconnessione…",
+    "saveFailed": "Non è stato possibile salvare le modifiche. Riprova.",
+    "legal": {
+      "privacy": "Informativa sulla privacy",
+      "terms": "Condizioni di utilizzo",
+      "imprint": "Note legali"
+    },
+    "profile": {
+      "open": "Modifica profilo",
+      "title": "Modifica profilo",
+      "displayName": "Nome visualizzato",
+      "trailName": "Soprannome da sentiero",
+      "trailNamePlaceholder": "Facoltativo",
+      "bio": "Su di te",
+      "bioCounter": "{{used}} di {{max}} caratteri",
+      "webHint": "Per ora la foto del profilo e la località si modificano nell'app web.",
+      "errors": {
+        "displayName": {
+          "tooShort": "Inserisci almeno {{min}} caratteri.",
+          "tooLong": "Il nome può avere al massimo {{max}} caratteri."
+        },
+        "trailName": {
+          "tooShort": "Un soprannome da sentiero richiede almeno {{min}} caratteri.",
+          "tooLong": "Un soprannome da sentiero può avere al massimo {{max}} caratteri."
+        },
+        "bio": "La descrizione può avere al massimo {{max}} caratteri."
+      }
+    },
+    "preferences": {
+      "title": "Preferenze",
+      "units": "Unità e valuta",
+      "weightUnit": "Unità di peso",
+      "weightExample": "Esempio: 1.250 g viene mostrato come {{example}}.",
+      "currency": "Valuta",
+      "currencyExample": "Esempio: un prezzo di 1.234,50 viene mostrato come {{example}}."
+    },
+    "safety": {
+      "title": "Privacy e sicurezza",
+      "blocked": "Utenti bloccati",
+      "footer": "Le persone che blocchi non possono iniziare una conversazione con te e non vedi più i loro post."
+    },
+    "blocked": {
+      "title": "Utenti bloccati",
+      "intro": "Non vedi post né risposte di queste persone.",
+      "unblock": "Sblocca",
+      "unblockFailed": "Non è stato possibile rimuovere il blocco. Riprova.",
+      "empty": {
+        "title": "Nessun utente bloccato",
+        "message": "Puoi bloccare le persone dai loro post sulla bacheca della community."
+      },
+      "error": {
+        "title": "Non è stato possibile caricare l'elenco",
+        "message": "Controlla la connessione e riprova."
+      }
+    },
+    "delete": {
+      "action": "Elimina account",
+      "title": "Elimina account",
+      "noticeTitle": "Il tuo account sarà eliminato tra {{days}} giorni",
+      "notice": "Contrassegniamo oggi il tuo account per l'eliminazione e lo eliminiamo definitivamente dopo {{days}} giorni. Se accedi di nuovo prima, puoi ripristinarlo.",
+      "whatTitle": "Cosa viene eliminato",
+      "what": "Il tuo profilo, l'inventario dell'attrezzatura, i loadout, le uscite, i post, i messaggi e tutti gli altri dati collegati al tuo account.",
+      "subscriptionTitle": "Abbonamento",
+      "subscription": "Eliminare l'account non annulla un abbonamento. Annullalo nelle impostazioni del tuo ID Apple per non essere più addebitato.",
+      "manageSubscriptions": "Gestisci abbonamenti",
+      "confirmLabel": "Scrivi {{word}} per confermare",
+      "confirmTitle": "Eliminare il tuo account?",
+      "confirmMessage": "Il tuo account sarà eliminato definitivamente dopo {{days}} giorni.",
+      "confirmAction": "Elimina account",
+      "errors": {
+        "sanctioned": "Questo account non può essere eliminato al momento. Contatta l'assistenza.",
+        "failed": "Non è stato possibile eliminare il tuo account. Riprova."
+      }
+    },
+    "deleted": {
+      "title": "Il tuo account è contrassegnato per l'eliminazione",
+      "message": "Sarà eliminato definitivamente il {{date}}. Fino ad allora puoi ripristinarlo.",
+      "restore": "Ripristina account",
+      "restoreFailed": "Non è stato possibile ripristinare il tuo account. Riprova.",
+      "expired": "Il periodo per il ripristino è terminato. Il tuo account è in fase di eliminazione."
+    },
+    "suspended": {
+      "title": "Il tuo account è sospeso",
+      "message": "Contatta l'assistenza: {{email}}."
+    },
+    "error": {
+      "title": "Non è stato possibile caricare le tue impostazioni",
+      "message": "Controlla la connessione e riprova."
+    }
   },
   "inventory": {
     "title": "Inventario",

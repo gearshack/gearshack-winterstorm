@@ -9,7 +9,7 @@ import { Text } from './text';
 export interface ButtonProps {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'destructive';
   loading?: boolean;
   disabled?: boolean;
   /** Optionales Symbol links vom Titel (z. B. Google-Logo). */
@@ -33,9 +33,9 @@ export function Button({
   const inactive = disabled || loading;
 
   const background =
-    variant === 'primary' ? palette.primary : variant === 'secondary' ? palette.surface : 'transparent';
+    variant === 'primary' ? palette.primary : variant === 'destructive' ? palette.destructive : variant === 'secondary' ? palette.surface : 'transparent';
   const borderColor = variant === 'secondary' ? palette.border : 'transparent';
-  const labelColor = variant === 'primary' ? palette.onPrimary : variant === 'ghost' ? palette.primary : palette.text;
+  const labelColor = variant === 'primary' || variant === 'destructive' ? palette.onPrimary : variant === 'ghost' ? palette.primary : palette.text;
 
   return (
     <Pressable
@@ -49,7 +49,8 @@ export function Button({
         styles.base,
         { backgroundColor: background, borderColor, opacity: inactive ? 0.6 : 1 },
         pressed && variant === 'primary' && { backgroundColor: palette.primaryPressed },
-        pressed && variant !== 'primary' && { backgroundColor: palette.surfaceMuted },
+        pressed && variant === 'destructive' && { opacity: 0.85 },
+        pressed && (variant === 'secondary' || variant === 'ghost') && { backgroundColor: palette.surfaceMuted },
         style,
       ]}>
       {loading ? (

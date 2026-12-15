@@ -1,0 +1,87 @@
+import { fireEvent, screen, waitFor } from '@testing-library/react-native';
+import * as Linking from 'expo-linking';
+import * as WebBrowser from 'expo-web-browser';
+
+import SettingsScreen, { SUPPORT_EMAIL } from '@/app/(app)/settings/index';
+import { profile } from '@/test/profile-fixtures';
+import * as routerMock from '@/test/expo-router-mock';
+import { renderScreen } from '@/test/render';
+
+jest.mock('expo-router', () => jest.requireActual('@/test/expo-router-mock'));
+jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn() }));
+jest.mock('expo-linking', () => ({ openSettings: jest.fn(), openURL: jest.fn(), createURL: jest.fn() }));
+jest.mock('expo-constants', () => ({ __esModule: true, default: { expoConfig: { version: '1.2.3' } } }));
+jest.mock('@/lib/env', () => ({ env: { apiUrl: 'https://example.test' } }));
+
+const mockSignOut = jest.fn();
+jest.mock('@/features/auth/actions', () => ({ signOut: () => mockSignOut() }));
+jest.mock('@/features/auth/session-provider', () => ({ useSession: () => ({ session: { user: { email: 'jyn@example.com' } }, isLoading: false }) }));
+
+let mockProfile: ReturnType<typeof profile> | null | undefined;
+jest.mock('@/features/profile/queries', () => ({ useProfile: () => ({ data: mockProfile }) }));
+
+beforeEach(() => {
+  jest.clearAllMocks();
+  mockProfile = profile({ displayName: 'Jyn Berg', weightUnit: 'kg', currency: 'USD' });
+  mockSignOut.mockResolvedValue(undefined);
+});
+
+describe('SettingsScreen', () => {
+  it('zeigt Profilkarte mit Name und E-Mail und aktuelle Einheiten', async () => {
+    await renderScreen(<SettingsScreen />);
+    expect(screen.getByText('Jyn Berg')).toBeTruthy();
+    expect(screen.getByText('jyn@example.com')).toBeTruthy();
+    expect(screen.getByText('kg · USD')).toBeTruthy();
+    expect(screen.getByText('1.2.3')).toBeTruthy();
+  });
+
+  it('nimmt die E-Mail als Namen, solange es kein Profil gibt', async () => {
+    mockProfile = undefined;
+    await renderScreen(<SettingsScreen />);
+    expect(screen.getByLabelText('Edit profile: jyn@example.com')).toBeTruthy();
+  });
+
+  it('führt zu Profil, Einheiten, Blockierten und Konto löschen', async () => {
+    await renderScreen(<SettingsScreen />);
+    await fireEvent.press(screen.getByTestId('settings-profile'));
+    await fireEvent.press(screen.getByTestId('settings-preferences'));
+    await fireEvent.press(screen.getByTestId('settings-blocked'));
+    await fireEvent.press(screen.getByTestId('settings-delete-account'));
+    expect(routerMock.router.push.mock.calls.map((call) => call[0])).toEqual(['/settings/profile', '/settings/preferences', '/settings/blocked', '/settings/delete-account']);
+  });
+
+  it('öffnet die Rechtstexte der Web-App im Browserfenster', async () => {
+    await renderScreen(<SettingsScreen />);
+    await fireEvent.press(screen.getByTestId('settings-legal-privacy'));
+    await fireEvent.press(screen.getByTestId('settings-legal-terms'));
+    await fireEvent.press(screen.getByTestId('settings-legal-imprint'));
+    expect((WebBrowser.openBrowserAsync as jest.Mock).mock.calls.map((call) => call[0])).toEqual([
+      'https://example.test/legal/privacy',
+      'https://example.test/legal/agb',
+      'https://example.test/legal/impressum',
+    ]);
+  });
+
+  it('öffnet das Mailprogramm für den Support und die Systemeinstellungen für die Sprache', async () => {
+    await renderScreen(<SettingsScreen />);
+    await fireEvent.press(screen.getByTestId('settings-support'));
+    expect(Linking.openURL).toHaveBeenCalledWith(`mailto:${SUPPORT_EMAIL}`);
+    await fireEvent.press(screen.getByLabelText('Language, Device language'));
+    expect(Linking.openSettings).toHaveBeenCalled();
+  });
+
+  it('meldet ab', async () => {
+    await renderScreen(<SettingsScreen />);
+    await fireEvent.press(screen.getByTestId('settings-sign-out'));
+    await waitFor(() => expect(mockSignOut).toHaveBeenCalledTimes(1));
+  });
+
+  it('zeigt einen Fehler, wenn das Abmelden scheitert, und lässt es erneut zu', async () => {
+    mockSignOut.mockRejectedValueOnce(new Error('offline'));
+    await renderScreen(<SettingsScreen />);
+    await fireEvent.press(screen.getByTestId('settings-sign-out'));
+    expect(await screen.findByText('Sign out failed. Please try again.')).toBeTruthy();
+    await fireEvent.press(screen.getByTestId('settings-sign-out'));
+    await waitFor(() => expect(mockSignOut).toHaveBeenCalledTimes(2));
+  });
+});

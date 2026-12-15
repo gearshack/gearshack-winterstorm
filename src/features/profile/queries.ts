@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 
 import { useUserId } from '@/features/auth/use-user-id';
@@ -15,6 +15,10 @@ const profileSchema = z.object({
   subscription_tier: z.string().nullish(),
   subscription_status: z.string().nullish(),
   account_type: z.string().nullish(),
+  trail_name: z.string().nullish(),
+  bio: z.string().nullish(),
+  account_status: z.string().nullish(),
+  deleted_at: z.string().nullish(),
 });
 
 export interface Profile {
@@ -27,6 +31,12 @@ export interface Profile {
   subscriptionTier: string;
   subscriptionStatus: string;
   accountType: string;
+  trailName: string | null;
+  bio: string | null;
+  /** `active`, `deleted` (zur Löschung vorgemerkt), `suspended` oder `banned`. */
+  accountStatus: string;
+  /** Zeitpunkt, zu dem die Löschung vorgemerkt wurde; sonst null. */
+  deletedAt: string | null;
 }
 
 export const profileKeys = {
@@ -47,11 +57,15 @@ export function mapProfileRow(row: unknown): Profile | null {
     subscriptionTier: p.subscription_tier ?? 'free',
     subscriptionStatus: p.subscription_status ?? 'free',
     accountType: p.account_type ?? 'standard',
+    trailName: p.trail_name ?? null,
+    bio: p.bio ?? null,
+    accountStatus: p.account_status ?? 'active',
+    deletedAt: p.deleted_at ?? null,
   };
 }
 
-const PROFILE_COLUMNS =
-  'id, display_name, avatar_url, cf_avatar_id, preferred_weight_unit, preferred_currency, subscription_tier, subscription_status, account_type';
+export const PROFILE_COLUMNS =
+  'id, display_name, avatar_url, cf_avatar_id, preferred_weight_unit, preferred_currency, subscription_tier, subscription_status, account_type, trail_name, bio, account_status, deleted_at';
 
 /** Eigenes Profil. Liefert bei Fehlern Standardwerte statt zu blockieren (Einheiten sind nur Anzeige). */
 export function useProfile() {
@@ -71,4 +85,51 @@ export function useProfile() {
 export function usePreferences(): { weightUnit: WeightDisplayUnit; currency: string } {
   const { data } = useProfile();
   return { weightUnit: data?.weightUnit ?? 'g', currency: data?.currency ?? 'EUR' };
+}
+
+/** Felder des eigenen Profils, die die App ändern darf (Spaltennamen der Datenbank). */
+export interface ProfileChanges {
+  display_name?: string;
+  trail_name?: string | null;
+  bio?: string | null;
+  preferred_weight_unit?: WeightDisplayUnit;
+  preferred_currency?: string;
+}
+
+/** Wendet Änderungen (Spaltennamen der Datenbank) auf das zwischengespeicherte Profil an, damit die Anzeige sofort stimmt. */
+export function applyProfileChanges(profile: Profile, changes: ProfileChanges): Profile {
+  return {
+    ...profile,
+    displayName: changes.display_name ?? profile.displayName,
+    trailName: changes.trail_name !== undefined ? changes.trail_name : profile.trailName,
+    bio: changes.bio !== undefined ? changes.bio : profile.bio,
+    weightUnit: changes.preferred_weight_unit ?? profile.weightUnit,
+    currency: changes.preferred_currency ?? profile.currency,
+  };
+}
+
+/**
+ * Ändert das eigene Profil. Die Anzeige folgt sofort; scheitert das Speichern, kehrt sie zum alten Stand zurück.
+ * Die Schreibrechte regelt die RLS-Richtlinie der Tabelle.
+ */
+export function useUpdateProfile() {
+  const userId = useUserId();
+  const client = useQueryClient();
+  const key = profileKeys.detail(userId);
+  return useMutation({
+    mutationFn: async (changes: ProfileChanges): Promise<void> => {
+      const { error } = await supabase.from('profiles').update(changes).eq('id', userId);
+      if (error) throw error;
+    },
+    onMutate: async (changes) => {
+      await client.cancelQueries({ queryKey: key });
+      const previous = client.getQueryData<Profile | null>(key);
+      if (previous) client.setQueryData<Profile | null>(key, applyProfileChanges(previous, changes));
+      return { previous };
+    },
+    onError: (_error, _changes, context) => {
+      if (context?.previous) client.setQueryData(key, context.previous);
+    },
+    onSettled: () => client.invalidateQueries({ queryKey: key }),
+  });
 }
