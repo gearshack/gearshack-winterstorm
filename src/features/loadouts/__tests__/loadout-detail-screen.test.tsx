@@ -33,6 +33,8 @@ jest.mock('@/features/loadouts/queries', () => ({
   useDuplicateLoadout: () => ({ mutate: mockDuplicate }),
   useActivityTypes: () => ({ data: [] }),
 }));
+let mockTripsEnabled = true;
+jest.mock('@/features/flags/queries', () => ({ useFeatureFlag: () => ({ enabled: mockTripsEnabled, isLoading: false }) }));
 jest.mock('@/features/profile/queries', () => ({ usePreferences: () => ({ weightUnit: 'g', currency: 'EUR' }) }));
 jest.mock('@/features/categories/queries', () => {
   const { buildCategoryIndex, parseCategories } = jest.requireActual('@/features/categories');
@@ -49,6 +51,7 @@ jest.mock('@/features/categories/queries', () => {
 beforeEach(() => {
   jest.clearAllMocks();
   routerMock.params.current = { id: 'l1' };
+  mockTripsEnabled = true;
   mockLoadout = loadout(
     { name: 'Alpen im August', description: 'Hüttentour', activity_types: ['hiking'], seasons: ['summer'], trip_date: '2026-08-01' },
     [
@@ -123,6 +126,18 @@ describe('LoadoutDetailScreen', () => {
     await renderScreen(<LoadoutDetailScreen />);
     expect(screen.getByText('This loadout is empty')).toBeTruthy();
     expect(screen.getByTestId('weight-summary').props.accessibilityLabel).toContain('Base weight: 0 g');
+  });
+
+  it('plant eine Tour mit dieser Packliste, solange Touren freigeschaltet sind', async () => {
+    await renderScreen(<LoadoutDetailScreen />);
+    await fireEvent.press(screen.getByLabelText('Plan a trip'));
+    expect(routerMock.router.push).toHaveBeenCalledWith({ pathname: '/trips/form', params: { loadoutId: 'l1' } });
+  });
+
+  it('bietet keine Tourplanung an, wenn Touren für den Nutzer aus sind', async () => {
+    mockTripsEnabled = false;
+    await renderScreen(<LoadoutDetailScreen />);
+    expect(screen.queryByLabelText('Plan a trip')).toBeNull();
   });
 
   it('fragt vor dem Löschen nach und löscht erst nach Bestätigung', async () => {

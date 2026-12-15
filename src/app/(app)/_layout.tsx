@@ -1,6 +1,7 @@
 import { NativeTabs } from 'expo-router/native-tabs';
 import { useTranslation } from 'react-i18next';
 
+import { useFeatureFlag } from '@/features/flags/queries';
 import { usePalette } from '@/theme/use-theme';
 
 /**
@@ -11,6 +12,8 @@ import { usePalette } from '@/theme/use-theme';
 export default function AppTabsLayout() {
   const { t } = useTranslation();
   const palette = usePalette();
+  // Die Bereiche folgen den Schaltern des Webs (Admin-Bereich): Was dort aus ist, zeigt auch die App nicht.
+  const { enabled: tripsEnabled } = useFeatureFlag('trip_reports');
 
   return (
     <NativeTabs tintColor={palette.primary} backgroundColor={palette.background} indicatorColor={palette.primaryTint}>
@@ -26,7 +29,7 @@ export default function AppTabsLayout() {
         <NativeTabs.Trigger.Icon sf="list.bullet.clipboard" md="checklist" />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="trips">
+      <NativeTabs.Trigger name="trips" hidden={!tripsEnabled}>
         <NativeTabs.Trigger.Label>{t('nav.trips')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'map', selected: 'map.fill' }} md="map" />
       </NativeTabs.Trigger>

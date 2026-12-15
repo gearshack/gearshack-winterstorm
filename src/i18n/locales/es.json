@@ -324,7 +324,8 @@
         "title": "Esta lista está vacía",
         "message": "Añade material de tu inventario para ver cuánto pesa tu mochila.",
         "noInventory": "Tu inventario está vacío. Añade primero material allí y luego elígelo para esta lista."
-      }
+      },
+      "planTrip": "Planificar un viaje"
     },
     "item": {
       "unknown": "Material que ya no está en tu inventario",
@@ -403,6 +404,122 @@
       "summer": "Verano",
       "fall": "Otoño",
       "winter": "Invierno"
+    }
+  },
+  "trips": {
+    "title": "Viajes",
+    "searchPlaceholder": "Buscar viajes",
+    "add": "Nuevo viaje",
+    "dateRange": "{{start}} – {{end}}",
+    "sections": {
+      "upcoming": "Próximos",
+      "past": "Pasados"
+    },
+    "status": {
+      "running": "En curso"
+    },
+    "empty": {
+      "title": "Aún no hay viajes",
+      "message": "Planifica un viaje, lleva una lista de equipo y marca después lo que realmente usaste. Así tu próxima mochila será más ligera.",
+      "action": "Planificar un viaje"
+    },
+    "emptyFiltered": {
+      "title": "Sin resultados",
+      "message": "Ningún viaje coincide con tu búsqueda."
+    },
+    "error": {
+      "title": "No se pudieron cargar los viajes",
+      "message": "Comprueba tu conexión e inténtalo de nuevo."
+    },
+    "row": {
+      "openHint": "Abre el viaje",
+      "days": "Días: {{days}}",
+      "weight": "Peso: {{weight}}"
+    },
+    "detail": {
+      "notFound": "Viaje no encontrado",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "deleteTitle": "¿Eliminar «{{title}}»?",
+      "deleteMessage": "Se eliminan el viaje y su registro de equipo. Tu inventario y tus listas de equipo no cambian.",
+      "deleteFailed": "No se pudo eliminar el viaje. Inténtalo de nuevo.",
+      "days": "Días: {{days}}",
+      "loadout": "Lista de equipo",
+      "openLoadout": "Abrir lista de equipo",
+      "loadoutGone": "La lista de equipo ya no existe. El registro de equipo del viaje se conserva.",
+      "location": "Lugar: {{location}}"
+    },
+    "summary": {
+      "usedOf": "{{used}} de {{items}} usados",
+      "total": "Llevado",
+      "used": "Usado",
+      "unused": "Sin usar",
+      "missing": "{{missing}} sin peso, por eso todos los pesos son valores mínimos.",
+      "tip": "Sin usar: {{weight}}. La próxima vez puedes dejarlo en casa."
+    },
+    "gear": {
+      "title": "Equipo",
+      "help": "Todo empieza como usado. Desactiva lo que se quedó en la mochila.",
+      "unknownWeight": "Sin peso",
+      "toggleHint": "Cambia entre usado y sin usar",
+      "toggleFailed": "No se pudo guardar el cambio. Inténtalo de nuevo.",
+      "empty": {
+        "title": "Sin equipo registrado",
+        "message": "Este viaje no tiene lista de equipo, así que no hay nada que marcar. Elige una lista al planificar el próximo viaje."
+      },
+      "emptyUsed": "No has marcado nada como usado.",
+      "emptyUnused": "Todo se usó. Nada se quedó en la mochila."
+    },
+    "filter": {
+      "all": "Todo",
+      "used": "Usado",
+      "unused": "Sin usar"
+    },
+    "form": {
+      "addTitle": "Nuevo viaje",
+      "editTitle": "Editar viaje",
+      "sections": {
+        "basics": "Viaje",
+        "dates": "Fechas",
+        "gear": "Equipo"
+      },
+      "fields": {
+        "title": "Nombre",
+        "location": "Lugar",
+        "description": "Descripción",
+        "startDate": "Inicio",
+        "endDate": "Fin",
+        "activity": "Actividad",
+        "loadout": "Lista de equipo"
+      },
+      "placeholders": {
+        "title": "p. ej. Kungsleden en agosto",
+        "location": "p. ej. Abisko, Suecia",
+        "endDate": "Opcional; si no, un día",
+        "loadout": "Sin lista de equipo"
+      },
+      "errors": {
+        "titleRequired": "Introduce un nombre.",
+        "titleTooLong": "El nombre puede tener como máximo 200 caracteres.",
+        "locationTooLong": "El lugar puede tener como máximo 500 caracteres.",
+        "descriptionTooLong": "La descripción puede tener como máximo 2000 caracteres.",
+        "startInvalid": "Elige una fecha de inicio válida.",
+        "endBeforeStart": "El fin no puede ser anterior al inicio."
+      },
+      "saveFailed": "No se pudo guardar el viaje. Inténtalo de nuevo.",
+      "activitiesFailed": "No se pudieron cargar las actividades. Toca para reintentar.",
+      "loadoutHelp": "El equipo de la lista se copia como instantánea. Los cambios posteriores en la lista no afectan a este viaje.",
+      "loadoutLocked": "La lista de equipo no se puede cambiar una vez creado el viaje."
+    },
+    "picker": {
+      "title": "Elegir lista de equipo",
+      "none": "Sin lista de equipo",
+      "noneMessage": "Planificar el viaje sin registro de equipo",
+      "items": "Artículos: {{items}}",
+      "empty": {
+        "title": "Aún no hay listas de equipo",
+        "message": "Crea primero una lista de equipo para llevar su equipo a un viaje."
+      }
     }
   }
 }

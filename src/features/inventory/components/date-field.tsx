@@ -16,15 +16,22 @@ export interface DateFieldProps {
   onChange: (value: string | null) => void;
   /** Erlaubt Daten in der Zukunft (z. B. Reisedatum). Standard: nur bis heute (z. B. Kaufdatum). */
   allowFuture?: boolean;
+  /** Frühestes wählbares Datum ("YYYY-MM-DD"), z. B. der Start einer Tour für das Enddatum. */
+  minimumDate?: string | null;
+  /** Wert, der beim ersten Antippen gesetzt wird. Standard: heute. */
+  initialValue?: string;
+  /** Zeigt "Datum entfernen". Pflichtfelder (Startdatum) schalten es ab. Standard: an. */
+  clearable?: boolean;
 }
 
 /** Datumsfeld: ohne Wert eine Auswahlzeile, mit Wert der native Datumswähler und "Datum entfernen". */
-export function DateField({ label, placeholder, value, onChange, allowFuture = false }: DateFieldProps) {
+export function DateField({ label, placeholder, value, onChange, allowFuture = false, minimumDate, initialValue, clearable = true }: DateFieldProps) {
   const { t } = useTranslation();
   const date = safeDateOnly(value);
+  const minimum = safeDateOnly(minimumDate ?? null) ?? undefined;
 
   if (!date) {
-    return <SelectRow label={label} placeholder={placeholder} onPress={() => onChange(toDateOnly(new Date()))} trailing={<View />} />;
+    return <SelectRow label={label} placeholder={placeholder} onPress={() => onChange(initialValue ?? toDateOnly(new Date()))} trailing={<View />} />;
   }
 
   return (
@@ -33,16 +40,19 @@ export function DateField({ label, placeholder, value, onChange, allowFuture = f
         <Text variant="bodySm" style={styles.label}>
           {label}
         </Text>
-        <Pressable accessibilityRole="button" hitSlop={8} onPress={() => onChange(null)}>
-          <Text variant="caption" tone="primary">
-            {t('inventory.form.clearDate')}
-          </Text>
-        </Pressable>
+        {clearable ? (
+          <Pressable accessibilityRole="button" hitSlop={8} onPress={() => onChange(null)}>
+            <Text variant="caption" tone="primary">
+              {t('inventory.form.clearDate')}
+            </Text>
+          </Pressable>
+        ) : null}
       </View>
       <DateTimePicker
         value={date}
         mode="date"
         display="compact"
+        minimumDate={minimum}
         maximumDate={allowFuture ? undefined : new Date()}
         accessibilityLabel={label}
         onChange={(_event, selected) => {

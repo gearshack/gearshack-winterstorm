@@ -30,6 +30,7 @@ import {
   useRemoveLoadoutItem,
   useUpdateLoadoutItem,
 } from '@/features/loadouts/queries';
+import { useFeatureFlag } from '@/features/flags/queries';
 import { usePreferences } from '@/features/profile/queries';
 import { formatDate, formatWeight } from '@/lib/format';
 import { cfImageUrl } from '@/lib/images';
@@ -47,6 +48,7 @@ export default function LoadoutDetailScreen() {
   const { index } = useCategoryIndex();
   const { weightUnit } = usePreferences();
   const tagsFor = useLoadoutTags();
+  const { enabled: tripsEnabled } = useFeatureFlag('trip_reports');
 
   const addItems = useAddLoadoutItems();
   const updateItem = useUpdateLoadoutItem();
@@ -161,6 +163,11 @@ export default function LoadoutDetailScreen() {
           <Stack.Toolbar.MenuAction icon="pencil" onPress={() => router.push({ pathname: '/loadouts/form', params: { id: current.id } })}>
             {t('loadouts.detail.edit')}
           </Stack.Toolbar.MenuAction>
+          {tripsEnabled ? (
+            <Stack.Toolbar.MenuAction icon="map" onPress={() => router.push({ pathname: '/trips/form', params: { loadoutId: current.id } })}>
+              {t('loadouts.detail.planTrip')}
+            </Stack.Toolbar.MenuAction>
+          ) : null}
           <Stack.Toolbar.MenuAction icon="plus.square.on.square" onPress={copy}>
             {t('loadouts.detail.duplicate')}
           </Stack.Toolbar.MenuAction>

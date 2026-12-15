@@ -324,7 +324,8 @@
         "title": "Cette liste est vide",
         "message": "Ajoutez du matériel de votre inventaire pour voir le poids de votre sac.",
         "noInventory": "Votre inventaire est vide. Ajoutez-y d’abord du matériel, puis choisissez-le pour cette liste."
-      }
+      },
+      "planTrip": "Planifier une sortie"
     },
     "item": {
       "unknown": "Matériel absent de votre inventaire",
@@ -403,6 +404,122 @@
       "summer": "Été",
       "fall": "Automne",
       "winter": "Hiver"
+    }
+  },
+  "trips": {
+    "title": "Sorties",
+    "searchPlaceholder": "Rechercher des sorties",
+    "add": "Nouvelle sortie",
+    "dateRange": "{{start}} – {{end}}",
+    "sections": {
+      "upcoming": "À venir",
+      "past": "Passées"
+    },
+    "status": {
+      "running": "En cours"
+    },
+    "empty": {
+      "title": "Aucune sortie pour l’instant",
+      "message": "Planifie une sortie, emporte une liste de matériel et note ensuite ce que tu as vraiment utilisé. Ton prochain sac sera plus léger.",
+      "action": "Planifier une sortie"
+    },
+    "emptyFiltered": {
+      "title": "Aucun résultat",
+      "message": "Aucune sortie ne correspond à ta recherche."
+    },
+    "error": {
+      "title": "Impossible de charger les sorties",
+      "message": "Vérifie ta connexion et réessaie."
+    },
+    "row": {
+      "openHint": "Ouvre la sortie",
+      "days": "Jours : {{days}}",
+      "weight": "Poids : {{weight}}"
+    },
+    "detail": {
+      "notFound": "Sortie introuvable",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer « {{title}} » ?",
+      "deleteMessage": "La sortie et son relevé de matériel sont supprimés. Ton inventaire et tes listes de matériel restent inchangés.",
+      "deleteFailed": "Impossible de supprimer la sortie. Réessaie.",
+      "days": "Jours : {{days}}",
+      "loadout": "Liste de matériel",
+      "openLoadout": "Ouvrir la liste de matériel",
+      "loadoutGone": "La liste de matériel n’existe plus. Le relevé de matériel de la sortie est conservé.",
+      "location": "Lieu : {{location}}"
+    },
+    "summary": {
+      "usedOf": "{{used}} sur {{items}} utilisés",
+      "total": "Emporté",
+      "used": "Utilisé",
+      "unused": "Non utilisé",
+      "missing": "{{missing}} sans poids, tous les poids sont donc des valeurs minimales.",
+      "tip": "Non utilisé : {{weight}}. Tu peux le laisser à la maison la prochaine fois."
+    },
+    "gear": {
+      "title": "Matériel",
+      "help": "Tout commence comme utilisé. Désactive ce qui est resté dans le sac.",
+      "unknownWeight": "Sans poids",
+      "toggleHint": "Bascule entre utilisé et non utilisé",
+      "toggleFailed": "Impossible d’enregistrer la modification. Réessaie.",
+      "empty": {
+        "title": "Aucun matériel enregistré",
+        "message": "Cette sortie n’a pas de liste de matériel, il n’y a donc rien à cocher. Choisis une liste pour ta prochaine sortie."
+      },
+      "emptyUsed": "Tu n’as rien marqué comme utilisé.",
+      "emptyUnused": "Tout a été utilisé. Rien n’est resté dans le sac."
+    },
+    "filter": {
+      "all": "Tout",
+      "used": "Utilisé",
+      "unused": "Non utilisé"
+    },
+    "form": {
+      "addTitle": "Nouvelle sortie",
+      "editTitle": "Modifier la sortie",
+      "sections": {
+        "basics": "Sortie",
+        "dates": "Dates",
+        "gear": "Matériel"
+      },
+      "fields": {
+        "title": "Nom",
+        "location": "Lieu",
+        "description": "Description",
+        "startDate": "Début",
+        "endDate": "Fin",
+        "activity": "Activité",
+        "loadout": "Liste de matériel"
+      },
+      "placeholders": {
+        "title": "p. ex. Kungsleden en août",
+        "location": "p. ex. Abisko, Suède",
+        "endDate": "Facultatif, sinon un jour",
+        "loadout": "Aucune liste de matériel"
+      },
+      "errors": {
+        "titleRequired": "Saisis un nom.",
+        "titleTooLong": "Le nom peut contenir 200 caractères au maximum.",
+        "locationTooLong": "Le lieu peut contenir 500 caractères au maximum.",
+        "descriptionTooLong": "La description peut contenir 2000 caractères au maximum.",
+        "startInvalid": "Choisis une date de début valide.",
+        "endBeforeStart": "La fin ne peut pas précéder le début."
+      },
+      "saveFailed": "Impossible d’enregistrer la sortie. Réessaie.",
+      "activitiesFailed": "Impossible de charger les activités. Touche pour réessayer.",
+      "loadoutHelp": "Le matériel de la liste est copié comme instantané. Les modifications ultérieures de la liste n’affectent pas cette sortie.",
+      "loadoutLocked": "La liste de matériel ne peut plus être changée une fois la sortie créée."
+    },
+    "picker": {
+      "title": "Choisir une liste de matériel",
+      "none": "Aucune liste de matériel",
+      "noneMessage": "Planifier la sortie sans relevé de matériel",
+      "items": "Articles : {{items}}",
+      "empty": {
+        "title": "Aucune liste de matériel",
+        "message": "Crée d’abord une liste de matériel pour emporter son contenu en sortie."
+      }
     }
   }
 }

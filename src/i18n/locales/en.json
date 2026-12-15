@@ -324,7 +324,8 @@
         "title": "This loadout is empty",
         "message": "Add gear from your inventory to see how much your pack weighs.",
         "noInventory": "Your inventory is empty. Add gear there first, then pick it for this loadout."
-      }
+      },
+      "planTrip": "Plan a trip"
     },
     "item": {
       "unknown": "Gear no longer in your inventory",
@@ -403,6 +404,122 @@
       "summer": "Summer",
       "fall": "Autumn",
       "winter": "Winter"
+    }
+  },
+  "trips": {
+    "title": "Trips",
+    "searchPlaceholder": "Search trips",
+    "add": "New trip",
+    "dateRange": "{{start}} – {{end}}",
+    "sections": {
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
+    "status": {
+      "running": "Ongoing"
+    },
+    "empty": {
+      "title": "No trips yet",
+      "message": "Plan a trip, take a loadout along and mark afterwards what you really used. That is how your next pack gets lighter.",
+      "action": "Plan a trip"
+    },
+    "emptyFiltered": {
+      "title": "No matches",
+      "message": "No trip matches your search."
+    },
+    "error": {
+      "title": "Trips could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "row": {
+      "openHint": "Opens the trip",
+      "days": "Days: {{days}}",
+      "weight": "Weight: {{weight}}"
+    },
+    "detail": {
+      "notFound": "Trip not found",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteTitle": "Delete “{{title}}”?",
+      "deleteMessage": "The trip and its gear record are removed. Your inventory and loadouts stay unchanged.",
+      "deleteFailed": "The trip could not be deleted. Please try again.",
+      "days": "Days: {{days}}",
+      "loadout": "Loadout",
+      "openLoadout": "Open loadout",
+      "loadoutGone": "The loadout no longer exists. The gear record of the trip stays.",
+      "location": "Location: {{location}}"
+    },
+    "summary": {
+      "usedOf": "{{used}} of {{items}} used",
+      "total": "Carried",
+      "used": "Used",
+      "unused": "Not used",
+      "missing": "{{missing}} without weight, so all weights are minimum values.",
+      "tip": "Not used: {{weight}}. You can leave that at home next time."
+    },
+    "gear": {
+      "title": "Gear",
+      "help": "Everything starts as used. Switch off what stayed in your pack.",
+      "unknownWeight": "No weight",
+      "toggleHint": "Switches between used and not used",
+      "toggleFailed": "The change could not be saved. Please try again.",
+      "empty": {
+        "title": "No gear recorded",
+        "message": "This trip has no loadout, so there is no gear to check off. Choose a loadout when you plan the next trip."
+      },
+      "emptyUsed": "You have not marked anything as used.",
+      "emptyUnused": "Everything was used. Nothing stayed in the pack."
+    },
+    "filter": {
+      "all": "All",
+      "used": "Used",
+      "unused": "Not used"
+    },
+    "form": {
+      "addTitle": "New trip",
+      "editTitle": "Edit trip",
+      "sections": {
+        "basics": "Trip",
+        "dates": "Dates",
+        "gear": "Gear"
+      },
+      "fields": {
+        "title": "Name",
+        "location": "Location",
+        "description": "Description",
+        "startDate": "Start",
+        "endDate": "End",
+        "activity": "Activity",
+        "loadout": "Loadout"
+      },
+      "placeholders": {
+        "title": "e.g. Kungsleden in August",
+        "location": "e.g. Abisko, Sweden",
+        "endDate": "Optional, otherwise one day",
+        "loadout": "No loadout"
+      },
+      "errors": {
+        "titleRequired": "Please enter a name.",
+        "titleTooLong": "The name can have at most 200 characters.",
+        "locationTooLong": "The location can have at most 500 characters.",
+        "descriptionTooLong": "The description can have at most 2000 characters.",
+        "startInvalid": "Please choose a valid start date.",
+        "endBeforeStart": "The end can not be before the start."
+      },
+      "saveFailed": "The trip could not be saved. Please try again.",
+      "activitiesFailed": "Activities could not be loaded. Tap to try again.",
+      "loadoutHelp": "The loadout's gear is copied as a snapshot. Later changes to the loadout do not affect this trip.",
+      "loadoutLocked": "The loadout can not be changed once the trip exists."
+    },
+    "picker": {
+      "title": "Choose loadout",
+      "none": "No loadout",
+      "noneMessage": "Plan the trip without a gear record",
+      "items": "Items: {{items}}",
+      "empty": {
+        "title": "No loadouts yet",
+        "message": "Create a loadout first to take its gear along on a trip."
+      }
     }
   }
 }

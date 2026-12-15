@@ -6,7 +6,7 @@ bleibt Quelle für Daten, Backend und Texte.
 
 ## Stand
 
-Dieses Repo enthält das **Grundgerüst** und die Fachbereiche **Inventar** und **Loadouts** (Plan und Fortschritt: [docs/ROADMAP.md](docs/ROADMAP.md)):
+Dieses Repo enthält das **Grundgerüst** und die Fachbereiche **Inventar**, **Loadouts** und **Trips** (Plan und Fortschritt: [docs/ROADMAP.md](docs/ROADMAP.md)):
 
 - Projektstruktur, Navigation (Expo Router, Tab-Leiste mit Inventar, Loadouts, Trips, Community, Einstellungen)
 - Supabase-Client mit Session in der Keychain (verschlüsselter Speicher des Geräts)
@@ -18,9 +18,13 @@ Dieses Repo enthält das **Grundgerüst** und die Fachbereiche **Inventar** und 
 - **Loadouts:** Packlisten mit Suche und Sortierung, Detail mit Gewichtsübersicht (Basisgewicht, Getragen, Verbrauchbar,
   Gesamt, Gewichtsklasse wie im Web), Einträge nach Kategorie gruppiert, Teile per Mehrfachauswahl aus dem Inventar hinzufügen,
   Stückzahl sowie Getragen/Verbrauchbar/Luxus ändern, Anlegen, Bearbeiten, Duplizieren, Löschen
-- Trips, Community und die Einstellungen sind noch Platzhalter.
+- **Trips:** Touren nach anstehend und vergangen, Detail mit Auswertung (genutzt, nicht genutzt, unnötig mitgetragenes Gewicht),
+  Ausrüstung abhaken, Anlegen und Bearbeiten, Tour aus einer Packliste planen (Schnappschuss der Ausrüstung), Löschen. Der Bereich folgt
+  dem Feature-Schalter `trip_reports` des Webs und erscheint erst, wenn er an ist.
+- **Feature-Schalter:** Die App wertet die Schalter des Webs aus (`feature_flags`), damit sie nur zeigt, was dort freigegeben ist.
+- Community und die Einstellungen sind noch Platzhalter.
 
-Noch nicht enthalten: Trips, Nachrichten, Social, Community, Angebote, In-App-Kauf für das Abo,
+Noch nicht enthalten: Nachrichten, Social, Community, Angebote, In-App-Kauf für das Abo,
 Push, Konto löschen in der App, Fehler-Tracking.
 
 ## Loslegen

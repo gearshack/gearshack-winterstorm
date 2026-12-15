@@ -11,7 +11,7 @@ Jede Phase ist ein eigener Pull Request mit Tests. Vor dem Abschluss: `npm run l
 | 1 | Grundgerüst, Login (E-Mail, Magic Link, Google, Apple), 5 Sprachen, Design-Tokens | fertig (PR 1) |
 | 2 | Inventar: Liste, Suche, Filter, Detail, Anlegen/Bearbeiten, Foto-Upload | fertig |
 | 3 | Loadouts: Packlisten, Gewichtsauswertung, Teile aus dem Inventar hinzufügen, Duplizieren | fertig (Teilen per Link folgt, siehe „Bekannte Lücken“) |
-| 4 | Trips und Trip-Berichte | offen |
+| 4 | Trips (Web: „Trip Reports“): Liste, Detail mit Auswertung „genutzt / nicht genutzt“, Anlegen und Bearbeiten, Tour aus einer Packliste planen; Feature-Schalter des Webs | fertig (Bereich erscheint erst, wenn der Schalter `trip_reports` an ist, siehe „Bekannte Lücken“) |
 | 5 | Community: Pinnwand, Shakedowns, Wiki | offen |
 | 6 | Nachrichten, Freunde, Folgen, Benachrichtigungen, Push | offen |
 | 7 | VIP-Loadouts und Angebote | offen |
@@ -24,7 +24,23 @@ Jede Phase ist ein eigener Pull Request mit Tests. Vor dem Abschluss: `npm run l
 - Apple-Developer-Konto, App in App Store Connect anlegen (Bundle-ID `app.gearshack.app`), EAS-Konto verknüpfen.
 - Release im Web-Repo: Token-Authentifizierung von `development` nach `main` und Deploy, sonst laufen `/api`-Aufrufe der App ins Leere.
 - Abo-Produkte und Preise in App Store Connect; Datenschutzangaben und Screenshots.
+- Feature-Schalter im Admin-Bereich des Webs einschalten, wo ein Bereich in der App erscheinen soll (siehe unten).
 - Test auf einem echten Gerät mit Development Build (Apple-/Google-Login brauchen ihn).
+
+## Feature-Schalter
+
+Das Web steuert Bereiche über die Tabelle `feature_flags` (Admin-Bereich). Die App wertet dieselben Schalter mit derselben
+Rangfolge aus (`src/features/flags`: persönliche Überschreibung, globaler Schalter, übergeordneter Schalter, Gruppe) und zeigt einen
+Bereich nur, wenn er für den Nutzer an ist. Stand der Produktionsdatenbank am 2026-12-15:
+
+| Schalter | Stand |
+| -------- | ----- |
+| `trip_reports` | aus für alle: der Touren-Tab der App bleibt verborgen, bis er eingeschaltet wird (gilt dann auch im Web) |
+| `community` (Pinnwand, Shakedowns, Wiki, Social) | an, aber nur für Admins |
+| `messaging` | aus |
+| `vip_area` | aus, vorgesehen für VIP und Admins |
+
+Neue Phasen prüfen ihren Schalter, bevor sie einen Bereich zeigen.
 
 ## Bekannte Lücken
 
@@ -34,4 +50,9 @@ Jede Phase ist ein eigener Pull Request mit Tests. Vor dem Abschluss: `npm run l
   `app/api/loadouts/[id]/share/route.ts`); das soll die App über die Web-API tun statt das Format nachzubauen. Das Titelbild
   der Packliste wird angezeigt, aber nicht in der App erzeugt (KI-Bild und Foto-Upload brauchen die Web-API).
   VIP-Packlisten und Referenzeinträge (Teile ohne Inventar-Verknüpfung) werden angezeigt und gewichtet, aber nicht neu angelegt.
+- Trips: Nicht umgesetzt sind der optionale Aufruf `/api/trips/app-signal/context` (KI-Gedächtnis), Notizen je Ausrüstungseintrag
+  und die Jahreszeiten einer Tour. Die Packliste lässt sich nach dem Anlegen nicht mehr wechseln (wie im Web, der Schnappschuss gilt).
+  Abweichungen vom Web, bewusst: Der Schnappschuss multipliziert das Gewicht mit der Stückzahl der Packliste (das Web speichert das
+  Einzelgewicht), und das Umschalten von „genutzt“ führt die Nutzungszähler der Ausrüstung mit (das Web ändert sie nur beim Anlegen und Löschen).
+  Beides ist im Code kommentiert und über Tests abgesichert.
 - Registrierung per Apple/Google umgeht das Web-Flag `public_signup` (gewollt: Registrierung ist offen).

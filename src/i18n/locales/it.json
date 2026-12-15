@@ -324,7 +324,8 @@
         "title": "Questa lista è vuota",
         "message": "Aggiungi attrezzatura dal tuo inventario per vedere quanto pesa lo zaino.",
         "noInventory": "Il tuo inventario è vuoto. Aggiungi prima l’attrezzatura lì, poi sceglila per questa lista."
-      }
+      },
+      "planTrip": "Pianifica un’uscita"
     },
     "item": {
       "unknown": "Attrezzatura non più nell’inventario",
@@ -403,6 +404,122 @@
       "summer": "Estate",
       "fall": "Autunno",
       "winter": "Inverno"
+    }
+  },
+  "trips": {
+    "title": "Uscite",
+    "searchPlaceholder": "Cerca uscite",
+    "add": "Nuova uscita",
+    "dateRange": "{{start}} – {{end}}",
+    "sections": {
+      "upcoming": "In programma",
+      "past": "Passate"
+    },
+    "status": {
+      "running": "In corso"
+    },
+    "empty": {
+      "title": "Ancora nessuna uscita",
+      "message": "Pianifica un’uscita, porta con te una lista attrezzatura e segna poi cosa hai usato davvero. Così il prossimo zaino sarà più leggero.",
+      "action": "Pianifica un’uscita"
+    },
+    "emptyFiltered": {
+      "title": "Nessun risultato",
+      "message": "Nessuna uscita corrisponde alla ricerca."
+    },
+    "error": {
+      "title": "Impossibile caricare le uscite",
+      "message": "Controlla la connessione e riprova."
+    },
+    "row": {
+      "openHint": "Apre l’uscita",
+      "days": "Giorni: {{days}}",
+      "weight": "Peso: {{weight}}"
+    },
+    "detail": {
+      "notFound": "Uscita non trovata",
+      "edit": "Modifica",
+      "delete": "Elimina",
+      "deleteTitle": "Eliminare «{{title}}»?",
+      "deleteMessage": "L’uscita e il suo elenco attrezzatura vengono rimossi. Inventario e liste attrezzatura restano invariati.",
+      "deleteFailed": "Impossibile eliminare l’uscita. Riprova.",
+      "days": "Giorni: {{days}}",
+      "loadout": "Lista attrezzatura",
+      "openLoadout": "Apri lista attrezzatura",
+      "loadoutGone": "La lista attrezzatura non esiste più. L’elenco attrezzatura dell’uscita resta.",
+      "location": "Luogo: {{location}}"
+    },
+    "summary": {
+      "usedOf": "{{used}} di {{items}} usati",
+      "total": "Portato",
+      "used": "Usato",
+      "unused": "Non usato",
+      "missing": "{{missing}} senza peso, quindi tutti i pesi sono valori minimi.",
+      "tip": "Non usato: {{weight}}. La prossima volta puoi lasciarlo a casa."
+    },
+    "gear": {
+      "title": "Attrezzatura",
+      "help": "Tutto parte come usato. Disattiva ciò che è rimasto nello zaino.",
+      "unknownWeight": "Senza peso",
+      "toggleHint": "Passa da usato a non usato",
+      "toggleFailed": "Impossibile salvare la modifica. Riprova.",
+      "empty": {
+        "title": "Nessuna attrezzatura registrata",
+        "message": "Questa uscita non ha una lista attrezzatura, quindi non c’è nulla da spuntare. Scegli una lista alla prossima uscita."
+      },
+      "emptyUsed": "Non hai segnato nulla come usato.",
+      "emptyUnused": "È stato usato tutto. Niente è rimasto nello zaino."
+    },
+    "filter": {
+      "all": "Tutto",
+      "used": "Usato",
+      "unused": "Non usato"
+    },
+    "form": {
+      "addTitle": "Nuova uscita",
+      "editTitle": "Modifica uscita",
+      "sections": {
+        "basics": "Uscita",
+        "dates": "Date",
+        "gear": "Attrezzatura"
+      },
+      "fields": {
+        "title": "Nome",
+        "location": "Luogo",
+        "description": "Descrizione",
+        "startDate": "Inizio",
+        "endDate": "Fine",
+        "activity": "Attività",
+        "loadout": "Lista attrezzatura"
+      },
+      "placeholders": {
+        "title": "es. Kungsleden ad agosto",
+        "location": "es. Abisko, Svezia",
+        "endDate": "Facoltativo, altrimenti un giorno",
+        "loadout": "Nessuna lista attrezzatura"
+      },
+      "errors": {
+        "titleRequired": "Inserisci un nome.",
+        "titleTooLong": "Il nome può avere al massimo 200 caratteri.",
+        "locationTooLong": "Il luogo può avere al massimo 500 caratteri.",
+        "descriptionTooLong": "La descrizione può avere al massimo 2000 caratteri.",
+        "startInvalid": "Scegli una data di inizio valida.",
+        "endBeforeStart": "La fine non può precedere l’inizio."
+      },
+      "saveFailed": "Impossibile salvare l’uscita. Riprova.",
+      "activitiesFailed": "Impossibile caricare le attività. Tocca per riprovare.",
+      "loadoutHelp": "L’attrezzatura della lista viene copiata come istantanea. Le modifiche successive alla lista non influiscono su questa uscita.",
+      "loadoutLocked": "La lista attrezzatura non si può più cambiare dopo aver creato l’uscita."
+    },
+    "picker": {
+      "title": "Scegli lista attrezzatura",
+      "none": "Nessuna lista attrezzatura",
+      "noneMessage": "Pianifica l’uscita senza elenco attrezzatura",
+      "items": "Articoli: {{items}}",
+      "empty": {
+        "title": "Ancora nessuna lista attrezzatura",
+        "message": "Crea prima una lista attrezzatura per portarne il contenuto in un’uscita."
+      }
     }
   }
 }

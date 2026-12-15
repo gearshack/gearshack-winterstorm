@@ -147,7 +147,11 @@ export function useDeleteLoadout() {
       if (error) throw error;
       return id;
     },
-    onSuccess: (id) => patchList(client, userId, (loadouts) => loadouts.filter((loadout) => loadout.id !== id)),
+    onSuccess: (id) => {
+      patchList(client, userId, (loadouts) => loadouts.filter((loadout) => loadout.id !== id));
+      // Touren verweisen per trips.loadout_id auf die Packliste (ON DELETE SET NULL).
+      void client.invalidateQueries({ queryKey: ['trips', userId] });
+    },
   });
 }
 

@@ -324,7 +324,8 @@
         "title": "Diese Packliste ist leer",
         "message": "Füge Ausrüstung aus deinem Inventar hinzu, um das Gewicht deines Rucksacks zu sehen.",
         "noInventory": "Dein Inventar ist leer. Lege dort zuerst Ausrüstung an und wähle sie dann für diese Packliste aus."
-      }
+      },
+      "planTrip": "Tour planen"
     },
     "item": {
       "unknown": "Ausrüstung nicht mehr im Inventar",
@@ -403,6 +404,122 @@
       "summer": "Sommer",
       "fall": "Herbst",
       "winter": "Winter"
+    }
+  },
+  "trips": {
+    "title": "Touren",
+    "searchPlaceholder": "Touren durchsuchen",
+    "add": "Neue Tour",
+    "dateRange": "{{start}} – {{end}}",
+    "sections": {
+      "upcoming": "Anstehend",
+      "past": "Vergangen"
+    },
+    "status": {
+      "running": "Läuft gerade"
+    },
+    "empty": {
+      "title": "Noch keine Touren",
+      "message": "Plane eine Tour, nimm eine Packliste mit und markiere danach, was du wirklich gebraucht hast. So wird dein nächster Rucksack leichter.",
+      "action": "Tour planen"
+    },
+    "emptyFiltered": {
+      "title": "Keine Treffer",
+      "message": "Keine Tour passt zu deiner Suche."
+    },
+    "error": {
+      "title": "Touren konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es erneut."
+    },
+    "row": {
+      "openHint": "Öffnet die Tour",
+      "days": "Tage: {{days}}",
+      "weight": "Gewicht: {{weight}}"
+    },
+    "detail": {
+      "notFound": "Tour nicht gefunden",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "deleteTitle": "„{{title}}“ löschen?",
+      "deleteMessage": "Die Tour und ihre Ausrüstungsliste werden entfernt. Dein Inventar und deine Packlisten bleiben unverändert.",
+      "deleteFailed": "Die Tour konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "days": "Tage: {{days}}",
+      "loadout": "Packliste",
+      "openLoadout": "Packliste öffnen",
+      "loadoutGone": "Die Packliste gibt es nicht mehr. Die Ausrüstungsliste der Tour bleibt erhalten.",
+      "location": "Ort: {{location}}"
+    },
+    "summary": {
+      "usedOf": "{{used}} von {{items}} genutzt",
+      "total": "Mitgenommen",
+      "used": "Genutzt",
+      "unused": "Nicht genutzt",
+      "missing": "{{missing}} ohne Gewicht, alle Gewichte sind deshalb Mindestwerte.",
+      "tip": "Nicht genutzt: {{weight}}. Das kannst du beim nächsten Mal zu Hause lassen."
+    },
+    "gear": {
+      "title": "Ausrüstung",
+      "help": "Alles beginnt als genutzt. Schalte aus, was im Rucksack geblieben ist.",
+      "unknownWeight": "Ohne Gewicht",
+      "toggleHint": "Wechselt zwischen genutzt und nicht genutzt",
+      "toggleFailed": "Die Änderung konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "empty": {
+        "title": "Keine Ausrüstung erfasst",
+        "message": "Diese Tour hat keine Packliste, deshalb gibt es nichts abzuhaken. Wähle bei der nächsten Tour eine Packliste."
+      },
+      "emptyUsed": "Du hast nichts als genutzt markiert.",
+      "emptyUnused": "Alles wurde genutzt. Nichts ist im Rucksack geblieben."
+    },
+    "filter": {
+      "all": "Alle",
+      "used": "Genutzt",
+      "unused": "Nicht genutzt"
+    },
+    "form": {
+      "addTitle": "Neue Tour",
+      "editTitle": "Tour bearbeiten",
+      "sections": {
+        "basics": "Tour",
+        "dates": "Zeitraum",
+        "gear": "Ausrüstung"
+      },
+      "fields": {
+        "title": "Name",
+        "location": "Ort",
+        "description": "Beschreibung",
+        "startDate": "Beginn",
+        "endDate": "Ende",
+        "activity": "Aktivität",
+        "loadout": "Packliste"
+      },
+      "placeholders": {
+        "title": "z. B. Kungsleden im August",
+        "location": "z. B. Abisko, Schweden",
+        "endDate": "Optional, sonst ein Tag",
+        "loadout": "Keine Packliste"
+      },
+      "errors": {
+        "titleRequired": "Bitte gib einen Namen ein.",
+        "titleTooLong": "Der Name darf höchstens 200 Zeichen haben.",
+        "locationTooLong": "Der Ort darf höchstens 500 Zeichen haben.",
+        "descriptionTooLong": "Die Beschreibung darf höchstens 2000 Zeichen haben.",
+        "startInvalid": "Bitte wähle ein gültiges Startdatum.",
+        "endBeforeStart": "Das Ende darf nicht vor dem Beginn liegen."
+      },
+      "saveFailed": "Die Tour konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "activitiesFailed": "Aktivitäten konnten nicht geladen werden. Tippe, um es erneut zu versuchen.",
+      "loadoutHelp": "Die Ausrüstung der Packliste wird als Schnappschuss übernommen. Spätere Änderungen an der Packliste wirken sich nicht auf diese Tour aus.",
+      "loadoutLocked": "Die Packliste lässt sich nach dem Anlegen der Tour nicht mehr ändern."
+    },
+    "picker": {
+      "title": "Packliste wählen",
+      "none": "Keine Packliste",
+      "noneMessage": "Tour ohne Ausrüstungsliste planen",
+      "items": "Teile: {{items}}",
+      "empty": {
+        "title": "Noch keine Packlisten",
+        "message": "Erstelle zuerst eine Packliste, um ihre Ausrüstung auf eine Tour mitzunehmen."
+      }
     }
   }
 }
