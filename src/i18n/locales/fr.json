@@ -260,5 +260,149 @@
         "openSettings": "Ouvrir les réglages"
       }
     }
+  },
+  "loadouts": {
+    "title": "Listes de matériel",
+    "searchPlaceholder": "Rechercher une liste",
+    "add": "Nouvelle liste",
+    "sort": {
+      "label": "Trier",
+      "recent": "Plus récentes d’abord",
+      "name": "Nom",
+      "tripDate": "Date de sortie",
+      "baseWeightAsc": "Poids de base, du plus léger au plus lourd",
+      "baseWeightDesc": "Poids de base, du plus lourd au plus léger"
+    },
+    "empty": {
+      "title": "Aucune liste pour l’instant",
+      "message": "Une liste de matériel, c’est ce que vous emportez pour une sortie. Ajoutez du matériel de votre inventaire et suivez votre poids de base d’un coup d’œil.",
+      "action": "Créer une liste"
+    },
+    "emptyFiltered": {
+      "title": "Aucun résultat",
+      "message": "Aucune liste ne correspond à votre recherche."
+    },
+    "error": {
+      "title": "Impossible de charger vos listes",
+      "message": "Vérifiez votre connexion et réessayez."
+    },
+    "row": {
+      "openHint": "Ouvre la liste",
+      "items": "Articles : {{items}}",
+      "base": "Base : {{weight}}",
+      "total": "Total : {{weight}}"
+    },
+    "weight": {
+      "base": "Poids de base",
+      "worn": "Porté",
+      "consumable": "Consommable",
+      "total": "Total",
+      "luxury": "Les articles de luxe ({{weight}}) sont inclus dans le poids de base.",
+      "missing": "{{missing}} sans poids : tous les poids sont donc des minimums."
+    },
+    "packClass": {
+      "ultralight": "Ultraléger",
+      "light": "Léger",
+      "standard": "Standard",
+      "heavy": "Lourd",
+      "very_heavy": "Très lourd"
+    },
+    "detail": {
+      "notFound": "Liste introuvable",
+      "edit": "Modifier",
+      "duplicate": "Dupliquer",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer « {{name}} » ?",
+      "deleteMessage": "La liste et ses entrées sont supprimées. Votre inventaire reste inchangé.",
+      "deleteFailed": "Impossible de supprimer la liste. Veuillez réessayer.",
+      "duplicateFailed": "Impossible de dupliquer la liste. Veuillez réessayer.",
+      "copyName": "{{name}} (copie)",
+      "addGear": "Ajouter du matériel",
+      "uncategorized": "Autres",
+      "tripOn": "Sortie le {{date}}",
+      "empty": {
+        "title": "Cette liste est vide",
+        "message": "Ajoutez du matériel de votre inventaire pour voir le poids de votre sac.",
+        "noInventory": "Votre inventaire est vide. Ajoutez-y d’abord du matériel, puis choisissez-le pour cette liste."
+      }
+    },
+    "item": {
+      "unknown": "Matériel absent de votre inventaire",
+      "openHint": "Ouvre les réglages de cet article",
+      "worn": "Porté",
+      "consumable": "Consommable",
+      "luxury": "Luxe",
+      "sheet": {
+        "title": "Réglages de l’article",
+        "quantity": "Quantité",
+        "decrease": "Diminuer la quantité",
+        "increase": "Augmenter la quantité",
+        "weightEach": "Poids unitaire",
+        "weightTotal": "Poids total",
+        "worn": "Porté sur soi",
+        "consumable": "Consommable (nourriture, combustible)",
+        "luxury": "Article de luxe",
+        "help": "Les articles portés et consommables ne comptent pas dans le poids de base.",
+        "showInInventory": "Afficher dans l’inventaire",
+        "remove": "Retirer de la liste",
+        "updateFailed": "Impossible d’enregistrer la modification. Veuillez réessayer.",
+        "removeFailed": "Impossible de retirer l’article. Veuillez réessayer."
+      }
+    },
+    "picker": {
+      "title": "Ajouter du matériel",
+      "search": "Rechercher dans votre matériel",
+      "add": "Ajouter",
+      "addSelected": "Ajouter ({{selected}})",
+      "failed": "Impossible d’ajouter le matériel. Veuillez réessayer.",
+      "empty": {
+        "title": "Rien à ajouter",
+        "message": "Tout le matériel correspondant figure déjà dans cette liste."
+      }
+    },
+    "form": {
+      "addTitle": "Nouvelle liste",
+      "editTitle": "Modifier la liste",
+      "saveFailed": "Impossible d’enregistrer la liste. Veuillez réessayer.",
+      "activitiesFailed": "Impossible de charger les activités. Touchez pour réessayer.",
+      "sections": {
+        "basics": "Informations de base"
+      },
+      "fields": {
+        "name": "Nom",
+        "description": "Description",
+        "tripDate": "Date de sortie",
+        "activities": "Activités",
+        "seasons": "Saisons"
+      },
+      "placeholders": {
+        "name": "p. ex. Alpes en août",
+        "tripDate": "Choisir une date"
+      },
+      "errors": {
+        "nameRequired": "Veuillez saisir un nom.",
+        "nameTooLong": "Le nom est trop long (120 caractères maximum).",
+        "descriptionTooLong": "La description est trop longue (2 000 caractères maximum)."
+      }
+    },
+    "activities": {
+      "hiking": "Randonnée",
+      "camping": "Camping",
+      "climbing": "Escalade",
+      "packrafting": "Packrafting",
+      "skiing": "Ski",
+      "backpacking": "Trek",
+      "snowshoing": "Raquettes",
+      "bikepacking": "Bikepacking",
+      "trail_running": "Trail",
+      "fishing": "Pêche",
+      "mountaineering": "Alpinisme"
+    },
+    "seasons": {
+      "spring": "Printemps",
+      "summer": "Été",
+      "fall": "Automne",
+      "winter": "Hiver"
+    }
   }
 }

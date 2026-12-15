@@ -260,5 +260,149 @@
         "openSettings": "Open settings"
       }
     }
+  },
+  "loadouts": {
+    "title": "Loadouts",
+    "searchPlaceholder": "Search loadouts",
+    "add": "New loadout",
+    "sort": {
+      "label": "Sort",
+      "recent": "Newest first",
+      "name": "Name",
+      "tripDate": "Trip date",
+      "baseWeightAsc": "Base weight, lightest first",
+      "baseWeightDesc": "Base weight, heaviest first"
+    },
+    "empty": {
+      "title": "No loadouts yet",
+      "message": "A loadout is the packing list for a trip. Add gear from your inventory and see your base weight at a glance.",
+      "action": "Create loadout"
+    },
+    "emptyFiltered": {
+      "title": "No matches",
+      "message": "No loadout matches your search."
+    },
+    "error": {
+      "title": "Couldn't load your loadouts",
+      "message": "Check your connection and try again."
+    },
+    "row": {
+      "openHint": "Opens the loadout",
+      "items": "Items: {{items}}",
+      "base": "Base: {{weight}}",
+      "total": "Total: {{weight}}"
+    },
+    "weight": {
+      "base": "Base weight",
+      "worn": "Worn",
+      "consumable": "Consumable",
+      "total": "Total",
+      "luxury": "Luxury items ({{weight}}) are included in the base weight.",
+      "missing": "{{missing}} without weight, so all weights are minimums."
+    },
+    "packClass": {
+      "ultralight": "Ultralight",
+      "light": "Light",
+      "standard": "Standard",
+      "heavy": "Heavy",
+      "very_heavy": "Very heavy"
+    },
+    "detail": {
+      "notFound": "Loadout not found",
+      "edit": "Edit",
+      "duplicate": "Duplicate",
+      "delete": "Delete",
+      "deleteTitle": "Delete “{{name}}”?",
+      "deleteMessage": "The loadout and its entries are removed. Your inventory stays untouched.",
+      "deleteFailed": "The loadout couldn't be deleted. Please try again.",
+      "duplicateFailed": "The loadout couldn't be duplicated. Please try again.",
+      "copyName": "{{name}} (copy)",
+      "addGear": "Add gear",
+      "uncategorized": "Other",
+      "tripOn": "Trip on {{date}}",
+      "empty": {
+        "title": "This loadout is empty",
+        "message": "Add gear from your inventory to see how much your pack weighs.",
+        "noInventory": "Your inventory is empty. Add gear there first, then pick it for this loadout."
+      }
+    },
+    "item": {
+      "unknown": "Gear no longer in your inventory",
+      "openHint": "Opens the settings for this item",
+      "worn": "Worn",
+      "consumable": "Consumable",
+      "luxury": "Luxury",
+      "sheet": {
+        "title": "Item settings",
+        "quantity": "Quantity",
+        "decrease": "Decrease quantity",
+        "increase": "Increase quantity",
+        "weightEach": "Weight each",
+        "weightTotal": "Weight total",
+        "worn": "Worn on the body",
+        "consumable": "Consumable (food, fuel)",
+        "luxury": "Luxury item",
+        "help": "Worn and consumable items don't count towards the base weight.",
+        "showInInventory": "Show in inventory",
+        "remove": "Remove from loadout",
+        "updateFailed": "The change couldn't be saved. Please try again.",
+        "removeFailed": "The item couldn't be removed. Please try again."
+      }
+    },
+    "picker": {
+      "title": "Add gear",
+      "search": "Search your gear",
+      "add": "Add",
+      "addSelected": "Add ({{selected}})",
+      "failed": "The gear couldn't be added. Please try again.",
+      "empty": {
+        "title": "Nothing to add",
+        "message": "All matching gear is already in this loadout."
+      }
+    },
+    "form": {
+      "addTitle": "New loadout",
+      "editTitle": "Edit loadout",
+      "saveFailed": "The loadout couldn't be saved. Please try again.",
+      "activitiesFailed": "Activities couldn't be loaded. Tap to try again.",
+      "sections": {
+        "basics": "Basics"
+      },
+      "fields": {
+        "name": "Name",
+        "description": "Description",
+        "tripDate": "Trip date",
+        "activities": "Activities",
+        "seasons": "Seasons"
+      },
+      "placeholders": {
+        "name": "e.g. Alps in August",
+        "tripDate": "Choose a date"
+      },
+      "errors": {
+        "nameRequired": "Please enter a name.",
+        "nameTooLong": "The name is too long (120 characters at most).",
+        "descriptionTooLong": "The description is too long (2,000 characters at most)."
+      }
+    },
+    "activities": {
+      "hiking": "Hiking",
+      "camping": "Camping",
+      "climbing": "Climbing",
+      "packrafting": "Packrafting",
+      "skiing": "Skiing",
+      "backpacking": "Backpacking",
+      "snowshoing": "Snowshoeing",
+      "bikepacking": "Bikepacking",
+      "trail_running": "Trail running",
+      "fishing": "Fishing",
+      "mountaineering": "Mountaineering"
+    },
+    "seasons": {
+      "spring": "Spring",
+      "summer": "Summer",
+      "fall": "Autumn",
+      "winter": "Winter"
+    }
   }
 }

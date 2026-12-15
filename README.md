@@ -6,7 +6,7 @@ bleibt Quelle für Daten, Backend und Texte.
 
 ## Stand
 
-Dieses Repo enthält das **Grundgerüst** und den ersten Fachbereich **Inventar** (Plan und Fortschritt: [docs/ROADMAP.md](docs/ROADMAP.md)):
+Dieses Repo enthält das **Grundgerüst** und die Fachbereiche **Inventar** und **Loadouts** (Plan und Fortschritt: [docs/ROADMAP.md](docs/ROADMAP.md)):
 
 - Projektstruktur, Navigation (Expo Router, Tab-Leiste mit Inventar, Loadouts, Trips, Community, Einstellungen)
 - Supabase-Client mit Session in der Keychain (verschlüsselter Speicher des Geräts)
@@ -15,9 +15,12 @@ Dieses Repo enthält das **Grundgerüst** und den ersten Fachbereich **Inventar*
 - Design-Tokens und Schriften aus dem Web-Design („Topographic Journal“), helles und dunkles Theme
 - **Inventar:** Liste mit Suche, Filtern, Sortierung und Kennzahlen, Detailansicht, Anlegen und Bearbeiten
   (Kategorie-Auswahl, Foto per Kamera oder Mediathek, Gewicht in der Einheit des Profils), Löschen, Favoriten
-- Loadouts, Trips, Community und die Einstellungen sind noch Platzhalter.
+- **Loadouts:** Packlisten mit Suche und Sortierung, Detail mit Gewichtsübersicht (Basisgewicht, Getragen, Verbrauchbar,
+  Gesamt, Gewichtsklasse wie im Web), Einträge nach Kategorie gruppiert, Teile per Mehrfachauswahl aus dem Inventar hinzufügen,
+  Stückzahl sowie Getragen/Verbrauchbar/Luxus ändern, Anlegen, Bearbeiten, Duplizieren, Löschen
+- Trips, Community und die Einstellungen sind noch Platzhalter.
 
-Noch nicht enthalten: Loadouts, Trips, Nachrichten, Social, Community, Angebote, In-App-Kauf für das Abo,
+Noch nicht enthalten: Trips, Nachrichten, Social, Community, Angebote, In-App-Kauf für das Abo,
 Push, Konto löschen in der App, Fehler-Tracking.
 
 ## Loslegen
@@ -85,7 +88,7 @@ docs/SETUP.md           Einrichtung von Supabase, Apple, Google, EAS
 
 ## Daten und Backend
 
-- **Direkt auf Supabase (unter RLS des Nutzers):** Inventar, Loadouts, Trips, Profil, Kategorien. Dafür reicht der anon-Key.
+- **Direkt auf Supabase (unter RLS des Nutzers):** Inventar, Loadouts (samt Einträgen und Titelbild-Verweis), Trips, Profil, Kategorien. Dafür reicht der anon-Key.
 - **Über die Web-API `/api/*`:** alles, was Server-Logik braucht (Foto-Upload zu Cloudflare Images, KI-Assistent,
   Konto löschen, Stripe-Themen im Web). Der Client [`src/lib/api.ts`](src/lib/api.ts) sendet das Supabase-Access-Token als
   Bearer-Token. Das Web-Backend braucht dafür die Token-Authentifizierung (Web-Repo, `docs/guides/mobile-app-api-auth.md`);

@@ -260,5 +260,149 @@
         "openSettings": "Einstellungen öffnen"
       }
     }
+  },
+  "loadouts": {
+    "title": "Packlisten",
+    "searchPlaceholder": "Packlisten durchsuchen",
+    "add": "Neue Packliste",
+    "sort": {
+      "label": "Sortieren",
+      "recent": "Neueste zuerst",
+      "name": "Name",
+      "tripDate": "Reisedatum",
+      "baseWeightAsc": "Basisgewicht, leichteste zuerst",
+      "baseWeightDesc": "Basisgewicht, schwerste zuerst"
+    },
+    "empty": {
+      "title": "Noch keine Packlisten",
+      "message": "Eine Packliste ist die Ausrüstungsliste für eine Tour. Füge Teile aus deinem Inventar hinzu und behalte dein Basisgewicht im Blick.",
+      "action": "Packliste erstellen"
+    },
+    "emptyFiltered": {
+      "title": "Keine Treffer",
+      "message": "Keine Packliste passt zu deiner Suche."
+    },
+    "error": {
+      "title": "Packlisten konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es erneut."
+    },
+    "row": {
+      "openHint": "Öffnet die Packliste",
+      "items": "Teile: {{items}}",
+      "base": "Basis: {{weight}}",
+      "total": "Gesamt: {{weight}}"
+    },
+    "weight": {
+      "base": "Basisgewicht",
+      "worn": "Getragen",
+      "consumable": "Verbrauchbar",
+      "total": "Gesamt",
+      "luxury": "Luxusteile ({{weight}}) sind im Basisgewicht enthalten.",
+      "missing": "{{missing}} ohne Gewicht, alle Gewichte sind deshalb Mindestwerte."
+    },
+    "packClass": {
+      "ultralight": "Ultraleicht",
+      "light": "Leicht",
+      "standard": "Standard",
+      "heavy": "Schwer",
+      "very_heavy": "Sehr schwer"
+    },
+    "detail": {
+      "notFound": "Packliste nicht gefunden",
+      "edit": "Bearbeiten",
+      "duplicate": "Duplizieren",
+      "delete": "Löschen",
+      "deleteTitle": "„{{name}}“ löschen?",
+      "deleteMessage": "Die Packliste und ihre Einträge werden entfernt. Dein Inventar bleibt unverändert.",
+      "deleteFailed": "Die Packliste konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "duplicateFailed": "Die Packliste konnte nicht dupliziert werden. Bitte versuche es erneut.",
+      "copyName": "{{name}} (Kopie)",
+      "addGear": "Ausrüstung hinzufügen",
+      "uncategorized": "Sonstiges",
+      "tripOn": "Reise am {{date}}",
+      "empty": {
+        "title": "Diese Packliste ist leer",
+        "message": "Füge Ausrüstung aus deinem Inventar hinzu, um das Gewicht deines Rucksacks zu sehen.",
+        "noInventory": "Dein Inventar ist leer. Lege dort zuerst Ausrüstung an und wähle sie dann für diese Packliste aus."
+      }
+    },
+    "item": {
+      "unknown": "Ausrüstung nicht mehr im Inventar",
+      "openHint": "Öffnet die Einstellungen für dieses Teil",
+      "worn": "Getragen",
+      "consumable": "Verbrauchbar",
+      "luxury": "Luxus",
+      "sheet": {
+        "title": "Teil-Einstellungen",
+        "quantity": "Anzahl",
+        "decrease": "Anzahl verringern",
+        "increase": "Anzahl erhöhen",
+        "weightEach": "Gewicht pro Stück",
+        "weightTotal": "Gewicht gesamt",
+        "worn": "Am Körper getragen",
+        "consumable": "Verbrauchbar (Essen, Brennstoff)",
+        "luxury": "Luxusteil",
+        "help": "Getragene und verbrauchbare Teile zählen nicht zum Basisgewicht.",
+        "showInInventory": "Im Inventar anzeigen",
+        "remove": "Aus der Packliste entfernen",
+        "updateFailed": "Die Änderung konnte nicht gespeichert werden. Bitte versuche es erneut.",
+        "removeFailed": "Das Teil konnte nicht entfernt werden. Bitte versuche es erneut."
+      }
+    },
+    "picker": {
+      "title": "Ausrüstung hinzufügen",
+      "search": "Deine Ausrüstung durchsuchen",
+      "add": "Hinzufügen",
+      "addSelected": "Hinzufügen ({{selected}})",
+      "failed": "Die Ausrüstung konnte nicht hinzugefügt werden. Bitte versuche es erneut.",
+      "empty": {
+        "title": "Nichts zum Hinzufügen",
+        "message": "Alle passenden Teile sind schon in dieser Packliste."
+      }
+    },
+    "form": {
+      "addTitle": "Neue Packliste",
+      "editTitle": "Packliste bearbeiten",
+      "saveFailed": "Die Packliste konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "activitiesFailed": "Aktivitäten konnten nicht geladen werden. Tippen zum Wiederholen.",
+      "sections": {
+        "basics": "Grunddaten"
+      },
+      "fields": {
+        "name": "Name",
+        "description": "Beschreibung",
+        "tripDate": "Reisedatum",
+        "activities": "Aktivitäten",
+        "seasons": "Jahreszeiten"
+      },
+      "placeholders": {
+        "name": "z. B. Alpen im August",
+        "tripDate": "Datum wählen"
+      },
+      "errors": {
+        "nameRequired": "Bitte gib einen Namen ein.",
+        "nameTooLong": "Der Name ist zu lang (höchstens 120 Zeichen).",
+        "descriptionTooLong": "Die Beschreibung ist zu lang (höchstens 2.000 Zeichen)."
+      }
+    },
+    "activities": {
+      "hiking": "Wandern",
+      "camping": "Camping",
+      "climbing": "Klettern",
+      "packrafting": "Packrafting",
+      "skiing": "Skifahren",
+      "backpacking": "Trekking",
+      "snowshoing": "Schneeschuhwandern",
+      "bikepacking": "Bikepacking",
+      "trail_running": "Trailrunning",
+      "fishing": "Angeln",
+      "mountaineering": "Bergsteigen"
+    },
+    "seasons": {
+      "spring": "Frühling",
+      "summer": "Sommer",
+      "fall": "Herbst",
+      "winter": "Winter"
+    }
   }
 }

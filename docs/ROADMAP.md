@@ -10,7 +10,7 @@ Jede Phase ist ein eigener Pull Request mit Tests. Vor dem Abschluss: `npm run l
 | ----- | ------ | ----- |
 | 1 | Grundgerüst, Login (E-Mail, Magic Link, Google, Apple), 5 Sprachen, Design-Tokens | fertig (PR 1) |
 | 2 | Inventar: Liste, Suche, Filter, Detail, Anlegen/Bearbeiten, Foto-Upload | fertig |
-| 3 | Loadouts: Packlisten, Gewichtsauswertung, Teilen | offen |
+| 3 | Loadouts: Packlisten, Gewichtsauswertung, Teile aus dem Inventar hinzufügen, Duplizieren | fertig (Teilen per Link folgt, siehe „Bekannte Lücken“) |
 | 4 | Trips und Trip-Berichte | offen |
 | 5 | Community: Pinnwand, Shakedowns, Wiki | offen |
 | 6 | Nachrichten, Freunde, Folgen, Benachrichtigungen, Push | offen |
@@ -30,4 +30,8 @@ Jede Phase ist ein eigener Pull Request mit Tests. Vor dem Abschluss: `npm run l
 
 - Kontolöschung in der Web-API verlangt ein Passwort. Nutzer mit Apple- oder Google-Login haben keines: dafür braucht es eine andere
   Bestätigung (Phase 9, benötigt eine kleine Änderung im Web-Backend).
+- Loadouts: Teilen per Link fehlt noch. Die Web-App legt dafür einen Schnappschuss in `loadout_shares` an (Format in
+  `app/api/loadouts/[id]/share/route.ts`); das soll die App über die Web-API tun statt das Format nachzubauen. Das Titelbild
+  der Packliste wird angezeigt, aber nicht in der App erzeugt (KI-Bild und Foto-Upload brauchen die Web-API).
+  VIP-Packlisten und Referenzeinträge (Teile ohne Inventar-Verknüpfung) werden angezeigt und gewichtet, aber nicht neu angelegt.
 - Registrierung per Apple/Google umgeht das Web-Flag `public_signup` (gewollt: Registrierung ist offen).

@@ -5,15 +5,20 @@ import type { ColorValue } from 'react-native';
 const symbols = {
   add: { ios: 'plus', android: 'add' },
   back: { ios: 'chevron.left', android: 'arrow_back' },
+  calendar: { ios: 'calendar', android: 'calendar_today' },
   camera: { ios: 'camera', android: 'photo_camera' },
   check: { ios: 'checkmark', android: 'check' },
   chevron: { ios: 'chevron.right', android: 'chevron_right' },
   close: { ios: 'xmark', android: 'close' },
+  consumable: { ios: 'fork.knife', android: 'restaurant' },
   delete: { ios: 'trash', android: 'delete' },
   edit: { ios: 'pencil', android: 'edit' },
   filter: { ios: 'line.3.horizontal.decrease', android: 'filter_list' },
   gear: { ios: 'backpack', android: 'backpack' },
   link: { ios: 'link', android: 'link' },
+  loadout: { ios: 'list.bullet.clipboard', android: 'checklist' },
+  luxury: { ios: 'sparkles', android: 'auto_awesome' },
+  minus: { ios: 'minus', android: 'remove' },
   photo: { ios: 'photo', android: 'image' },
   search: { ios: 'magnifyingglass', android: 'search' },
   sort: { ios: 'arrow.up.arrow.down', android: 'swap_vert' },
@@ -21,6 +26,7 @@ const symbols = {
   starFilled: { ios: 'star.fill', android: 'star' },
   warning: { ios: 'exclamationmark.triangle', android: 'warning' },
   weight: { ios: 'scalemass', android: 'scale' },
+  worn: { ios: 'tshirt', android: 'checkroom' },
 } as const satisfies Record<string, { ios: string; android: string }>;
 
 export type IconName = keyof typeof symbols;

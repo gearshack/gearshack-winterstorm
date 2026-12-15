@@ -260,5 +260,149 @@
         "openSettings": "Abrir ajustes"
       }
     }
+  },
+  "loadouts": {
+    "title": "Listas de equipo",
+    "searchPlaceholder": "Buscar listas",
+    "add": "Nueva lista",
+    "sort": {
+      "label": "Ordenar",
+      "recent": "Más recientes primero",
+      "name": "Nombre",
+      "tripDate": "Fecha del viaje",
+      "baseWeightAsc": "Peso base, de menos a más",
+      "baseWeightDesc": "Peso base, de más a menos"
+    },
+    "empty": {
+      "title": "Aún no hay listas",
+      "message": "Una lista de equipo es lo que llevas en un viaje. Añade material de tu inventario y consulta tu peso base de un vistazo.",
+      "action": "Crear lista"
+    },
+    "emptyFiltered": {
+      "title": "Sin resultados",
+      "message": "Ninguna lista coincide con tu búsqueda."
+    },
+    "error": {
+      "title": "No se pudieron cargar tus listas",
+      "message": "Comprueba tu conexión e inténtalo de nuevo."
+    },
+    "row": {
+      "openHint": "Abre la lista",
+      "items": "Artículos: {{items}}",
+      "base": "Base: {{weight}}",
+      "total": "Total: {{weight}}"
+    },
+    "weight": {
+      "base": "Peso base",
+      "worn": "Puesto",
+      "consumable": "Consumible",
+      "total": "Total",
+      "luxury": "Los artículos de lujo ({{weight}}) están incluidos en el peso base.",
+      "missing": "{{missing}} sin peso, así que todos los pesos son mínimos."
+    },
+    "packClass": {
+      "ultralight": "Ultraligero",
+      "light": "Ligero",
+      "standard": "Estándar",
+      "heavy": "Pesado",
+      "very_heavy": "Muy pesado"
+    },
+    "detail": {
+      "notFound": "Lista no encontrada",
+      "edit": "Editar",
+      "duplicate": "Duplicar",
+      "delete": "Eliminar",
+      "deleteTitle": "¿Eliminar «{{name}}»?",
+      "deleteMessage": "Se eliminan la lista y sus entradas. Tu inventario no cambia.",
+      "deleteFailed": "No se pudo eliminar la lista. Inténtalo de nuevo.",
+      "duplicateFailed": "No se pudo duplicar la lista. Inténtalo de nuevo.",
+      "copyName": "{{name}} (copia)",
+      "addGear": "Añadir material",
+      "uncategorized": "Otros",
+      "tripOn": "Viaje el {{date}}",
+      "empty": {
+        "title": "Esta lista está vacía",
+        "message": "Añade material de tu inventario para ver cuánto pesa tu mochila.",
+        "noInventory": "Tu inventario está vacío. Añade primero material allí y luego elígelo para esta lista."
+      }
+    },
+    "item": {
+      "unknown": "Material que ya no está en tu inventario",
+      "openHint": "Abre los ajustes de este artículo",
+      "worn": "Puesto",
+      "consumable": "Consumible",
+      "luxury": "Lujo",
+      "sheet": {
+        "title": "Ajustes del artículo",
+        "quantity": "Cantidad",
+        "decrease": "Reducir cantidad",
+        "increase": "Aumentar cantidad",
+        "weightEach": "Peso por unidad",
+        "weightTotal": "Peso total",
+        "worn": "Llevado puesto",
+        "consumable": "Consumible (comida, combustible)",
+        "luxury": "Artículo de lujo",
+        "help": "Los artículos puestos y consumibles no cuentan para el peso base.",
+        "showInInventory": "Ver en el inventario",
+        "remove": "Quitar de la lista",
+        "updateFailed": "No se pudo guardar el cambio. Inténtalo de nuevo.",
+        "removeFailed": "No se pudo quitar el artículo. Inténtalo de nuevo."
+      }
+    },
+    "picker": {
+      "title": "Añadir material",
+      "search": "Buscar en tu material",
+      "add": "Añadir",
+      "addSelected": "Añadir ({{selected}})",
+      "failed": "No se pudo añadir el material. Inténtalo de nuevo.",
+      "empty": {
+        "title": "Nada que añadir",
+        "message": "Todo el material coincidente ya está en esta lista."
+      }
+    },
+    "form": {
+      "addTitle": "Nueva lista",
+      "editTitle": "Editar lista",
+      "saveFailed": "No se pudo guardar la lista. Inténtalo de nuevo.",
+      "activitiesFailed": "No se pudieron cargar las actividades. Toca para reintentar.",
+      "sections": {
+        "basics": "Datos básicos"
+      },
+      "fields": {
+        "name": "Nombre",
+        "description": "Descripción",
+        "tripDate": "Fecha del viaje",
+        "activities": "Actividades",
+        "seasons": "Estaciones"
+      },
+      "placeholders": {
+        "name": "p. ej. Alpes en agosto",
+        "tripDate": "Elegir fecha"
+      },
+      "errors": {
+        "nameRequired": "Introduce un nombre.",
+        "nameTooLong": "El nombre es demasiado largo (máximo 120 caracteres).",
+        "descriptionTooLong": "La descripción es demasiado larga (máximo 2.000 caracteres)."
+      }
+    },
+    "activities": {
+      "hiking": "Senderismo",
+      "camping": "Acampada",
+      "climbing": "Escalada",
+      "packrafting": "Packrafting",
+      "skiing": "Esquí",
+      "backpacking": "Travesía con mochila",
+      "snowshoing": "Raquetas de nieve",
+      "bikepacking": "Bikepacking",
+      "trail_running": "Trail running",
+      "fishing": "Pesca",
+      "mountaineering": "Alpinismo"
+    },
+    "seasons": {
+      "spring": "Primavera",
+      "summer": "Verano",
+      "fall": "Otoño",
+      "winter": "Invierno"
+    }
   }
 }

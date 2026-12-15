@@ -14,10 +14,12 @@ export interface DateFieldProps {
   /** "YYYY-MM-DD" oder null. */
   value: string | null;
   onChange: (value: string | null) => void;
+  /** Erlaubt Daten in der Zukunft (z. B. Reisedatum). Standard: nur bis heute (z. B. Kaufdatum). */
+  allowFuture?: boolean;
 }
 
 /** Datumsfeld: ohne Wert eine Auswahlzeile, mit Wert der native Datumswähler und "Datum entfernen". */
-export function DateField({ label, placeholder, value, onChange }: DateFieldProps) {
+export function DateField({ label, placeholder, value, onChange, allowFuture = false }: DateFieldProps) {
   const { t } = useTranslation();
   const date = safeDateOnly(value);
 
@@ -41,7 +43,7 @@ export function DateField({ label, placeholder, value, onChange }: DateFieldProp
         value={date}
         mode="date"
         display="compact"
-        maximumDate={new Date()}
+        maximumDate={allowFuture ? undefined : new Date()}
         accessibilityLabel={label}
         onChange={(_event, selected) => {
           if (selected) onChange(toDateOnly(selected));
