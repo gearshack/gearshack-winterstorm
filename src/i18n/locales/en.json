@@ -4,7 +4,17 @@
     "cancel": "Cancel",
     "error": "Something went wrong",
     "tryAgain": "Try Again",
-    "close": "Close"
+    "close": "Close",
+    "back": "Back",
+    "save": "Save",
+    "saving": "Saving…",
+    "delete": "Delete",
+    "edit": "Edit",
+    "retry": "Try again",
+    "done": "Done",
+    "optional": "Optional",
+    "unknownError": "Something went wrong. Please try again.",
+    "offline": "No connection. Check your internet and try again."
   },
   "nav": {
     "inventory": "Inventory",
@@ -77,16 +87,981 @@
   },
   "settings": {
     "account": "Account",
-    "signedInAs": "Signed in as",
     "language": "Language",
     "languageHint": "Gearshack uses your device language. You can change it for this app in the system settings.",
-    "openSystemSettings": "Open system settings",
     "about": "About",
     "version": "Version",
-    "signOutError": "Sign out failed. Please try again."
+    "signOutError": "Sign out failed. Please try again.",
+    "languageValue": "Device language",
+    "support": "Contact support",
+    "signingOut": "Signing out…",
+    "saveFailed": "Your changes could not be saved. Please try again.",
+    "legal": {
+      "privacy": "Privacy policy",
+      "terms": "Terms of service",
+      "imprint": "Legal notice"
+    },
+    "profile": {
+      "open": "Edit profile",
+      "title": "Edit profile",
+      "displayName": "Display name",
+      "trailName": "Trail name",
+      "trailNamePlaceholder": "Optional",
+      "bio": "About you",
+      "bioCounter": "{{used}} of {{max}} characters",
+      "webHint": "Profile photo and location can be changed in the web app for now.",
+      "errors": {
+        "displayName": {
+          "tooShort": "Please enter at least {{min}} characters.",
+          "tooLong": "The name can have at most {{max}} characters."
+        },
+        "trailName": {
+          "tooShort": "A trail name needs at least {{min}} characters.",
+          "tooLong": "A trail name can have at most {{max}} characters."
+        },
+        "bio": "The description can have at most {{max}} characters."
+      }
+    },
+    "preferences": {
+      "title": "Preferences",
+      "units": "Units and currency",
+      "weightUnit": "Weight unit",
+      "weightExample": "Example: 1,250 g is shown as {{example}}.",
+      "currency": "Currency",
+      "currencyExample": "Example: a price of 1,234.50 is shown as {{example}}."
+    },
+    "safety": {
+      "title": "Privacy and safety",
+      "blocked": "Blocked users",
+      "footer": "People you block cannot start a conversation with you, and you no longer see their posts."
+    },
+    "blocked": {
+      "title": "Blocked users",
+      "intro": "You do not see posts or replies from these people.",
+      "unblock": "Unblock",
+      "unblockFailed": "The block could not be removed. Please try again.",
+      "empty": {
+        "title": "No blocked users",
+        "message": "You can block people from their posts on the community board."
+      },
+      "error": {
+        "title": "The list could not be loaded",
+        "message": "Check your connection and try again."
+      }
+    },
+    "delete": {
+      "action": "Delete account",
+      "title": "Delete account",
+      "noticeTitle": "Your account is deleted after {{days}} days",
+      "notice": "We mark your account for deletion today and delete it for good after {{days}} days. If you sign in again before then, you can restore it.",
+      "whatTitle": "What is deleted",
+      "what": "Your profile, gear inventory, loadouts, trips, posts, messages and all other data linked to your account.",
+      "subscriptionTitle": "Subscription",
+      "subscription": "Deleting your account does not cancel a subscription. Cancel it in your Apple ID settings so you are not charged again.",
+      "manageSubscriptions": "Manage subscriptions",
+      "confirmLabel": "Type {{word}} to confirm",
+      "confirmTitle": "Delete your account?",
+      "confirmMessage": "Your account will be deleted for good after {{days}} days.",
+      "confirmAction": "Delete account",
+      "errors": {
+        "sanctioned": "This account cannot be deleted right now. Please contact support.",
+        "failed": "Your account could not be deleted. Please try again."
+      }
+    },
+    "deleted": {
+      "title": "Your account is marked for deletion",
+      "message": "It will be deleted for good on {{date}}. Until then you can restore it.",
+      "restore": "Restore account",
+      "restoreFailed": "Your account could not be restored. Please try again.",
+      "expired": "The restore period is over. Your account is being deleted."
+    },
+    "suspended": {
+      "title": "Your account is suspended",
+      "message": "Please contact support at {{email}}."
+    },
+    "error": {
+      "title": "Your settings could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "privacy": {
+      "row": "Privacy",
+      "title": "Privacy",
+      "messaging": {
+        "title": "Who can message you",
+        "everyone": "Everyone",
+        "friends_only": "Friends",
+        "nobody": "Nobody",
+        "footer": "People you blocked can never message you. This setting also applies on the web."
+      },
+      "discoverable": {
+        "label": "Appear in member search",
+        "footer": "When this is off, others cannot find you by name to start a conversation."
+      }
+    },
+    "plan": {
+      "title": "Plan",
+      "free": "Free",
+      "trial": "Trial",
+      "trailblazer": "Trailblazer"
+    }
   },
-  "placeholder": {
-    "title": "Coming soon",
-    "body": "{{section}} will be built in an upcoming phase. Until then you'll find everything in the web app."
+  "inventory": {
+    "title": "Inventory",
+    "searchPlaceholder": "Search gear",
+    "add": "Add gear",
+    "row": {
+      "openHint": "Opens the gear details"
+    },
+    "summary": {
+      "items": "Items",
+      "pieces": "Pieces",
+      "weight": "Weight",
+      "missingWeight": "{{missing}} without weight, so the total is a minimum."
+    },
+    "filter": {
+      "all": "All",
+      "favourites": "Favourites",
+      "allCategories": "All categories",
+      "reset": "Clear filters"
+    },
+    "sort": {
+      "label": "Sort",
+      "recent": "Recently added",
+      "name": "Name",
+      "weightDesc": "Heaviest first",
+      "weightAsc": "Lightest first",
+      "priceDesc": "Most expensive first"
+    },
+    "status": {
+      "own": "Owned",
+      "wishlist": "Wishlist",
+      "lent": "Lent out",
+      "sold": "Sold",
+      "retired": "Retired"
+    },
+    "condition": {
+      "new": "New",
+      "used": "Used",
+      "worn": "Worn"
+    },
+    "empty": {
+      "title": "Your pack is empty",
+      "message": "Add your first piece of gear to start tracking your kit.",
+      "action": "Add gear"
+    },
+    "emptyFiltered": {
+      "title": "No matching gear",
+      "message": "Try a different search or clear the filters."
+    },
+    "error": {
+      "title": "Couldn't load your gear",
+      "message": "Your inventory is safe. Check your connection and try again."
+    },
+    "category": {
+      "title": "Category",
+      "search": "Search categories",
+      "noResults": "No categories found.",
+      "useThis": "Use “{{name}}”",
+      "clear": "Remove category"
+    },
+    "detail": {
+      "notFound": "This gear no longer exists.",
+      "favourite": "Add to favourites",
+      "unfavourite": "Remove from favourites",
+      "edit": "Edit",
+      "delete": "Delete gear",
+      "deleteTitle": "Delete “{{name}}”?",
+      "deleteMessage": "This removes it from your inventory and from all your loadouts. This can't be undone.",
+      "deleteFailed": "Couldn't delete this gear. Please try again.",
+      "productLink": "Open product page",
+      "sections": {
+        "specs": "Details",
+        "purchase": "Purchase",
+        "notes": "Notes",
+        "description": "Description"
+      },
+      "fields": {
+        "weight": "Weight",
+        "quantity": "Quantity",
+        "totalWeight": "Total weight",
+        "condition": "Condition",
+        "status": "Status",
+        "category": "Category",
+        "model": "Model",
+        "size": "Size",
+        "color": "Colour",
+        "volume": "Volume",
+        "materials": "Materials",
+        "price": "Price paid",
+        "purchaseDate": "Purchased",
+        "retailer": "Retailer"
+      },
+      "liters": "{{value}} L"
+    },
+    "form": {
+      "addTitle": "New gear",
+      "editTitle": "Edit gear",
+      "discardTitle": "Discard changes?",
+      "discardMessage": "Your changes haven't been saved.",
+      "discard": "Discard",
+      "keepEditing": "Keep editing",
+      "saveFailed": "Couldn't save. Please try again.",
+      "sections": {
+        "basics": "Basics",
+        "photo": "Photo",
+        "details": "Details",
+        "purchase": "Purchase",
+        "state": "Status",
+        "notes": "Notes"
+      },
+      "fields": {
+        "name": "Name",
+        "brand": "Brand",
+        "model": "Model",
+        "category": "Category",
+        "weight": "Weight",
+        "quantity": "Quantity",
+        "size": "Size",
+        "color": "Colour",
+        "volume": "Volume",
+        "materials": "Materials",
+        "price": "Price paid",
+        "currency": "Currency",
+        "purchaseDate": "Purchase date",
+        "retailer": "Retailer",
+        "productUrl": "Product link",
+        "condition": "Condition",
+        "status": "Status",
+        "favourite": "Favourite",
+        "description": "Description",
+        "notes": "Notes"
+      },
+      "placeholders": {
+        "name": "e.g. Hornet 2P",
+        "brand": "e.g. NEMO",
+        "category": "Choose a category",
+        "purchaseDate": "Choose a date",
+        "productUrl": "https://"
+      },
+      "clearDate": "Remove date",
+      "errors": {
+        "nameRequired": "Please enter a name.",
+        "nameTooLong": "The name is too long (200 characters at most).",
+        "weightInvalid": "Enter a weight as a number, e.g. 850.",
+        "weightTooLarge": "That weight is too large.",
+        "priceInvalid": "Enter a price as a number, e.g. 129.90.",
+        "quantityInvalid": "Enter a whole number from 1 to 999.",
+        "volumeInvalid": "Enter a volume in litres as a number.",
+        "urlInvalid": "Enter a web address starting with https://"
+      },
+      "photo": {
+        "add": "Add photo",
+        "change": "Change photo",
+        "remove": "Remove photo",
+        "camera": "Take photo",
+        "library": "Choose from library",
+        "uploading": "Uploading photo…",
+        "uploadFailed": "The photo couldn't be uploaded. Please try again.",
+        "denied": "Gearshack needs access to your camera or photos.",
+        "openSettings": "Open settings"
+      }
+    }
+  },
+  "loadouts": {
+    "title": "Loadouts",
+    "searchPlaceholder": "Search loadouts",
+    "add": "New loadout",
+    "sort": {
+      "label": "Sort",
+      "recent": "Newest first",
+      "name": "Name",
+      "tripDate": "Trip date",
+      "baseWeightAsc": "Base weight, lightest first",
+      "baseWeightDesc": "Base weight, heaviest first"
+    },
+    "empty": {
+      "title": "No loadouts yet",
+      "message": "A loadout is the packing list for a trip. Add gear from your inventory and see your base weight at a glance.",
+      "action": "Create loadout"
+    },
+    "emptyFiltered": {
+      "title": "No matches",
+      "message": "No loadout matches your search."
+    },
+    "error": {
+      "title": "Couldn't load your loadouts",
+      "message": "Check your connection and try again."
+    },
+    "row": {
+      "openHint": "Opens the loadout",
+      "items": "Items: {{items}}",
+      "base": "Base: {{weight}}",
+      "total": "Total: {{weight}}"
+    },
+    "weight": {
+      "base": "Base weight",
+      "worn": "Worn",
+      "consumable": "Consumable",
+      "total": "Total",
+      "luxury": "Luxury items ({{weight}}) are included in the base weight.",
+      "missing": "{{missing}} without weight, so all weights are minimums."
+    },
+    "packClass": {
+      "ultralight": "Ultralight",
+      "light": "Light",
+      "standard": "Standard",
+      "heavy": "Heavy",
+      "very_heavy": "Very heavy"
+    },
+    "detail": {
+      "notFound": "Loadout not found",
+      "edit": "Edit",
+      "duplicate": "Duplicate",
+      "delete": "Delete",
+      "deleteTitle": "Delete “{{name}}”?",
+      "deleteMessage": "The loadout and its entries are removed. Your inventory stays untouched.",
+      "deleteFailed": "The loadout couldn't be deleted. Please try again.",
+      "duplicateFailed": "The loadout couldn't be duplicated. Please try again.",
+      "copyName": "{{name}} (copy)",
+      "addGear": "Add gear",
+      "uncategorized": "Other",
+      "tripOn": "Trip on {{date}}",
+      "empty": {
+        "title": "This loadout is empty",
+        "message": "Add gear from your inventory to see how much your pack weighs.",
+        "noInventory": "Your inventory is empty. Add gear there first, then pick it for this loadout."
+      },
+      "planTrip": "Plan a trip"
+    },
+    "item": {
+      "unknown": "Gear no longer in your inventory",
+      "openHint": "Opens the settings for this item",
+      "worn": "Worn",
+      "consumable": "Consumable",
+      "luxury": "Luxury",
+      "sheet": {
+        "title": "Item settings",
+        "quantity": "Quantity",
+        "decrease": "Decrease quantity",
+        "increase": "Increase quantity",
+        "weightEach": "Weight each",
+        "weightTotal": "Weight total",
+        "worn": "Worn on the body",
+        "consumable": "Consumable (food, fuel)",
+        "luxury": "Luxury item",
+        "help": "Worn and consumable items don't count towards the base weight.",
+        "showInInventory": "Show in inventory",
+        "remove": "Remove from loadout",
+        "updateFailed": "The change couldn't be saved. Please try again.",
+        "removeFailed": "The item couldn't be removed. Please try again."
+      }
+    },
+    "picker": {
+      "title": "Add gear",
+      "search": "Search your gear",
+      "add": "Add",
+      "addSelected": "Add ({{selected}})",
+      "failed": "The gear couldn't be added. Please try again.",
+      "empty": {
+        "title": "Nothing to add",
+        "message": "All matching gear is already in this loadout."
+      }
+    },
+    "form": {
+      "addTitle": "New loadout",
+      "editTitle": "Edit loadout",
+      "saveFailed": "The loadout couldn't be saved. Please try again.",
+      "activitiesFailed": "Activities couldn't be loaded. Tap to try again.",
+      "sections": {
+        "basics": "Basics"
+      },
+      "fields": {
+        "name": "Name",
+        "description": "Description",
+        "tripDate": "Trip date",
+        "activities": "Activities",
+        "seasons": "Seasons"
+      },
+      "placeholders": {
+        "name": "e.g. Alps in August",
+        "tripDate": "Choose a date"
+      },
+      "errors": {
+        "nameRequired": "Please enter a name.",
+        "nameTooLong": "The name is too long (120 characters at most).",
+        "descriptionTooLong": "The description is too long (2,000 characters at most)."
+      }
+    },
+    "activities": {
+      "hiking": "Hiking",
+      "camping": "Camping",
+      "climbing": "Climbing",
+      "packrafting": "Packrafting",
+      "skiing": "Skiing",
+      "backpacking": "Backpacking",
+      "snowshoing": "Snowshoeing",
+      "bikepacking": "Bikepacking",
+      "trail_running": "Trail running",
+      "fishing": "Fishing",
+      "mountaineering": "Mountaineering"
+    },
+    "seasons": {
+      "spring": "Spring",
+      "summer": "Summer",
+      "fall": "Autumn",
+      "winter": "Winter"
+    }
+  },
+  "trips": {
+    "title": "Trips",
+    "searchPlaceholder": "Search trips",
+    "add": "New trip",
+    "dateRange": "{{start}} – {{end}}",
+    "sections": {
+      "upcoming": "Upcoming",
+      "past": "Past"
+    },
+    "status": {
+      "running": "Ongoing"
+    },
+    "empty": {
+      "title": "No trips yet",
+      "message": "Plan a trip, take a loadout along and mark afterwards what you really used. That is how your next pack gets lighter.",
+      "action": "Plan a trip"
+    },
+    "emptyFiltered": {
+      "title": "No matches",
+      "message": "No trip matches your search."
+    },
+    "error": {
+      "title": "Trips could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "row": {
+      "openHint": "Opens the trip",
+      "days": "Days: {{days}}",
+      "weight": "Weight: {{weight}}"
+    },
+    "detail": {
+      "notFound": "Trip not found",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteTitle": "Delete “{{title}}”?",
+      "deleteMessage": "The trip and its gear record are removed. Your inventory and loadouts stay unchanged.",
+      "deleteFailed": "The trip could not be deleted. Please try again.",
+      "days": "Days: {{days}}",
+      "loadout": "Loadout",
+      "openLoadout": "Open loadout",
+      "loadoutGone": "The loadout no longer exists. The gear record of the trip stays.",
+      "location": "Location: {{location}}"
+    },
+    "summary": {
+      "usedOf": "{{used}} of {{items}} used",
+      "total": "Carried",
+      "used": "Used",
+      "unused": "Not used",
+      "missing": "{{missing}} without weight, so all weights are minimum values.",
+      "tip": "Not used: {{weight}}. You can leave that at home next time."
+    },
+    "gear": {
+      "title": "Gear",
+      "help": "Everything starts as used. Switch off what stayed in your pack.",
+      "unknownWeight": "No weight",
+      "toggleHint": "Switches between used and not used",
+      "toggleFailed": "The change could not be saved. Please try again.",
+      "empty": {
+        "title": "No gear recorded",
+        "message": "This trip has no loadout, so there is no gear to check off. Choose a loadout when you plan the next trip."
+      },
+      "emptyUsed": "You have not marked anything as used.",
+      "emptyUnused": "Everything was used. Nothing stayed in the pack."
+    },
+    "filter": {
+      "all": "All",
+      "used": "Used",
+      "unused": "Not used"
+    },
+    "form": {
+      "addTitle": "New trip",
+      "editTitle": "Edit trip",
+      "sections": {
+        "basics": "Trip",
+        "dates": "Dates",
+        "gear": "Gear"
+      },
+      "fields": {
+        "title": "Name",
+        "location": "Location",
+        "description": "Description",
+        "startDate": "Start",
+        "endDate": "End",
+        "activity": "Activity",
+        "loadout": "Loadout"
+      },
+      "placeholders": {
+        "title": "e.g. Kungsleden in August",
+        "location": "e.g. Abisko, Sweden",
+        "endDate": "Optional, otherwise one day",
+        "loadout": "No loadout"
+      },
+      "errors": {
+        "titleRequired": "Please enter a name.",
+        "titleTooLong": "The name can have at most 200 characters.",
+        "locationTooLong": "The location can have at most 500 characters.",
+        "descriptionTooLong": "The description can have at most 2000 characters.",
+        "startInvalid": "Please choose a valid start date.",
+        "endBeforeStart": "The end can not be before the start."
+      },
+      "saveFailed": "The trip could not be saved. Please try again.",
+      "activitiesFailed": "Activities could not be loaded. Tap to try again.",
+      "loadoutHelp": "The loadout's gear is copied as a snapshot. Later changes to the loadout do not affect this trip.",
+      "loadoutLocked": "The loadout can not be changed once the trip exists."
+    },
+    "picker": {
+      "title": "Choose loadout",
+      "none": "No loadout",
+      "noneMessage": "Plan the trip without a gear record",
+      "items": "Items: {{items}}",
+      "empty": {
+        "title": "No loadouts yet",
+        "message": "Create a loadout first to take its gear along on a trip."
+      }
+    }
+  },
+  "community": {
+    "title": "Community",
+    "unknownMember": "Former member",
+    "time": {
+      "now": "just now",
+      "minutes": "{{amount}} min ago",
+      "hours": "{{amount}} h ago",
+      "days": "{{amount}} d ago"
+    },
+    "board": {
+      "searchPlaceholder": "Search posts",
+      "add": "New post",
+      "empty": {
+        "title": "No posts yet",
+        "message": "Ask a question, share a tip or look for company on your next trip. Be the first to post.",
+        "action": "Write a post"
+      },
+      "emptyFiltered": {
+        "title": "No matches",
+        "message": "No post matches your search or tag."
+      },
+      "error": {
+        "title": "The board could not be loaded",
+        "message": "Check your connection and try again."
+      },
+      "loadMoreFailed": "More posts could not be loaded. Tap to try again."
+    },
+    "tags": {
+      "all": "All",
+      "question": "Question",
+      "shakedown": "Shakedown",
+      "trade": "Trade",
+      "trip_planning": "Trip planning",
+      "gear_advice": "Gear advice",
+      "other": "Other"
+    },
+    "post": {
+      "openHint": "Opens the post and its replies",
+      "replies": "Replies: {{replies}}",
+      "linked": {
+        "loadout": "Linked loadout",
+        "shakedown": "Linked shakedown",
+        "marketplace_item": "Linked marketplace item"
+      },
+      "you": "You"
+    },
+    "detail": {
+      "notFound": "Post not found",
+      "notFoundMessage": "It may have been deleted.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "report": "Report",
+      "deleteTitle": "Delete this post?",
+      "deleteMessage": "The post and its replies disappear from the board.",
+      "deleteFailed": "The post could not be deleted. Please try again.",
+      "repliesTitle": "Replies",
+      "noReplies": "No replies yet. Start the conversation.",
+      "repliesFailed": "Replies could not be loaded. Tap to try again.",
+      "reply": "Reply",
+      "replyPlaceholder": "Write a reply",
+      "replyingTo": "Replying to {{name}}",
+      "send": "Send",
+      "sending": "Sending…",
+      "replyFailed": "The reply could not be sent. Please try again.",
+      "deleteReplyTitle": "Delete this reply?",
+      "deleteReplyFailed": "The reply could not be deleted. Please try again.",
+      "replyOptions": "Options for this reply"
+    },
+    "compose": {
+      "addTitle": "New post",
+      "editTitle": "Edit post",
+      "placeholder": "Share a question, a tip or a trip idea",
+      "contentLabel": "Your post",
+      "tagLabel": "Tag (optional)",
+      "counter": "{{used}} of {{max}} characters",
+      "editHint": "You can edit a post for 15 minutes after publishing.",
+      "publish": "Post",
+      "publishing": "Posting…",
+      "errors": {
+        "empty": "Please write something.",
+        "tooLong": "A post can have at most 500 characters."
+      }
+    },
+    "errors": {
+      "banned": "You are currently banned from the board.",
+      "rateLimit": "You have reached today's limit. Please try again tomorrow.",
+      "duplicate": "You already posted this.",
+      "editWindowExpired": "This post can no longer be edited. The 15 minutes are over.",
+      "saveFailed": "Your post could not be saved. Please try again."
+    },
+    "report": {
+      "title": "Report this content",
+      "message": "Why do you want to report it? You can also block the author.",
+      "reasons": {
+        "spam": "Spam",
+        "harassment": "Harassment",
+        "inappropriate_content": "Inappropriate content",
+        "other": "Other"
+      },
+      "done": "Thank you. We will review it.",
+      "duplicate": "You have already reported this.",
+      "failed": "The report could not be sent. Please try again."
+    },
+    "hub": {
+      "empty": {
+        "title": "Nothing to see yet",
+        "message": "The community areas are not open to you yet. They will show up here as soon as they are."
+      },
+      "board": {
+        "title": "Board",
+        "description": "Ask questions, share tips and find company for your next trip."
+      },
+      "messages": {
+        "title": "Messages",
+        "description": "Write to other members of the community."
+      },
+      "friends": {
+        "title": "Friends",
+        "description": "Friend requests and your friends"
+      },
+      "vip": {
+        "title": "VIP loadouts",
+        "description": "Profiles and packing lists of outdoor pros"
+      }
+    },
+    "block": {
+      "action": "Block {{name}}",
+      "title": "Block {{name}}?",
+      "message": "You will no longer see their posts and replies, and they cannot start a conversation with you.",
+      "confirm": "Block",
+      "done": "{{name}} is blocked.",
+      "failed": "The user could not be blocked. Please try again."
+    }
+  },
+  "messages": {
+    "title": "Messages",
+    "inbox": "Inbox",
+    "archived": "Archived",
+    "compose": "New message",
+    "unknownConversation": "Conversation",
+    "empty": {
+      "title": "No messages yet",
+      "message": "Start a conversation with someone from the community.",
+      "action": "New message"
+    },
+    "emptyArchived": {
+      "title": "Nothing archived",
+      "message": "Conversations you archive show up here."
+    },
+    "error": {
+      "title": "Messages could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "row": {
+      "unread": "{{items}} unread",
+      "hint": "Opens the conversation. Press and hold for more options."
+    },
+    "preview": {
+      "none": "No messages yet",
+      "you": "You: {{text}}",
+      "image": "Photo",
+      "voice": "Voice message",
+      "location": "Location",
+      "gear_reference": "Gear item",
+      "gear_trade": "Gear trade",
+      "trip_invitation": "Trip invitation",
+      "unsupported": "Message"
+    },
+    "thread": {
+      "placeholder": "Message",
+      "send": "Send",
+      "sending": "Sending…",
+      "failed": "Not sent. Tap to try again.",
+      "retryHint": "Sends the message again.",
+      "actionsHint": "Press and hold for more options.",
+      "you": "You",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "counter": "{{used}} of {{max}} characters",
+      "unsupportedHint": "This kind of message can only be viewed in the web app.",
+      "empty": {
+        "title": "Say hello",
+        "message": "Write the first message."
+      },
+      "loadOlderFailed": "Older messages could not be loaded. Tap to try again.",
+      "error": {
+        "title": "The conversation could not be loaded",
+        "message": "Check your connection and try again."
+      },
+      "notFound": {
+        "title": "Conversation not found",
+        "message": "It may have been removed."
+      },
+      "blocked": "You blocked this person. You can unblock them in Settings to write again.",
+      "notAllowed": "You cannot send messages to this person.",
+      "sendFailed": "The message could not be sent. Please try again."
+    },
+    "actions": {
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "archive": "Archive",
+      "unarchive": "Move to inbox",
+      "deleteForMe": "Delete for me",
+      "deleteForAll": "Delete for everyone",
+      "report": "Report message",
+      "retry": "Send again",
+      "discard": "Discard",
+      "failed": "That did not work. Please try again."
+    },
+    "new": {
+      "title": "New message",
+      "searchPlaceholder": "Search by name",
+      "hint": "Search for a member by name. Only members who can be found appear here.",
+      "tooShort": "Type at least 2 characters.",
+      "empty": {
+        "title": "No one found",
+        "message": "Try another name. Members who are not discoverable do not appear."
+      },
+      "cannotMessage": "Cannot be messaged",
+      "error": {
+        "title": "The search failed",
+        "message": "Check your connection and try again."
+      },
+      "startFailed": "The conversation could not be opened. Please try again.",
+      "notAllowed": "This person does not accept messages from you."
+    },
+    "report": {
+      "titleMessage": "Report this message",
+      "titleUser": "Report {{name}}",
+      "message": "Why do you want to report it? You can also block this person."
+    },
+    "friend": {
+      "action": "Add as friend",
+      "sent": "Friend request sent.",
+      "alreadyFriends": "You are already friends.",
+      "alreadySent": "You already sent a friend request.",
+      "needExchange": "Exchange a few messages first, then you can send a friend request.",
+      "failed": "The friend request could not be sent. Please try again."
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "markRead": "Mark as read",
+    "delete": "Delete",
+    "failed": "That did not work. Please try again.",
+    "rowHint": "Opens the notification. Press and hold for more options.",
+    "unread": "Unread",
+    "limit": "Only your {{items}} latest notifications are shown.",
+    "empty": {
+      "title": "Nothing new",
+      "message": "Friend requests, comments and other news show up here."
+    },
+    "error": {
+      "title": "Notifications could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "kinds": {
+      "friend_request": "You have a new friend request",
+      "friend_accepted": "Your friend request was accepted"
+    }
+  },
+  "friends": {
+    "title": "Friends",
+    "sections": {
+      "requests": "Requests",
+      "sent": "Sent",
+      "friends": "Friends"
+    },
+    "accept": "Accept",
+    "decline": "Decline",
+    "withdraw": "Withdraw",
+    "message": "Message",
+    "remove": "Remove friend",
+    "since": "Friends since {{date}}",
+    "pending": "Waiting for an answer",
+    "removeConfirm": {
+      "title": "Remove {{name}}?",
+      "message": "You will no longer be friends. They will not be notified.",
+      "confirm": "Remove"
+    },
+    "empty": {
+      "title": "No friends yet",
+      "message": "After you exchanged messages with someone, you can send a friend request from the conversation."
+    },
+    "error": {
+      "title": "Friends could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "failed": "That did not work. Please try again.",
+    "rowHint": "Opens the conversation. Press and hold for more options."
+  },
+  "offers": {
+    "title": "Offers",
+    "intro": "Personal price offers from retailers for items on your wish list.",
+    "showAll": "Show expired and declined",
+    "unknownMerchant": "Retailer",
+    "unknownProduct": "Item",
+    "rowHint": "Opens the offer",
+    "discount": "{{amount}}% off",
+    "accept": "Accept offer",
+    "status": {
+      "pending": "New",
+      "viewed": "Seen",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "expired": "Expired",
+      "converted": "Purchased"
+    },
+    "expiry": {
+      "expired": "Expired",
+      "soon": "Ends soon",
+      "days": "{{amount}} d left",
+      "hours": "{{amount}} h left"
+    },
+    "empty": {
+      "title": "No offers yet",
+      "message": "When a retailer sends you a price offer for something on your wish list, it shows up here.",
+      "messageAll": "There are no offers at all yet."
+    },
+    "error": {
+      "title": "Offers could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "detail": {
+      "title": "Offer",
+      "from": "From {{merchant}}",
+      "offerPrice": "Offer price",
+      "regularPrice": "Regular price",
+      "validUntil": "Valid until {{date}} ({{left}})",
+      "message": "Message from the retailer",
+      "acceptedNote": "You accepted this offer. {{merchant}} can see your answer.",
+      "declinedNote": "You declined this offer.",
+      "expiredNote": "This offer has expired.",
+      "notFound": {
+        "title": "Offer not found",
+        "message": "It may have been withdrawn or belongs to another account."
+      }
+    },
+    "decline": {
+      "action": "Decline",
+      "title": "Decline this offer?",
+      "message": "This cannot be undone.",
+      "confirm": "Decline offer"
+    },
+    "respond": {
+      "notPossible": "This offer can no longer be answered. It may have expired.",
+      "failed": "That did not work. Please try again."
+    },
+    "report": {
+      "action": "Report offer",
+      "title": "Report this offer",
+      "message": "What is wrong with it?",
+      "done": "Thank you. We will review the offer.",
+      "failed": "The report could not be sent. Please try again.",
+      "reasons": {
+        "spam": "Spam or unwanted",
+        "misleading": "Misleading information",
+        "inappropriate": "Inappropriate content",
+        "other": "Something else"
+      }
+    },
+    "block": {
+      "action": "Block {{merchant}}",
+      "title": "Block {{merchant}}?",
+      "message": "You will not get offers from this retailer any more. You can lift the block under Offers.",
+      "confirm": "Block retailer",
+      "failed": "The retailer could not be blocked. Please try again."
+    },
+    "blocked": {
+      "row": "Blocked retailers",
+      "title": "Blocked retailers",
+      "since": "Blocked on {{date}}",
+      "unblock": "Unblock",
+      "failed": "The block could not be lifted. Please try again.",
+      "empty": {
+        "title": "No blocked retailers",
+        "message": "Retailers you block from an offer appear here."
+      }
+    }
+  },
+  "vip": {
+    "title": "VIP loadouts",
+    "intro": "Packing lists and gear tips from outdoor pros and creators.",
+    "searchPlaceholder": "Search VIPs",
+    "featured": "Featured",
+    "verified": "Verified",
+    "followers": "Followers: {{items}}",
+    "rowHint": "Opens the profile",
+    "openLinkHint": "Opens in the browser",
+    "error": {
+      "title": "VIP profiles could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "noResults": {
+      "title": "No VIPs found",
+      "message": "Try a different search term."
+    },
+    "empty": {
+      "title": "No VIP profiles yet",
+      "message": "Featured outdoor pros will show up here soon."
+    },
+    "follow": {
+      "action": "Follow",
+      "following": "Following",
+      "failed": "That did not work. Please try again."
+    },
+    "social": {
+      "website": "Website",
+      "youtube": "YouTube",
+      "instagram": "Instagram",
+      "twitter": "X (Twitter)"
+    },
+    "profile": {
+      "notFound": {
+        "title": "Profile not found",
+        "message": "It may have been removed."
+      },
+      "curated": "{{name}}’s profile is maintained by the Gearshack community.",
+      "links": "On the web",
+      "videos": "Featured videos",
+      "video": "Video on YouTube",
+      "loadouts": "Loadouts",
+      "noLoadouts": "No loadouts yet.",
+      "loadoutHint": "Opens the loadout"
+    },
+    "loadout": {
+      "notFound": "Loadout not found",
+      "source": "Source",
+      "viewOriginal": "View original",
+      "noItems": "This loadout does not list its items yet.",
+      "copy": "Copy to my loadouts",
+      "copyName": "{{name}} (copy)",
+      "copyFailed": "The loadout could not be copied. Please try again."
+    }
   }
 }

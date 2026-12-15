@@ -4,7 +4,17 @@
     "cancel": "Abbrechen",
     "error": "Etwas ist schief gelaufen",
     "tryAgain": "Erneut versuchen",
-    "close": "Schließen"
+    "close": "Schließen",
+    "back": "Zurück",
+    "save": "Speichern",
+    "saving": "Speichern…",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "retry": "Erneut versuchen",
+    "done": "Fertig",
+    "optional": "Optional",
+    "unknownError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "offline": "Keine Verbindung. Prüfe deine Internetverbindung und versuche es erneut."
   },
   "nav": {
     "inventory": "Inventar",
@@ -77,16 +87,981 @@
   },
   "settings": {
     "account": "Konto",
-    "signedInAs": "Angemeldet als",
     "language": "Sprache",
     "languageHint": "Gearshack nutzt die Sprache deines Geräts. Du kannst sie für diese App in den Systemeinstellungen ändern.",
-    "openSystemSettings": "Systemeinstellungen öffnen",
     "about": "Über die App",
     "version": "Version",
-    "signOutError": "Abmelden fehlgeschlagen. Bitte erneut versuchen."
+    "signOutError": "Abmelden fehlgeschlagen. Bitte erneut versuchen.",
+    "languageValue": "Gerätesprache",
+    "support": "Support kontaktieren",
+    "signingOut": "Abmelden…",
+    "saveFailed": "Deine Änderungen konnten nicht gespeichert werden. Bitte versuche es noch einmal.",
+    "legal": {
+      "privacy": "Datenschutzerklärung",
+      "terms": "Allgemeine Geschäftsbedingungen",
+      "imprint": "Impressum"
+    },
+    "profile": {
+      "open": "Profil bearbeiten",
+      "title": "Profil bearbeiten",
+      "displayName": "Anzeigename",
+      "trailName": "Trailname",
+      "trailNamePlaceholder": "Optional",
+      "bio": "Über dich",
+      "bioCounter": "{{used}} von {{max}} Zeichen",
+      "webHint": "Profilfoto und Ort kannst du vorerst in der Web-App ändern.",
+      "errors": {
+        "displayName": {
+          "tooShort": "Bitte gib mindestens {{min}} Zeichen ein.",
+          "tooLong": "Der Name darf höchstens {{max}} Zeichen haben."
+        },
+        "trailName": {
+          "tooShort": "Ein Trailname braucht mindestens {{min}} Zeichen.",
+          "tooLong": "Ein Trailname darf höchstens {{max}} Zeichen haben."
+        },
+        "bio": "Die Beschreibung darf höchstens {{max}} Zeichen haben."
+      }
+    },
+    "preferences": {
+      "title": "Einstellungen",
+      "units": "Einheiten und Währung",
+      "weightUnit": "Gewichtseinheit",
+      "weightExample": "Beispiel: 1.250 g erscheinen als {{example}}.",
+      "currency": "Währung",
+      "currencyExample": "Beispiel: ein Preis von 1.234,50 erscheint als {{example}}."
+    },
+    "safety": {
+      "title": "Datenschutz und Sicherheit",
+      "blocked": "Blockierte Nutzer",
+      "footer": "Wen du blockierst, kann keine Unterhaltung mit dir beginnen, und du siehst die Beiträge nicht mehr."
+    },
+    "blocked": {
+      "title": "Blockierte Nutzer",
+      "intro": "Beiträge und Antworten dieser Personen siehst du nicht.",
+      "unblock": "Entsperren",
+      "unblockFailed": "Die Sperre konnte nicht aufgehoben werden. Bitte versuche es noch einmal.",
+      "empty": {
+        "title": "Keine blockierten Nutzer",
+        "message": "Du kannst Personen über ihre Beiträge auf der Pinnwand blockieren."
+      },
+      "error": {
+        "title": "Die Liste konnte nicht geladen werden",
+        "message": "Prüfe deine Verbindung und versuche es noch einmal."
+      }
+    },
+    "delete": {
+      "action": "Konto löschen",
+      "title": "Konto löschen",
+      "noticeTitle": "Dein Konto wird nach {{days}} Tagen gelöscht",
+      "notice": "Wir merken dein Konto heute zur Löschung vor und löschen es nach {{days}} Tagen endgültig. Meldest du dich vorher wieder an, kannst du es wiederherstellen.",
+      "whatTitle": "Was gelöscht wird",
+      "what": "Dein Profil, dein Inventar, deine Loadouts, Touren, Beiträge, Nachrichten und alle weiteren Daten, die mit deinem Konto verknüpft sind.",
+      "subscriptionTitle": "Abo",
+      "subscription": "Mit dem Löschen des Kontos endet ein Abo nicht. Kündige es in den Einstellungen deiner Apple-ID, damit nichts mehr abgebucht wird.",
+      "manageSubscriptions": "Abos verwalten",
+      "confirmLabel": "Zum Bestätigen {{word}} eintippen",
+      "confirmTitle": "Konto löschen?",
+      "confirmMessage": "Dein Konto wird nach {{days}} Tagen endgültig gelöscht.",
+      "confirmAction": "Konto löschen",
+      "errors": {
+        "sanctioned": "Dieses Konto kann gerade nicht gelöscht werden. Bitte wende dich an den Support.",
+        "failed": "Dein Konto konnte nicht gelöscht werden. Bitte versuche es noch einmal."
+      }
+    },
+    "deleted": {
+      "title": "Dein Konto ist zur Löschung vorgemerkt",
+      "message": "Es wird am {{date}} endgültig gelöscht. Bis dahin kannst du es wiederherstellen.",
+      "restore": "Konto wiederherstellen",
+      "restoreFailed": "Dein Konto konnte nicht wiederhergestellt werden. Bitte versuche es noch einmal.",
+      "expired": "Die Frist zum Wiederherstellen ist abgelaufen. Dein Konto wird gelöscht."
+    },
+    "suspended": {
+      "title": "Dein Konto ist gesperrt",
+      "message": "Bitte wende dich an den Support: {{email}}."
+    },
+    "error": {
+      "title": "Deine Einstellungen konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es noch einmal."
+    },
+    "privacy": {
+      "row": "Privatsphäre",
+      "title": "Privatsphäre",
+      "messaging": {
+        "title": "Wer dir schreiben darf",
+        "everyone": "Alle",
+        "friends_only": "Freunde",
+        "nobody": "Niemand",
+        "footer": "Blockierte Personen können dir nie schreiben. Die Einstellung gilt auch im Web."
+      },
+      "discoverable": {
+        "label": "In der Mitgliedersuche erscheinen",
+        "footer": "Ist das aus, finden andere dich nicht per Namen, um eine Unterhaltung zu beginnen."
+      }
+    },
+    "plan": {
+      "title": "Tarif",
+      "free": "Kostenlos",
+      "trial": "Testphase",
+      "trailblazer": "Trailblazer"
+    }
   },
-  "placeholder": {
-    "title": "Kommt bald",
-    "body": "{{section}} wird in einer der nächsten Phasen gebaut. Bis dahin findest du alles in der Web-App."
+  "inventory": {
+    "title": "Inventar",
+    "searchPlaceholder": "Ausrüstung suchen",
+    "add": "Ausrüstung hinzufügen",
+    "row": {
+      "openHint": "Öffnet die Details der Ausrüstung"
+    },
+    "summary": {
+      "items": "Einträge",
+      "pieces": "Stück",
+      "weight": "Gewicht",
+      "missingWeight": "{{missing}} ohne Gewicht, die Summe ist daher ein Mindestwert."
+    },
+    "filter": {
+      "all": "Alle",
+      "favourites": "Favoriten",
+      "allCategories": "Alle Kategorien",
+      "reset": "Filter zurücksetzen"
+    },
+    "sort": {
+      "label": "Sortieren",
+      "recent": "Zuletzt hinzugefügt",
+      "name": "Name",
+      "weightDesc": "Schwerste zuerst",
+      "weightAsc": "Leichteste zuerst",
+      "priceDesc": "Teuerste zuerst"
+    },
+    "status": {
+      "own": "Im Besitz",
+      "wishlist": "Wunschliste",
+      "lent": "Verliehen",
+      "sold": "Verkauft",
+      "retired": "Ausgemustert"
+    },
+    "condition": {
+      "new": "Neu",
+      "used": "Gebraucht",
+      "worn": "Abgenutzt"
+    },
+    "empty": {
+      "title": "Dein Rucksack ist leer",
+      "message": "Füge dein erstes Ausrüstungsteil hinzu, um dein Equipment im Blick zu behalten.",
+      "action": "Ausrüstung hinzufügen"
+    },
+    "emptyFiltered": {
+      "title": "Keine passende Ausrüstung",
+      "message": "Probiere eine andere Suche oder setze die Filter zurück."
+    },
+    "error": {
+      "title": "Ausrüstung konnte nicht geladen werden",
+      "message": "Dein Inventar ist sicher. Prüfe deine Verbindung und versuche es erneut."
+    },
+    "category": {
+      "title": "Kategorie",
+      "search": "Kategorien durchsuchen",
+      "noResults": "Keine Kategorien gefunden.",
+      "useThis": "„{{name}}“ verwenden",
+      "clear": "Kategorie entfernen"
+    },
+    "detail": {
+      "notFound": "Diese Ausrüstung gibt es nicht mehr.",
+      "favourite": "Zu Favoriten hinzufügen",
+      "unfavourite": "Aus Favoriten entfernen",
+      "edit": "Bearbeiten",
+      "delete": "Ausrüstung löschen",
+      "deleteTitle": "„{{name}}“ löschen?",
+      "deleteMessage": "Das entfernt sie aus deinem Inventar und aus allen Packlisten. Das lässt sich nicht rückgängig machen.",
+      "deleteFailed": "Die Ausrüstung konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "productLink": "Produktseite öffnen",
+      "sections": {
+        "specs": "Details",
+        "purchase": "Kauf",
+        "notes": "Notizen",
+        "description": "Beschreibung"
+      },
+      "fields": {
+        "weight": "Gewicht",
+        "quantity": "Anzahl",
+        "totalWeight": "Gesamtgewicht",
+        "condition": "Zustand",
+        "status": "Status",
+        "category": "Kategorie",
+        "model": "Modell",
+        "size": "Größe",
+        "color": "Farbe",
+        "volume": "Volumen",
+        "materials": "Materialien",
+        "price": "Kaufpreis",
+        "purchaseDate": "Gekauft am",
+        "retailer": "Händler"
+      },
+      "liters": "{{value}} l"
+    },
+    "form": {
+      "addTitle": "Neue Ausrüstung",
+      "editTitle": "Ausrüstung bearbeiten",
+      "discardTitle": "Änderungen verwerfen?",
+      "discardMessage": "Deine Änderungen wurden nicht gespeichert.",
+      "discard": "Verwerfen",
+      "keepEditing": "Weiter bearbeiten",
+      "saveFailed": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
+      "sections": {
+        "basics": "Grunddaten",
+        "photo": "Foto",
+        "details": "Details",
+        "purchase": "Kauf",
+        "state": "Status",
+        "notes": "Notizen"
+      },
+      "fields": {
+        "name": "Name",
+        "brand": "Marke",
+        "model": "Modell",
+        "category": "Kategorie",
+        "weight": "Gewicht",
+        "quantity": "Anzahl",
+        "size": "Größe",
+        "color": "Farbe",
+        "volume": "Volumen",
+        "materials": "Materialien",
+        "price": "Kaufpreis",
+        "currency": "Währung",
+        "purchaseDate": "Kaufdatum",
+        "retailer": "Händler",
+        "productUrl": "Produktlink",
+        "condition": "Zustand",
+        "status": "Status",
+        "favourite": "Favorit",
+        "description": "Beschreibung",
+        "notes": "Notizen"
+      },
+      "placeholders": {
+        "name": "z. B. Hornet 2P",
+        "brand": "z. B. NEMO",
+        "category": "Kategorie wählen",
+        "purchaseDate": "Datum wählen",
+        "productUrl": "https://"
+      },
+      "clearDate": "Datum entfernen",
+      "errors": {
+        "nameRequired": "Bitte gib einen Namen ein.",
+        "nameTooLong": "Der Name ist zu lang (höchstens 200 Zeichen).",
+        "weightInvalid": "Gib das Gewicht als Zahl ein, z. B. 850.",
+        "weightTooLarge": "Dieses Gewicht ist zu groß.",
+        "priceInvalid": "Gib den Preis als Zahl ein, z. B. 129,90.",
+        "quantityInvalid": "Gib eine ganze Zahl von 1 bis 999 ein.",
+        "volumeInvalid": "Gib das Volumen in Litern als Zahl ein.",
+        "urlInvalid": "Gib eine Webadresse ein, die mit https:// beginnt."
+      },
+      "photo": {
+        "add": "Foto hinzufügen",
+        "change": "Foto ändern",
+        "remove": "Foto entfernen",
+        "camera": "Foto aufnehmen",
+        "library": "Aus Mediathek wählen",
+        "uploading": "Foto wird hochgeladen…",
+        "uploadFailed": "Das Foto konnte nicht hochgeladen werden. Bitte versuche es erneut.",
+        "denied": "Gearshack braucht Zugriff auf deine Kamera oder Fotos.",
+        "openSettings": "Einstellungen öffnen"
+      }
+    }
+  },
+  "loadouts": {
+    "title": "Packlisten",
+    "searchPlaceholder": "Packlisten durchsuchen",
+    "add": "Neue Packliste",
+    "sort": {
+      "label": "Sortieren",
+      "recent": "Neueste zuerst",
+      "name": "Name",
+      "tripDate": "Reisedatum",
+      "baseWeightAsc": "Basisgewicht, leichteste zuerst",
+      "baseWeightDesc": "Basisgewicht, schwerste zuerst"
+    },
+    "empty": {
+      "title": "Noch keine Packlisten",
+      "message": "Eine Packliste ist die Ausrüstungsliste für eine Tour. Füge Teile aus deinem Inventar hinzu und behalte dein Basisgewicht im Blick.",
+      "action": "Packliste erstellen"
+    },
+    "emptyFiltered": {
+      "title": "Keine Treffer",
+      "message": "Keine Packliste passt zu deiner Suche."
+    },
+    "error": {
+      "title": "Packlisten konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es erneut."
+    },
+    "row": {
+      "openHint": "Öffnet die Packliste",
+      "items": "Teile: {{items}}",
+      "base": "Basis: {{weight}}",
+      "total": "Gesamt: {{weight}}"
+    },
+    "weight": {
+      "base": "Basisgewicht",
+      "worn": "Getragen",
+      "consumable": "Verbrauchbar",
+      "total": "Gesamt",
+      "luxury": "Luxusteile ({{weight}}) sind im Basisgewicht enthalten.",
+      "missing": "{{missing}} ohne Gewicht, alle Gewichte sind deshalb Mindestwerte."
+    },
+    "packClass": {
+      "ultralight": "Ultraleicht",
+      "light": "Leicht",
+      "standard": "Standard",
+      "heavy": "Schwer",
+      "very_heavy": "Sehr schwer"
+    },
+    "detail": {
+      "notFound": "Packliste nicht gefunden",
+      "edit": "Bearbeiten",
+      "duplicate": "Duplizieren",
+      "delete": "Löschen",
+      "deleteTitle": "„{{name}}“ löschen?",
+      "deleteMessage": "Die Packliste und ihre Einträge werden entfernt. Dein Inventar bleibt unverändert.",
+      "deleteFailed": "Die Packliste konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "duplicateFailed": "Die Packliste konnte nicht dupliziert werden. Bitte versuche es erneut.",
+      "copyName": "{{name}} (Kopie)",
+      "addGear": "Ausrüstung hinzufügen",
+      "uncategorized": "Sonstiges",
+      "tripOn": "Reise am {{date}}",
+      "empty": {
+        "title": "Diese Packliste ist leer",
+        "message": "Füge Ausrüstung aus deinem Inventar hinzu, um das Gewicht deines Rucksacks zu sehen.",
+        "noInventory": "Dein Inventar ist leer. Lege dort zuerst Ausrüstung an und wähle sie dann für diese Packliste aus."
+      },
+      "planTrip": "Tour planen"
+    },
+    "item": {
+      "unknown": "Ausrüstung nicht mehr im Inventar",
+      "openHint": "Öffnet die Einstellungen für dieses Teil",
+      "worn": "Getragen",
+      "consumable": "Verbrauchbar",
+      "luxury": "Luxus",
+      "sheet": {
+        "title": "Teil-Einstellungen",
+        "quantity": "Anzahl",
+        "decrease": "Anzahl verringern",
+        "increase": "Anzahl erhöhen",
+        "weightEach": "Gewicht pro Stück",
+        "weightTotal": "Gewicht gesamt",
+        "worn": "Am Körper getragen",
+        "consumable": "Verbrauchbar (Essen, Brennstoff)",
+        "luxury": "Luxusteil",
+        "help": "Getragene und verbrauchbare Teile zählen nicht zum Basisgewicht.",
+        "showInInventory": "Im Inventar anzeigen",
+        "remove": "Aus der Packliste entfernen",
+        "updateFailed": "Die Änderung konnte nicht gespeichert werden. Bitte versuche es erneut.",
+        "removeFailed": "Das Teil konnte nicht entfernt werden. Bitte versuche es erneut."
+      }
+    },
+    "picker": {
+      "title": "Ausrüstung hinzufügen",
+      "search": "Deine Ausrüstung durchsuchen",
+      "add": "Hinzufügen",
+      "addSelected": "Hinzufügen ({{selected}})",
+      "failed": "Die Ausrüstung konnte nicht hinzugefügt werden. Bitte versuche es erneut.",
+      "empty": {
+        "title": "Nichts zum Hinzufügen",
+        "message": "Alle passenden Teile sind schon in dieser Packliste."
+      }
+    },
+    "form": {
+      "addTitle": "Neue Packliste",
+      "editTitle": "Packliste bearbeiten",
+      "saveFailed": "Die Packliste konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "activitiesFailed": "Aktivitäten konnten nicht geladen werden. Tippen zum Wiederholen.",
+      "sections": {
+        "basics": "Grunddaten"
+      },
+      "fields": {
+        "name": "Name",
+        "description": "Beschreibung",
+        "tripDate": "Reisedatum",
+        "activities": "Aktivitäten",
+        "seasons": "Jahreszeiten"
+      },
+      "placeholders": {
+        "name": "z. B. Alpen im August",
+        "tripDate": "Datum wählen"
+      },
+      "errors": {
+        "nameRequired": "Bitte gib einen Namen ein.",
+        "nameTooLong": "Der Name ist zu lang (höchstens 120 Zeichen).",
+        "descriptionTooLong": "Die Beschreibung ist zu lang (höchstens 2.000 Zeichen)."
+      }
+    },
+    "activities": {
+      "hiking": "Wandern",
+      "camping": "Camping",
+      "climbing": "Klettern",
+      "packrafting": "Packrafting",
+      "skiing": "Skifahren",
+      "backpacking": "Trekking",
+      "snowshoing": "Schneeschuhwandern",
+      "bikepacking": "Bikepacking",
+      "trail_running": "Trailrunning",
+      "fishing": "Angeln",
+      "mountaineering": "Bergsteigen"
+    },
+    "seasons": {
+      "spring": "Frühling",
+      "summer": "Sommer",
+      "fall": "Herbst",
+      "winter": "Winter"
+    }
+  },
+  "trips": {
+    "title": "Touren",
+    "searchPlaceholder": "Touren durchsuchen",
+    "add": "Neue Tour",
+    "dateRange": "{{start}} – {{end}}",
+    "sections": {
+      "upcoming": "Anstehend",
+      "past": "Vergangen"
+    },
+    "status": {
+      "running": "Läuft gerade"
+    },
+    "empty": {
+      "title": "Noch keine Touren",
+      "message": "Plane eine Tour, nimm eine Packliste mit und markiere danach, was du wirklich gebraucht hast. So wird dein nächster Rucksack leichter.",
+      "action": "Tour planen"
+    },
+    "emptyFiltered": {
+      "title": "Keine Treffer",
+      "message": "Keine Tour passt zu deiner Suche."
+    },
+    "error": {
+      "title": "Touren konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es erneut."
+    },
+    "row": {
+      "openHint": "Öffnet die Tour",
+      "days": "Tage: {{days}}",
+      "weight": "Gewicht: {{weight}}"
+    },
+    "detail": {
+      "notFound": "Tour nicht gefunden",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "deleteTitle": "„{{title}}“ löschen?",
+      "deleteMessage": "Die Tour und ihre Ausrüstungsliste werden entfernt. Dein Inventar und deine Packlisten bleiben unverändert.",
+      "deleteFailed": "Die Tour konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "days": "Tage: {{days}}",
+      "loadout": "Packliste",
+      "openLoadout": "Packliste öffnen",
+      "loadoutGone": "Die Packliste gibt es nicht mehr. Die Ausrüstungsliste der Tour bleibt erhalten.",
+      "location": "Ort: {{location}}"
+    },
+    "summary": {
+      "usedOf": "{{used}} von {{items}} genutzt",
+      "total": "Mitgenommen",
+      "used": "Genutzt",
+      "unused": "Nicht genutzt",
+      "missing": "{{missing}} ohne Gewicht, alle Gewichte sind deshalb Mindestwerte.",
+      "tip": "Nicht genutzt: {{weight}}. Das kannst du beim nächsten Mal zu Hause lassen."
+    },
+    "gear": {
+      "title": "Ausrüstung",
+      "help": "Alles beginnt als genutzt. Schalte aus, was im Rucksack geblieben ist.",
+      "unknownWeight": "Ohne Gewicht",
+      "toggleHint": "Wechselt zwischen genutzt und nicht genutzt",
+      "toggleFailed": "Die Änderung konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "empty": {
+        "title": "Keine Ausrüstung erfasst",
+        "message": "Diese Tour hat keine Packliste, deshalb gibt es nichts abzuhaken. Wähle bei der nächsten Tour eine Packliste."
+      },
+      "emptyUsed": "Du hast nichts als genutzt markiert.",
+      "emptyUnused": "Alles wurde genutzt. Nichts ist im Rucksack geblieben."
+    },
+    "filter": {
+      "all": "Alle",
+      "used": "Genutzt",
+      "unused": "Nicht genutzt"
+    },
+    "form": {
+      "addTitle": "Neue Tour",
+      "editTitle": "Tour bearbeiten",
+      "sections": {
+        "basics": "Tour",
+        "dates": "Zeitraum",
+        "gear": "Ausrüstung"
+      },
+      "fields": {
+        "title": "Name",
+        "location": "Ort",
+        "description": "Beschreibung",
+        "startDate": "Beginn",
+        "endDate": "Ende",
+        "activity": "Aktivität",
+        "loadout": "Packliste"
+      },
+      "placeholders": {
+        "title": "z. B. Kungsleden im August",
+        "location": "z. B. Abisko, Schweden",
+        "endDate": "Optional, sonst ein Tag",
+        "loadout": "Keine Packliste"
+      },
+      "errors": {
+        "titleRequired": "Bitte gib einen Namen ein.",
+        "titleTooLong": "Der Name darf höchstens 200 Zeichen haben.",
+        "locationTooLong": "Der Ort darf höchstens 500 Zeichen haben.",
+        "descriptionTooLong": "Die Beschreibung darf höchstens 2000 Zeichen haben.",
+        "startInvalid": "Bitte wähle ein gültiges Startdatum.",
+        "endBeforeStart": "Das Ende darf nicht vor dem Beginn liegen."
+      },
+      "saveFailed": "Die Tour konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "activitiesFailed": "Aktivitäten konnten nicht geladen werden. Tippe, um es erneut zu versuchen.",
+      "loadoutHelp": "Die Ausrüstung der Packliste wird als Schnappschuss übernommen. Spätere Änderungen an der Packliste wirken sich nicht auf diese Tour aus.",
+      "loadoutLocked": "Die Packliste lässt sich nach dem Anlegen der Tour nicht mehr ändern."
+    },
+    "picker": {
+      "title": "Packliste wählen",
+      "none": "Keine Packliste",
+      "noneMessage": "Tour ohne Ausrüstungsliste planen",
+      "items": "Teile: {{items}}",
+      "empty": {
+        "title": "Noch keine Packlisten",
+        "message": "Erstelle zuerst eine Packliste, um ihre Ausrüstung auf eine Tour mitzunehmen."
+      }
+    }
+  },
+  "community": {
+    "title": "Community",
+    "unknownMember": "Ehemaliges Mitglied",
+    "time": {
+      "now": "gerade eben",
+      "minutes": "vor {{amount}} Min.",
+      "hours": "vor {{amount}} Std.",
+      "days": "vor {{amount}} T."
+    },
+    "board": {
+      "searchPlaceholder": "Beiträge durchsuchen",
+      "add": "Neuer Beitrag",
+      "empty": {
+        "title": "Noch keine Beiträge",
+        "message": "Stell eine Frage, teile einen Tipp oder such Begleitung für deine nächste Tour. Schreib den ersten Beitrag.",
+        "action": "Beitrag schreiben"
+      },
+      "emptyFiltered": {
+        "title": "Keine Treffer",
+        "message": "Kein Beitrag passt zu deiner Suche oder zum Schlagwort."
+      },
+      "error": {
+        "title": "Die Pinnwand konnte nicht geladen werden",
+        "message": "Prüfe deine Verbindung und versuche es erneut."
+      },
+      "loadMoreFailed": "Weitere Beiträge konnten nicht geladen werden. Tippe, um es erneut zu versuchen."
+    },
+    "tags": {
+      "all": "Alle",
+      "question": "Frage",
+      "shakedown": "Shakedown",
+      "trade": "Tausch",
+      "trip_planning": "Tourenplanung",
+      "gear_advice": "Ausrüstungsrat",
+      "other": "Sonstiges"
+    },
+    "post": {
+      "openHint": "Öffnet den Beitrag und seine Antworten",
+      "replies": "Antworten: {{replies}}",
+      "linked": {
+        "loadout": "Verknüpfte Packliste",
+        "shakedown": "Verknüpfter Shakedown",
+        "marketplace_item": "Verknüpfter Marktplatz-Artikel"
+      },
+      "you": "Du"
+    },
+    "detail": {
+      "notFound": "Beitrag nicht gefunden",
+      "notFoundMessage": "Möglicherweise wurde er gelöscht.",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "report": "Melden",
+      "deleteTitle": "Diesen Beitrag löschen?",
+      "deleteMessage": "Der Beitrag und seine Antworten verschwinden von der Pinnwand.",
+      "deleteFailed": "Der Beitrag konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "repliesTitle": "Antworten",
+      "noReplies": "Noch keine Antworten. Starte die Unterhaltung.",
+      "repliesFailed": "Antworten konnten nicht geladen werden. Tippe, um es erneut zu versuchen.",
+      "reply": "Antworten",
+      "replyPlaceholder": "Antwort schreiben",
+      "replyingTo": "Antwort an {{name}}",
+      "send": "Senden",
+      "sending": "Wird gesendet…",
+      "replyFailed": "Die Antwort konnte nicht gesendet werden. Bitte versuche es erneut.",
+      "deleteReplyTitle": "Diese Antwort löschen?",
+      "deleteReplyFailed": "Die Antwort konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "replyOptions": "Optionen für diese Antwort"
+    },
+    "compose": {
+      "addTitle": "Neuer Beitrag",
+      "editTitle": "Beitrag bearbeiten",
+      "placeholder": "Teile eine Frage, einen Tipp oder eine Tourenidee",
+      "contentLabel": "Dein Beitrag",
+      "tagLabel": "Schlagwort (optional)",
+      "counter": "{{used}} von {{max}} Zeichen",
+      "editHint": "Du kannst einen Beitrag 15 Minuten nach dem Veröffentlichen bearbeiten.",
+      "publish": "Posten",
+      "publishing": "Wird gepostet…",
+      "errors": {
+        "empty": "Bitte schreibe etwas.",
+        "tooLong": "Ein Beitrag darf höchstens 500 Zeichen haben."
+      }
+    },
+    "errors": {
+      "banned": "Du bist derzeit von der Pinnwand gesperrt.",
+      "rateLimit": "Du hast das Limit für heute erreicht. Bitte versuche es morgen wieder.",
+      "duplicate": "Das hast du schon gepostet.",
+      "editWindowExpired": "Dieser Beitrag lässt sich nicht mehr bearbeiten. Die 15 Minuten sind vorbei.",
+      "saveFailed": "Dein Beitrag konnte nicht gespeichert werden. Bitte versuche es erneut."
+    },
+    "report": {
+      "title": "Inhalt melden",
+      "message": "Warum möchtest du das melden? Du kannst auch den Verfasser blockieren.",
+      "reasons": {
+        "spam": "Spam",
+        "harassment": "Belästigung",
+        "inappropriate_content": "Unangemessener Inhalt",
+        "other": "Sonstiges"
+      },
+      "done": "Danke. Wir sehen es uns an.",
+      "duplicate": "Du hast das schon gemeldet.",
+      "failed": "Die Meldung konnte nicht gesendet werden. Bitte versuche es erneut."
+    },
+    "hub": {
+      "empty": {
+        "title": "Noch nichts zu sehen",
+        "message": "Die Community-Bereiche sind für dich noch nicht freigeschaltet. Sie erscheinen hier, sobald es so weit ist."
+      },
+      "board": {
+        "title": "Pinnwand",
+        "description": "Fragen stellen, Tipps teilen und Begleitung für die nächste Tour finden."
+      },
+      "messages": {
+        "title": "Nachrichten",
+        "description": "Schreibe anderen Mitgliedern der Community."
+      },
+      "friends": {
+        "title": "Freunde",
+        "description": "Freundschaftsanfragen und deine Freunde"
+      },
+      "vip": {
+        "title": "VIP-Packlisten",
+        "description": "Profile und Packlisten von Outdoor-Profis"
+      }
+    },
+    "block": {
+      "action": "{{name}} blockieren",
+      "title": "{{name}} blockieren?",
+      "message": "Du siehst von dieser Person keine Beiträge und Antworten mehr, und sie kann keine Unterhaltung mit dir beginnen.",
+      "confirm": "Blockieren",
+      "done": "{{name}} ist blockiert.",
+      "failed": "Die Person konnte nicht blockiert werden. Bitte versuche es noch einmal."
+    }
+  },
+  "messages": {
+    "title": "Nachrichten",
+    "inbox": "Posteingang",
+    "archived": "Archiviert",
+    "compose": "Neue Nachricht",
+    "unknownConversation": "Unterhaltung",
+    "empty": {
+      "title": "Noch keine Nachrichten",
+      "message": "Starte eine Unterhaltung mit jemandem aus der Community.",
+      "action": "Neue Nachricht"
+    },
+    "emptyArchived": {
+      "title": "Nichts archiviert",
+      "message": "Unterhaltungen, die du archivierst, erscheinen hier."
+    },
+    "error": {
+      "title": "Nachrichten konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es erneut."
+    },
+    "row": {
+      "unread": "{{items}} ungelesen",
+      "hint": "Öffnet die Unterhaltung. Gedrückt halten für weitere Optionen."
+    },
+    "preview": {
+      "none": "Noch keine Nachrichten",
+      "you": "Du: {{text}}",
+      "image": "Foto",
+      "voice": "Sprachnachricht",
+      "location": "Standort",
+      "gear_reference": "Ausrüstungsteil",
+      "gear_trade": "Ausrüstungstausch",
+      "trip_invitation": "Tour-Einladung",
+      "unsupported": "Nachricht"
+    },
+    "thread": {
+      "placeholder": "Nachricht",
+      "send": "Senden",
+      "sending": "Wird gesendet …",
+      "failed": "Nicht gesendet. Tippen, um es erneut zu versuchen.",
+      "retryHint": "Sendet die Nachricht noch einmal.",
+      "actionsHint": "Gedrückt halten für weitere Optionen.",
+      "you": "Du",
+      "today": "Heute",
+      "yesterday": "Gestern",
+      "counter": "{{used}} von {{max}} Zeichen",
+      "unsupportedHint": "Diese Art von Nachricht lässt sich nur in der Web-App ansehen.",
+      "empty": {
+        "title": "Sag Hallo",
+        "message": "Schreibe die erste Nachricht."
+      },
+      "loadOlderFailed": "Ältere Nachrichten konnten nicht geladen werden. Tippen, um es erneut zu versuchen.",
+      "error": {
+        "title": "Die Unterhaltung konnte nicht geladen werden",
+        "message": "Prüfe deine Verbindung und versuche es erneut."
+      },
+      "notFound": {
+        "title": "Unterhaltung nicht gefunden",
+        "message": "Möglicherweise wurde sie entfernt."
+      },
+      "blocked": "Du hast diese Person blockiert. In den Einstellungen kannst du die Sperre aufheben, um wieder zu schreiben.",
+      "notAllowed": "Du kannst dieser Person keine Nachrichten senden.",
+      "sendFailed": "Die Nachricht konnte nicht gesendet werden. Bitte versuche es erneut."
+    },
+    "actions": {
+      "mute": "Stummschalten",
+      "unmute": "Stummschaltung aufheben",
+      "archive": "Archivieren",
+      "unarchive": "In den Posteingang",
+      "deleteForMe": "Für mich löschen",
+      "deleteForAll": "Für alle löschen",
+      "report": "Nachricht melden",
+      "retry": "Erneut senden",
+      "discard": "Verwerfen",
+      "failed": "Das hat nicht geklappt. Bitte versuche es erneut."
+    },
+    "new": {
+      "title": "Neue Nachricht",
+      "searchPlaceholder": "Nach Namen suchen",
+      "hint": "Suche ein Mitglied nach dem Namen. Es erscheinen nur Mitglieder, die auffindbar sind.",
+      "tooShort": "Gib mindestens 2 Zeichen ein.",
+      "empty": {
+        "title": "Niemand gefunden",
+        "message": "Versuche einen anderen Namen. Mitglieder, die nicht auffindbar sind, erscheinen nicht."
+      },
+      "cannotMessage": "Nicht erreichbar",
+      "error": {
+        "title": "Die Suche ist fehlgeschlagen",
+        "message": "Prüfe deine Verbindung und versuche es erneut."
+      },
+      "startFailed": "Die Unterhaltung konnte nicht geöffnet werden. Bitte versuche es erneut.",
+      "notAllowed": "Diese Person nimmt keine Nachrichten von dir an."
+    },
+    "report": {
+      "titleMessage": "Diese Nachricht melden",
+      "titleUser": "{{name}} melden",
+      "message": "Warum möchtest du es melden? Du kannst die Person auch blockieren."
+    },
+    "friend": {
+      "action": "Als Freund hinzufügen",
+      "sent": "Freundschaftsanfrage gesendet.",
+      "alreadyFriends": "Ihr seid bereits befreundet.",
+      "alreadySent": "Du hast bereits eine Freundschaftsanfrage geschickt.",
+      "needExchange": "Tauscht erst ein paar Nachrichten aus, dann kannst du eine Freundschaftsanfrage schicken.",
+      "failed": "Die Freundschaftsanfrage konnte nicht gesendet werden. Bitte versuche es noch einmal."
+    }
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "markAllRead": "Alle als gelesen markieren",
+    "markRead": "Als gelesen markieren",
+    "delete": "Löschen",
+    "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
+    "rowHint": "Öffnet die Benachrichtigung. Lange drücken für weitere Optionen.",
+    "unread": "Ungelesen",
+    "limit": "Es werden nur deine {{items}} neuesten Benachrichtigungen angezeigt.",
+    "empty": {
+      "title": "Nichts Neues",
+      "message": "Freundschaftsanfragen, Kommentare und andere Neuigkeiten erscheinen hier."
+    },
+    "error": {
+      "title": "Benachrichtigungen konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es noch einmal."
+    },
+    "kinds": {
+      "friend_request": "Du hast eine neue Freundschaftsanfrage",
+      "friend_accepted": "Deine Freundschaftsanfrage wurde angenommen"
+    }
+  },
+  "friends": {
+    "title": "Freunde",
+    "sections": {
+      "requests": "Anfragen",
+      "sent": "Gesendet",
+      "friends": "Freunde"
+    },
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "withdraw": "Zurückziehen",
+    "message": "Nachricht",
+    "remove": "Freundschaft beenden",
+    "since": "Befreundet seit {{date}}",
+    "pending": "Wartet auf Antwort",
+    "removeConfirm": {
+      "title": "{{name}} entfernen?",
+      "message": "Ihr seid dann nicht mehr befreundet. Die Person wird nicht benachrichtigt.",
+      "confirm": "Entfernen"
+    },
+    "empty": {
+      "title": "Noch keine Freunde",
+      "message": "Nachdem ihr Nachrichten ausgetauscht habt, kannst du aus der Unterhaltung eine Freundschaftsanfrage schicken."
+    },
+    "error": {
+      "title": "Freunde konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es noch einmal."
+    },
+    "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
+    "rowHint": "Öffnet die Unterhaltung. Lange drücken für weitere Optionen."
+  },
+  "offers": {
+    "title": "Angebote",
+    "intro": "Persönliche Preisangebote von Händlern für Artikel auf deiner Wunschliste.",
+    "showAll": "Abgelaufene und abgelehnte zeigen",
+    "unknownMerchant": "Händler",
+    "unknownProduct": "Artikel",
+    "rowHint": "Öffnet das Angebot",
+    "discount": "{{amount}} % Rabatt",
+    "accept": "Angebot annehmen",
+    "status": {
+      "pending": "Neu",
+      "viewed": "Angesehen",
+      "accepted": "Angenommen",
+      "declined": "Abgelehnt",
+      "expired": "Abgelaufen",
+      "converted": "Gekauft"
+    },
+    "expiry": {
+      "expired": "Abgelaufen",
+      "soon": "Endet bald",
+      "days": "noch {{amount}} T.",
+      "hours": "noch {{amount}} Std."
+    },
+    "empty": {
+      "title": "Noch keine Angebote",
+      "message": "Wenn dir ein Händler ein Preisangebot für etwas auf deiner Wunschliste schickt, erscheint es hier.",
+      "messageAll": "Es gibt noch gar keine Angebote."
+    },
+    "error": {
+      "title": "Angebote konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es erneut."
+    },
+    "detail": {
+      "title": "Angebot",
+      "from": "Von {{merchant}}",
+      "offerPrice": "Angebotspreis",
+      "regularPrice": "Normalpreis",
+      "validUntil": "Gültig bis {{date}} ({{left}})",
+      "message": "Nachricht des Händlers",
+      "acceptedNote": "Du hast dieses Angebot angenommen. {{merchant}} kann deine Antwort sehen.",
+      "declinedNote": "Du hast dieses Angebot abgelehnt.",
+      "expiredNote": "Dieses Angebot ist abgelaufen.",
+      "notFound": {
+        "title": "Angebot nicht gefunden",
+        "message": "Es wurde vielleicht zurückgezogen oder gehört zu einem anderen Konto."
+      }
+    },
+    "decline": {
+      "action": "Ablehnen",
+      "title": "Angebot ablehnen?",
+      "message": "Das lässt sich nicht rückgängig machen.",
+      "confirm": "Angebot ablehnen"
+    },
+    "respond": {
+      "notPossible": "Dieses Angebot lässt sich nicht mehr beantworten. Vielleicht ist es abgelaufen.",
+      "failed": "Das hat nicht geklappt. Bitte versuche es erneut."
+    },
+    "report": {
+      "action": "Angebot melden",
+      "title": "Dieses Angebot melden",
+      "message": "Was stimmt damit nicht?",
+      "done": "Danke. Wir prüfen das Angebot.",
+      "failed": "Die Meldung konnte nicht gesendet werden. Bitte versuche es erneut.",
+      "reasons": {
+        "spam": "Spam oder unerwünscht",
+        "misleading": "Irreführende Angaben",
+        "inappropriate": "Unangemessener Inhalt",
+        "other": "Etwas anderes"
+      }
+    },
+    "block": {
+      "action": "{{merchant}} blockieren",
+      "title": "{{merchant}} blockieren?",
+      "message": "Du bekommst keine Angebote mehr von diesem Händler. Die Sperre lässt sich unter Angebote wieder aufheben.",
+      "confirm": "Händler blockieren",
+      "failed": "Der Händler konnte nicht blockiert werden. Bitte versuche es erneut."
+    },
+    "blocked": {
+      "row": "Blockierte Händler",
+      "title": "Blockierte Händler",
+      "since": "Blockiert am {{date}}",
+      "unblock": "Freigeben",
+      "failed": "Die Sperre konnte nicht aufgehoben werden. Bitte versuche es erneut.",
+      "empty": {
+        "title": "Keine blockierten Händler",
+        "message": "Händler, die du bei einem Angebot blockierst, erscheinen hier."
+      }
+    }
+  },
+  "vip": {
+    "title": "VIP-Packlisten",
+    "intro": "Packlisten und Ausrüstungstipps von Outdoor-Profis und Creatorn.",
+    "searchPlaceholder": "VIPs suchen",
+    "featured": "Hervorgehoben",
+    "verified": "Bestätigt",
+    "followers": "Follower: {{items}}",
+    "rowHint": "Öffnet das Profil",
+    "openLinkHint": "Öffnet im Browser",
+    "error": {
+      "title": "VIP-Profile konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es erneut."
+    },
+    "noResults": {
+      "title": "Keine VIPs gefunden",
+      "message": "Versuche einen anderen Suchbegriff."
+    },
+    "empty": {
+      "title": "Noch keine VIP-Profile",
+      "message": "Ausgewählte Outdoor-Profis erscheinen hier bald."
+    },
+    "follow": {
+      "action": "Folgen",
+      "following": "Gefolgt",
+      "failed": "Das hat nicht geklappt. Bitte versuche es erneut."
+    },
+    "social": {
+      "website": "Webseite",
+      "youtube": "YouTube",
+      "instagram": "Instagram",
+      "twitter": "X (Twitter)"
+    },
+    "profile": {
+      "notFound": {
+        "title": "Profil nicht gefunden",
+        "message": "Es wurde vielleicht entfernt."
+      },
+      "curated": "Das Profil von {{name}} wird von der Gearshack-Community gepflegt.",
+      "links": "Im Netz",
+      "videos": "Ausgewählte Videos",
+      "video": "Video auf YouTube",
+      "loadouts": "Packlisten",
+      "noLoadouts": "Noch keine Packlisten.",
+      "loadoutHint": "Öffnet die Packliste"
+    },
+    "loadout": {
+      "notFound": "Packliste nicht gefunden",
+      "source": "Quelle",
+      "viewOriginal": "Original ansehen",
+      "noItems": "Diese Packliste zeigt ihre Einträge noch nicht.",
+      "copy": "In meine Packlisten kopieren",
+      "copyName": "{{name}} (Kopie)",
+      "copyFailed": "Die Packliste konnte nicht kopiert werden. Bitte versuche es erneut."
+    }
   }
 }
