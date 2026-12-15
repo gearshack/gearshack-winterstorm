@@ -521,5 +521,127 @@
         "message": "Create a loadout first to take its gear along on a trip."
       }
     }
+  },
+  "community": {
+    "title": "Community",
+    "unknownMember": "Former member",
+    "time": {
+      "now": "just now",
+      "minutes": "{{amount}} min ago",
+      "hours": "{{amount}} h ago",
+      "days": "{{amount}} d ago"
+    },
+    "board": {
+      "searchPlaceholder": "Search posts",
+      "add": "New post",
+      "empty": {
+        "title": "No posts yet",
+        "message": "Ask a question, share a tip or look for company on your next trip. Be the first to post.",
+        "action": "Write a post"
+      },
+      "emptyFiltered": {
+        "title": "No matches",
+        "message": "No post matches your search or tag."
+      },
+      "error": {
+        "title": "The board could not be loaded",
+        "message": "Check your connection and try again."
+      },
+      "loadMoreFailed": "More posts could not be loaded. Tap to try again."
+    },
+    "tags": {
+      "all": "All",
+      "question": "Question",
+      "shakedown": "Shakedown",
+      "trade": "Trade",
+      "trip_planning": "Trip planning",
+      "gear_advice": "Gear advice",
+      "other": "Other"
+    },
+    "post": {
+      "openHint": "Opens the post and its replies",
+      "replies": "Replies: {{replies}}",
+      "linked": {
+        "loadout": "Linked loadout",
+        "shakedown": "Linked shakedown",
+        "marketplace_item": "Linked marketplace item"
+      },
+      "you": "You"
+    },
+    "detail": {
+      "notFound": "Post not found",
+      "notFoundMessage": "It may have been deleted.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "report": "Report",
+      "deleteTitle": "Delete this post?",
+      "deleteMessage": "The post and its replies disappear from the board.",
+      "deleteFailed": "The post could not be deleted. Please try again.",
+      "repliesTitle": "Replies",
+      "noReplies": "No replies yet. Start the conversation.",
+      "repliesFailed": "Replies could not be loaded. Tap to try again.",
+      "reply": "Reply",
+      "replyPlaceholder": "Write a reply",
+      "replyingTo": "Replying to {{name}}",
+      "send": "Send",
+      "sending": "Sending…",
+      "replyFailed": "The reply could not be sent. Please try again.",
+      "deleteReplyTitle": "Delete this reply?",
+      "deleteReplyFailed": "The reply could not be deleted. Please try again.",
+      "replyOptions": "Options for this reply"
+    },
+    "compose": {
+      "addTitle": "New post",
+      "editTitle": "Edit post",
+      "placeholder": "Share a question, a tip or a trip idea",
+      "contentLabel": "Your post",
+      "tagLabel": "Tag (optional)",
+      "counter": "{{used}} of {{max}} characters",
+      "editHint": "You can edit a post for 15 minutes after publishing.",
+      "publish": "Post",
+      "publishing": "Posting…",
+      "errors": {
+        "empty": "Please write something.",
+        "tooLong": "A post can have at most 500 characters."
+      }
+    },
+    "errors": {
+      "banned": "You are currently banned from the board.",
+      "rateLimit": "You have reached today's limit. Please try again tomorrow.",
+      "duplicate": "You already posted this.",
+      "editWindowExpired": "This post can no longer be edited. The 15 minutes are over.",
+      "saveFailed": "Your post could not be saved. Please try again."
+    },
+    "report": {
+      "title": "Report this content",
+      "message": "Why do you want to report it? You can also block the author.",
+      "reasons": {
+        "spam": "Spam",
+        "harassment": "Harassment",
+        "inappropriate_content": "Inappropriate content",
+        "other": "Other"
+      },
+      "done": "Thank you. We will review it.",
+      "duplicate": "You have already reported this.",
+      "failed": "The report could not be sent. Please try again."
+    },
+    "hub": {
+      "empty": {
+        "title": "Nothing to see yet",
+        "message": "The community areas are not open to you yet. They will show up here as soon as they are."
+      },
+      "board": {
+        "title": "Board",
+        "description": "Ask questions, share tips and find company for your next trip."
+      }
+    },
+    "block": {
+      "action": "Block {{name}}",
+      "title": "Block {{name}}?",
+      "message": "You will no longer see their posts and replies, and they cannot start a conversation with you.",
+      "confirm": "Block",
+      "done": "{{name}} is blocked.",
+      "failed": "The user could not be blocked. Please try again."
+    }
   }
 }

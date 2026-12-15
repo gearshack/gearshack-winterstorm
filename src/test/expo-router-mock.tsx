@@ -39,3 +39,8 @@ export const Stack = Object.assign(Nothing, {
 });
 
 export const useLocalSearchParams = () => params.current;
+
+/** Umleitung als Text, damit Tests prüfen können, wohin es geht. */
+export function Redirect({ href }: { href: unknown }) {
+  return <Text>{`weiter-zu-${typeof href === 'string' ? href : JSON.stringify(href)}`}</Text>;
+}

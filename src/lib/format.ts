@@ -59,3 +59,24 @@ export function parseDecimal(input: string): number | null {
   const value = Number(normalized);
   return Number.isFinite(value) ? value : null;
 }
+
+export type RelativeTime = { unit: 'now' } | { unit: 'minutes' | 'hours' | 'days'; amount: number } | { unit: 'date' };
+
+/**
+ * Zerlegt einen Zeitstempel in "vor wie langer Zeit": gerade eben, Minuten, Stunden, Tage; ab 7 Tagen `date`
+ * (dann das Datum zeigen). Bewusst ohne `Intl.RelativeTimeFormat`, das Hermes nicht kennt. Die Texte kommen aus den
+ * Übersetzungen. Zeitstempel in der Zukunft (leicht abweichende Uhr) gelten als "gerade eben".
+ */
+export function relativeTime(value: string, now: Date = new Date()): RelativeTime | null {
+  const time = new Date(value).getTime();
+  if (Number.isNaN(time)) return null;
+  const seconds = Math.max(0, Math.floor((now.getTime() - time) / 1000));
+  if (seconds < 60) return { unit: 'now' };
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return { unit: 'minutes', amount: minutes };
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return { unit: 'hours', amount: hours };
+  const days = Math.floor(hours / 24);
+  if (days < 7) return { unit: 'days', amount: days };
+  return { unit: 'date' };
+}

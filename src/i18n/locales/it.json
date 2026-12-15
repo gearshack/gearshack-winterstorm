@@ -521,5 +521,127 @@
         "message": "Crea prima una lista attrezzatura per portarne il contenuto in un’uscita."
       }
     }
+  },
+  "community": {
+    "title": "Community",
+    "unknownMember": "Ex membro",
+    "time": {
+      "now": "adesso",
+      "minutes": "{{amount}} min fa",
+      "hours": "{{amount}} h fa",
+      "days": "{{amount}} g fa"
+    },
+    "board": {
+      "searchPlaceholder": "Cerca post",
+      "add": "Nuovo post",
+      "empty": {
+        "title": "Ancora nessun post",
+        "message": "Fai una domanda, condividi un consiglio o cerca compagnia per la tua prossima uscita. Sii il primo a scrivere.",
+        "action": "Scrivi un post"
+      },
+      "emptyFiltered": {
+        "title": "Nessun risultato",
+        "message": "Nessun post corrisponde alla ricerca o all’etichetta."
+      },
+      "error": {
+        "title": "Impossibile caricare la bacheca",
+        "message": "Controlla la connessione e riprova."
+      },
+      "loadMoreFailed": "Impossibile caricare altri post. Tocca per riprovare."
+    },
+    "tags": {
+      "all": "Tutti",
+      "question": "Domanda",
+      "shakedown": "Shakedown",
+      "trade": "Scambio",
+      "trip_planning": "Pianificazione uscite",
+      "gear_advice": "Consigli attrezzatura",
+      "other": "Altro"
+    },
+    "post": {
+      "openHint": "Apre il post e le sue risposte",
+      "replies": "Risposte: {{replies}}",
+      "linked": {
+        "loadout": "Lista attrezzatura collegata",
+        "shakedown": "Shakedown collegato",
+        "marketplace_item": "Articolo del mercato collegato"
+      },
+      "you": "Tu"
+    },
+    "detail": {
+      "notFound": "Post non trovato",
+      "notFoundMessage": "Forse è stato eliminato.",
+      "edit": "Modifica",
+      "delete": "Elimina",
+      "report": "Segnala",
+      "deleteTitle": "Eliminare questo post?",
+      "deleteMessage": "Il post e le sue risposte spariscono dalla bacheca.",
+      "deleteFailed": "Impossibile eliminare il post. Riprova.",
+      "repliesTitle": "Risposte",
+      "noReplies": "Ancora nessuna risposta. Avvia la conversazione.",
+      "repliesFailed": "Impossibile caricare le risposte. Tocca per riprovare.",
+      "reply": "Rispondi",
+      "replyPlaceholder": "Scrivi una risposta",
+      "replyingTo": "In risposta a {{name}}",
+      "send": "Invia",
+      "sending": "Invio…",
+      "replyFailed": "Impossibile inviare la risposta. Riprova.",
+      "deleteReplyTitle": "Eliminare questa risposta?",
+      "deleteReplyFailed": "Impossibile eliminare la risposta. Riprova.",
+      "replyOptions": "Opzioni per questa risposta"
+    },
+    "compose": {
+      "addTitle": "Nuovo post",
+      "editTitle": "Modifica post",
+      "placeholder": "Condividi una domanda, un consiglio o un’idea per un’uscita",
+      "contentLabel": "Il tuo post",
+      "tagLabel": "Etichetta (facoltativa)",
+      "counter": "{{used}} di {{max}} caratteri",
+      "editHint": "Puoi modificare un post per 15 minuti dopo la pubblicazione.",
+      "publish": "Pubblica",
+      "publishing": "Pubblicazione…",
+      "errors": {
+        "empty": "Scrivi qualcosa.",
+        "tooLong": "Un post può avere al massimo 500 caratteri."
+      }
+    },
+    "errors": {
+      "banned": "Al momento sei escluso dalla bacheca.",
+      "rateLimit": "Hai raggiunto il limite di oggi. Riprova domani.",
+      "duplicate": "Hai già pubblicato questo.",
+      "editWindowExpired": "Questo post non si può più modificare. I 15 minuti sono passati.",
+      "saveFailed": "Impossibile salvare il post. Riprova."
+    },
+    "report": {
+      "title": "Segnala questo contenuto",
+      "message": "Perché vuoi segnalarlo? Puoi anche bloccare l'autore.",
+      "reasons": {
+        "spam": "Spam",
+        "harassment": "Molestie",
+        "inappropriate_content": "Contenuto inappropriato",
+        "other": "Altro"
+      },
+      "done": "Grazie. Lo esamineremo.",
+      "duplicate": "Hai già segnalato questo contenuto.",
+      "failed": "Impossibile inviare la segnalazione. Riprova."
+    },
+    "hub": {
+      "empty": {
+        "title": "Ancora niente da vedere",
+        "message": "Le aree della community non sono ancora aperte per te. Compariranno qui non appena lo saranno."
+      },
+      "board": {
+        "title": "Bacheca",
+        "description": "Fai domande, condividi consigli e trova compagnia per la tua prossima uscita."
+      }
+    },
+    "block": {
+      "action": "Blocca {{name}}",
+      "title": "Bloccare {{name}}?",
+      "message": "Non vedrai più i suoi post e le sue risposte e non potrà avviare una conversazione con te.",
+      "confirm": "Blocca",
+      "done": "{{name}} è bloccato.",
+      "failed": "Non è stato possibile bloccare la persona. Riprova."
+    }
   }
 }

@@ -521,5 +521,127 @@
         "message": "Erstelle zuerst eine Packliste, um ihre Ausrüstung auf eine Tour mitzunehmen."
       }
     }
+  },
+  "community": {
+    "title": "Community",
+    "unknownMember": "Ehemaliges Mitglied",
+    "time": {
+      "now": "gerade eben",
+      "minutes": "vor {{amount}} Min.",
+      "hours": "vor {{amount}} Std.",
+      "days": "vor {{amount}} T."
+    },
+    "board": {
+      "searchPlaceholder": "Beiträge durchsuchen",
+      "add": "Neuer Beitrag",
+      "empty": {
+        "title": "Noch keine Beiträge",
+        "message": "Stell eine Frage, teile einen Tipp oder such Begleitung für deine nächste Tour. Schreib den ersten Beitrag.",
+        "action": "Beitrag schreiben"
+      },
+      "emptyFiltered": {
+        "title": "Keine Treffer",
+        "message": "Kein Beitrag passt zu deiner Suche oder zum Schlagwort."
+      },
+      "error": {
+        "title": "Die Pinnwand konnte nicht geladen werden",
+        "message": "Prüfe deine Verbindung und versuche es erneut."
+      },
+      "loadMoreFailed": "Weitere Beiträge konnten nicht geladen werden. Tippe, um es erneut zu versuchen."
+    },
+    "tags": {
+      "all": "Alle",
+      "question": "Frage",
+      "shakedown": "Shakedown",
+      "trade": "Tausch",
+      "trip_planning": "Tourenplanung",
+      "gear_advice": "Ausrüstungsrat",
+      "other": "Sonstiges"
+    },
+    "post": {
+      "openHint": "Öffnet den Beitrag und seine Antworten",
+      "replies": "Antworten: {{replies}}",
+      "linked": {
+        "loadout": "Verknüpfte Packliste",
+        "shakedown": "Verknüpfter Shakedown",
+        "marketplace_item": "Verknüpfter Marktplatz-Artikel"
+      },
+      "you": "Du"
+    },
+    "detail": {
+      "notFound": "Beitrag nicht gefunden",
+      "notFoundMessage": "Möglicherweise wurde er gelöscht.",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "report": "Melden",
+      "deleteTitle": "Diesen Beitrag löschen?",
+      "deleteMessage": "Der Beitrag und seine Antworten verschwinden von der Pinnwand.",
+      "deleteFailed": "Der Beitrag konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "repliesTitle": "Antworten",
+      "noReplies": "Noch keine Antworten. Starte die Unterhaltung.",
+      "repliesFailed": "Antworten konnten nicht geladen werden. Tippe, um es erneut zu versuchen.",
+      "reply": "Antworten",
+      "replyPlaceholder": "Antwort schreiben",
+      "replyingTo": "Antwort an {{name}}",
+      "send": "Senden",
+      "sending": "Wird gesendet…",
+      "replyFailed": "Die Antwort konnte nicht gesendet werden. Bitte versuche es erneut.",
+      "deleteReplyTitle": "Diese Antwort löschen?",
+      "deleteReplyFailed": "Die Antwort konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "replyOptions": "Optionen für diese Antwort"
+    },
+    "compose": {
+      "addTitle": "Neuer Beitrag",
+      "editTitle": "Beitrag bearbeiten",
+      "placeholder": "Teile eine Frage, einen Tipp oder eine Tourenidee",
+      "contentLabel": "Dein Beitrag",
+      "tagLabel": "Schlagwort (optional)",
+      "counter": "{{used}} von {{max}} Zeichen",
+      "editHint": "Du kannst einen Beitrag 15 Minuten nach dem Veröffentlichen bearbeiten.",
+      "publish": "Posten",
+      "publishing": "Wird gepostet…",
+      "errors": {
+        "empty": "Bitte schreibe etwas.",
+        "tooLong": "Ein Beitrag darf höchstens 500 Zeichen haben."
+      }
+    },
+    "errors": {
+      "banned": "Du bist derzeit von der Pinnwand gesperrt.",
+      "rateLimit": "Du hast das Limit für heute erreicht. Bitte versuche es morgen wieder.",
+      "duplicate": "Das hast du schon gepostet.",
+      "editWindowExpired": "Dieser Beitrag lässt sich nicht mehr bearbeiten. Die 15 Minuten sind vorbei.",
+      "saveFailed": "Dein Beitrag konnte nicht gespeichert werden. Bitte versuche es erneut."
+    },
+    "report": {
+      "title": "Inhalt melden",
+      "message": "Warum möchtest du das melden? Du kannst auch den Verfasser blockieren.",
+      "reasons": {
+        "spam": "Spam",
+        "harassment": "Belästigung",
+        "inappropriate_content": "Unangemessener Inhalt",
+        "other": "Sonstiges"
+      },
+      "done": "Danke. Wir sehen es uns an.",
+      "duplicate": "Du hast das schon gemeldet.",
+      "failed": "Die Meldung konnte nicht gesendet werden. Bitte versuche es erneut."
+    },
+    "hub": {
+      "empty": {
+        "title": "Noch nichts zu sehen",
+        "message": "Die Community-Bereiche sind für dich noch nicht freigeschaltet. Sie erscheinen hier, sobald es so weit ist."
+      },
+      "board": {
+        "title": "Pinnwand",
+        "description": "Fragen stellen, Tipps teilen und Begleitung für die nächste Tour finden."
+      }
+    },
+    "block": {
+      "action": "{{name}} blockieren",
+      "title": "{{name}} blockieren?",
+      "message": "Du siehst von dieser Person keine Beiträge und Antworten mehr, und sie kann keine Unterhaltung mit dir beginnen.",
+      "confirm": "Blockieren",
+      "done": "{{name}} ist blockiert.",
+      "failed": "Die Person konnte nicht blockiert werden. Bitte versuche es noch einmal."
+    }
   }
 }

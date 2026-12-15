@@ -12,7 +12,7 @@ Jede Phase ist ein eigener Pull Request mit Tests. Vor dem Abschluss: `npm run l
 | 2 | Inventar: Liste, Suche, Filter, Detail, Anlegen/Bearbeiten, Foto-Upload | fertig |
 | 3 | Loadouts: Packlisten, Gewichtsauswertung, Teile aus dem Inventar hinzufügen, Duplizieren | fertig (Teilen per Link folgt, siehe „Bekannte Lücken“) |
 | 4 | Trips (Web: „Trip Reports“): Liste, Detail mit Auswertung „genutzt / nicht genutzt“, Anlegen und Bearbeiten, Tour aus einer Packliste planen; Feature-Schalter des Webs | fertig (Bereich erscheint erst, wenn der Schalter `trip_reports` an ist, siehe „Bekannte Lücken“) |
-| 5 | Community: Pinnwand, Shakedowns, Wiki | offen |
+| 5 | Community: Pinnwand, Wiki, Shakedowns | Pinnwand fertig (Liste mit Suche und Schlagwörtern, Beitrag mit Antworten, Schreiben und Ändern, Melden, Blockieren); Wiki und Shakedowns folgen |
 | 6 | Nachrichten, Freunde, Folgen, Benachrichtigungen, Push | offen |
 | 7 | VIP-Loadouts und Angebote | offen |
 | 8 | Abo per In-App-Kauf (StoreKit), Abgleich mit dem Konto im Web | offen, braucht Produkte in App Store Connect |
@@ -36,7 +36,7 @@ Bereich nur, wenn er für den Nutzer an ist. Stand der Produktionsdatenbank am 2
 | Schalter | Stand |
 | -------- | ----- |
 | `trip_reports` | aus für alle: der Touren-Tab der App bleibt verborgen, bis er eingeschaltet wird (gilt dann auch im Web) |
-| `community` (Pinnwand, Shakedowns, Wiki, Social) | an, aber nur für Admins |
+| `community` (Pinnwand, Shakedowns, Wiki, Social) | an, aber nur für Admins: der Community-Tab der App bleibt für alle anderen verborgen (Kinder `community_bulletin`, `community_wiki`, `community_shakedowns` hängen daran) |
 | `messaging` | aus |
 | `vip_area` | aus, vorgesehen für VIP und Admins |
 
@@ -55,4 +55,11 @@ Neue Phasen prüfen ihren Schalter, bevor sie einen Bereich zeigen.
   Abweichungen vom Web, bewusst: Der Schnappschuss multipliziert das Gewicht mit der Stückzahl der Packliste (das Web speichert das
   Einzelgewicht), und das Umschalten von „genutzt“ führt die Nutzungszähler der Ausrüstung mit (das Web ändert sie nur beim Anlegen und Löschen).
   Beides ist im Code kommentiert und über Tests abgesichert.
+- Community/Pinnwand: Beiträge aus der App werden nicht in die Community-Wissensbasis (RAG) des Webs aufgenommen (das Web stößt das
+  beim Anlegen über seine API an). Benachrichtigungen bei Antworten fehlen, weil Clients keine `notifications` anlegen dürfen (kommt mit
+  Phase 6 über den Server). Die Meldegründe der App sind die der Datenbank (`spam`, `harassment`, `inappropriate_content`, `other`;
+  die Web-Validierung nennt zusätzlich `off_topic`, das die Datenbank ablehnt). Blockieren schreibt in `user_blocks` (dieselbe Liste wie
+  im Web-Nachrichtenbereich) und blendet Beiträge und Antworten in der App aus; die Liste der Blockierten zum Aufheben kommt mit
+  Phase 9 (Einstellungen). Nicht umgesetzt: Banner, Ankündigungen und Freunde-Leiste der Community-Startseite, Verknüpfungen
+  eines Beitrags mit Packliste, Shakedown oder Marktplatz-Artikel (werden als Hinweis gezeigt, aber nicht angelegt).
 - Registrierung per Apple/Google umgeht das Web-Flag `public_signup` (gewollt: Registrierung ist offen).

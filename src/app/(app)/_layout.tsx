@@ -7,13 +7,14 @@ import { usePalette } from '@/theme/use-theme';
 /**
  * Hauptnavigation der angemeldeten App: native Tab-Leiste (UITabBar auf iOS,
  * Material-Navigation auf Android). Die Tabs entsprechen den Kernbereichen aus
- * dem Phasenplan; Nachrichten, Social und VIP kommen in Phase 4 hinzu.
+ * dem Phasenplan; Nachrichten, Social und VIP kommen in den späteren Phasen hinzu.
  */
 export default function AppTabsLayout() {
   const { t } = useTranslation();
   const palette = usePalette();
   // Die Bereiche folgen den Schaltern des Webs (Admin-Bereich): Was dort aus ist, zeigt auch die App nicht.
   const { enabled: tripsEnabled } = useFeatureFlag('trip_reports');
+  const { enabled: communityEnabled } = useFeatureFlag('community');
 
   return (
     <NativeTabs tintColor={palette.primary} backgroundColor={palette.background} indicatorColor={palette.primaryTint}>
@@ -34,7 +35,7 @@ export default function AppTabsLayout() {
         <NativeTabs.Trigger.Icon sf={{ default: 'map', selected: 'map.fill' }} md="map" />
       </NativeTabs.Trigger>
 
-      <NativeTabs.Trigger name="community">
+      <NativeTabs.Trigger name="community" hidden={!communityEnabled}>
         <NativeTabs.Trigger.Label>{t('nav.community')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'person.2', selected: 'person.2.fill' }} md="group" />
       </NativeTabs.Trigger>

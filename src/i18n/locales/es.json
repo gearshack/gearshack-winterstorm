@@ -521,5 +521,127 @@
         "message": "Crea primero una lista de equipo para llevar su equipo a un viaje."
       }
     }
+  },
+  "community": {
+    "title": "Comunidad",
+    "unknownMember": "Antiguo miembro",
+    "time": {
+      "now": "ahora mismo",
+      "minutes": "hace {{amount}} min",
+      "hours": "hace {{amount}} h",
+      "days": "hace {{amount}} d"
+    },
+    "board": {
+      "searchPlaceholder": "Buscar publicaciones",
+      "add": "Nueva publicación",
+      "empty": {
+        "title": "Aún no hay publicaciones",
+        "message": "Haz una pregunta, comparte un consejo o busca compañía para tu próximo viaje. Sé el primero en publicar.",
+        "action": "Escribir una publicación"
+      },
+      "emptyFiltered": {
+        "title": "Sin resultados",
+        "message": "Ninguna publicación coincide con tu búsqueda o etiqueta."
+      },
+      "error": {
+        "title": "No se pudo cargar el tablón",
+        "message": "Comprueba tu conexión e inténtalo de nuevo."
+      },
+      "loadMoreFailed": "No se pudieron cargar más publicaciones. Toca para reintentar."
+    },
+    "tags": {
+      "all": "Todas",
+      "question": "Pregunta",
+      "shakedown": "Shakedown",
+      "trade": "Intercambio",
+      "trip_planning": "Planificación de viajes",
+      "gear_advice": "Consejos de equipo",
+      "other": "Otras"
+    },
+    "post": {
+      "openHint": "Abre la publicación y sus respuestas",
+      "replies": "Respuestas: {{replies}}",
+      "linked": {
+        "loadout": "Lista de equipo vinculada",
+        "shakedown": "Shakedown vinculado",
+        "marketplace_item": "Artículo del mercado vinculado"
+      },
+      "you": "Tú"
+    },
+    "detail": {
+      "notFound": "Publicación no encontrada",
+      "notFoundMessage": "Puede que se haya eliminado.",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "report": "Denunciar",
+      "deleteTitle": "¿Eliminar esta publicación?",
+      "deleteMessage": "La publicación y sus respuestas desaparecen del tablón.",
+      "deleteFailed": "No se pudo eliminar la publicación. Inténtalo de nuevo.",
+      "repliesTitle": "Respuestas",
+      "noReplies": "Aún no hay respuestas. Empieza la conversación.",
+      "repliesFailed": "No se pudieron cargar las respuestas. Toca para reintentar.",
+      "reply": "Responder",
+      "replyPlaceholder": "Escribe una respuesta",
+      "replyingTo": "Respondiendo a {{name}}",
+      "send": "Enviar",
+      "sending": "Enviando…",
+      "replyFailed": "No se pudo enviar la respuesta. Inténtalo de nuevo.",
+      "deleteReplyTitle": "¿Eliminar esta respuesta?",
+      "deleteReplyFailed": "No se pudo eliminar la respuesta. Inténtalo de nuevo.",
+      "replyOptions": "Opciones de esta respuesta"
+    },
+    "compose": {
+      "addTitle": "Nueva publicación",
+      "editTitle": "Editar publicación",
+      "placeholder": "Comparte una pregunta, un consejo o una idea de viaje",
+      "contentLabel": "Tu publicación",
+      "tagLabel": "Etiqueta (opcional)",
+      "counter": "{{used}} de {{max}} caracteres",
+      "editHint": "Puedes editar una publicación durante 15 minutos después de publicarla.",
+      "publish": "Publicar",
+      "publishing": "Publicando…",
+      "errors": {
+        "empty": "Escribe algo.",
+        "tooLong": "Una publicación puede tener como máximo 500 caracteres."
+      }
+    },
+    "errors": {
+      "banned": "Estás vetado del tablón por ahora.",
+      "rateLimit": "Has alcanzado el límite de hoy. Inténtalo de nuevo mañana.",
+      "duplicate": "Ya publicaste esto.",
+      "editWindowExpired": "Esta publicación ya no se puede editar. Pasaron los 15 minutos.",
+      "saveFailed": "No se pudo guardar tu publicación. Inténtalo de nuevo."
+    },
+    "report": {
+      "title": "Denunciar este contenido",
+      "message": "¿Por qué quieres denunciarlo? También puedes bloquear a la persona que lo escribió.",
+      "reasons": {
+        "spam": "Spam",
+        "harassment": "Acoso",
+        "inappropriate_content": "Contenido inapropiado",
+        "other": "Otro"
+      },
+      "done": "Gracias. Lo revisaremos.",
+      "duplicate": "Ya lo denunciaste.",
+      "failed": "No se pudo enviar la denuncia. Inténtalo de nuevo."
+    },
+    "hub": {
+      "empty": {
+        "title": "Todavía no hay nada",
+        "message": "Las áreas de la comunidad aún no están abiertas para ti. Aparecerán aquí en cuanto lo estén."
+      },
+      "board": {
+        "title": "Tablón",
+        "description": "Haz preguntas, comparte consejos y encuentra compañía para tu próxima salida."
+      }
+    },
+    "block": {
+      "action": "Bloquear a {{name}}",
+      "title": "¿Bloquear a {{name}}?",
+      "message": "Ya no verás sus publicaciones ni respuestas, y no podrá iniciar una conversación contigo.",
+      "confirm": "Bloquear",
+      "done": "{{name}} está bloqueado.",
+      "failed": "No se pudo bloquear a la persona. Inténtalo de nuevo."
+    }
   }
 }

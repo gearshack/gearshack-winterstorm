@@ -521,5 +521,127 @@
         "message": "Crée d’abord une liste de matériel pour emporter son contenu en sortie."
       }
     }
+  },
+  "community": {
+    "title": "Communauté",
+    "unknownMember": "Ancien membre",
+    "time": {
+      "now": "à l’instant",
+      "minutes": "il y a {{amount}} min",
+      "hours": "il y a {{amount}} h",
+      "days": "il y a {{amount}} j"
+    },
+    "board": {
+      "searchPlaceholder": "Rechercher des publications",
+      "add": "Nouvelle publication",
+      "empty": {
+        "title": "Aucune publication pour l’instant",
+        "message": "Pose une question, partage un conseil ou cherche de la compagnie pour ta prochaine sortie. Sois le premier à publier.",
+        "action": "Écrire une publication"
+      },
+      "emptyFiltered": {
+        "title": "Aucun résultat",
+        "message": "Aucune publication ne correspond à ta recherche ou au thème."
+      },
+      "error": {
+        "title": "Impossible de charger le tableau",
+        "message": "Vérifie ta connexion et réessaie."
+      },
+      "loadMoreFailed": "Impossible de charger d’autres publications. Touche pour réessayer."
+    },
+    "tags": {
+      "all": "Tout",
+      "question": "Question",
+      "shakedown": "Shakedown",
+      "trade": "Échange",
+      "trip_planning": "Préparation de sortie",
+      "gear_advice": "Conseils matériel",
+      "other": "Autre"
+    },
+    "post": {
+      "openHint": "Ouvre la publication et ses réponses",
+      "replies": "Réponses : {{replies}}",
+      "linked": {
+        "loadout": "Liste de matériel liée",
+        "shakedown": "Shakedown lié",
+        "marketplace_item": "Article de la place de marché lié"
+      },
+      "you": "Toi"
+    },
+    "detail": {
+      "notFound": "Publication introuvable",
+      "notFoundMessage": "Elle a peut-être été supprimée.",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "report": "Signaler",
+      "deleteTitle": "Supprimer cette publication ?",
+      "deleteMessage": "La publication et ses réponses disparaissent du tableau.",
+      "deleteFailed": "Impossible de supprimer la publication. Réessaie.",
+      "repliesTitle": "Réponses",
+      "noReplies": "Aucune réponse pour l’instant. Lance la conversation.",
+      "repliesFailed": "Impossible de charger les réponses. Touche pour réessayer.",
+      "reply": "Répondre",
+      "replyPlaceholder": "Écrire une réponse",
+      "replyingTo": "Réponse à {{name}}",
+      "send": "Envoyer",
+      "sending": "Envoi…",
+      "replyFailed": "Impossible d’envoyer la réponse. Réessaie.",
+      "deleteReplyTitle": "Supprimer cette réponse ?",
+      "deleteReplyFailed": "Impossible de supprimer la réponse. Réessaie.",
+      "replyOptions": "Options pour cette réponse"
+    },
+    "compose": {
+      "addTitle": "Nouvelle publication",
+      "editTitle": "Modifier la publication",
+      "placeholder": "Partage une question, un conseil ou une idée de sortie",
+      "contentLabel": "Ta publication",
+      "tagLabel": "Thème (facultatif)",
+      "counter": "{{used}} sur {{max}} caractères",
+      "editHint": "Tu peux modifier une publication pendant 15 minutes après sa parution.",
+      "publish": "Publier",
+      "publishing": "Publication…",
+      "errors": {
+        "empty": "Écris quelque chose.",
+        "tooLong": "Une publication peut contenir 500 caractères au maximum."
+      }
+    },
+    "errors": {
+      "banned": "Tu es actuellement exclu du tableau.",
+      "rateLimit": "Tu as atteint la limite du jour. Réessaie demain.",
+      "duplicate": "Tu as déjà publié cela.",
+      "editWindowExpired": "Cette publication ne peut plus être modifiée. Les 15 minutes sont écoulées.",
+      "saveFailed": "Impossible d’enregistrer ta publication. Réessaie."
+    },
+    "report": {
+      "title": "Signaler ce contenu",
+      "message": "Pourquoi veux-tu le signaler ? Tu peux aussi bloquer son auteur.",
+      "reasons": {
+        "spam": "Spam",
+        "harassment": "Harcèlement",
+        "inappropriate_content": "Contenu inapproprié",
+        "other": "Autre"
+      },
+      "done": "Merci. Nous allons l’examiner.",
+      "duplicate": "Tu l’as déjà signalé.",
+      "failed": "Impossible d’envoyer le signalement. Réessaie."
+    },
+    "hub": {
+      "empty": {
+        "title": "Rien à voir pour l'instant",
+        "message": "Les espaces de la communauté ne sont pas encore ouverts pour toi. Ils apparaîtront ici dès qu'ils le seront."
+      },
+      "board": {
+        "title": "Babillard",
+        "description": "Pose des questions, partage des conseils et trouve des compagnons pour ta prochaine sortie."
+      }
+    },
+    "block": {
+      "action": "Bloquer {{name}}",
+      "title": "Bloquer {{name}} ?",
+      "message": "Tu ne verras plus ses publications ni ses réponses, et la personne ne pourra plus démarrer de conversation avec toi.",
+      "confirm": "Bloquer",
+      "done": "{{name}} est bloqué.",
+      "failed": "La personne n'a pas pu être bloquée. Réessaie."
+    }
   }
 }

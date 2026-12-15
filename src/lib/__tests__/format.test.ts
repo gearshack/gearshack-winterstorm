@@ -1,4 +1,4 @@
-import { formatDate, formatPrice, formatWeight, parseDateOnly, parseDecimal, toDateOnly } from '../format';
+import { formatDate, formatPrice, formatWeight, parseDateOnly, parseDecimal, relativeTime, toDateOnly } from '../format';
 import { cfImageUrl, resolveGearImage } from '../images';
 import { entryUnit, gramsToUnit, unitToGrams } from '../units';
 
@@ -101,5 +101,37 @@ describe('Bilder', () => {
     expect(resolveGearImage({ ...base, nobgCfImageId: 'n', primaryImageCfId: 'p' }, 'card', 'h')).toBe(
       'https://imagedelivery.net/h/p/card',
     );
+  });
+});
+
+describe('relativeTime', () => {
+  const now = new Date('2026-12-15T12:00:00Z');
+  const ago = (ms: number) => new Date(now.getTime() - ms).toISOString();
+  const minute = 60_000;
+  const hour = 60 * minute;
+  const day = 24 * hour;
+
+  it('nennt weniger als eine Minute "gerade eben"', () => {
+    expect(relativeTime(ago(0), now)).toEqual({ unit: 'now' });
+    expect(relativeTime(ago(59_000), now)).toEqual({ unit: 'now' });
+  });
+
+  it('zählt Minuten, Stunden und Tage, jeweils abgerundet', () => {
+    expect(relativeTime(ago(minute), now)).toEqual({ unit: 'minutes', amount: 1 });
+    expect(relativeTime(ago(59 * minute + 59_000), now)).toEqual({ unit: 'minutes', amount: 59 });
+    expect(relativeTime(ago(hour), now)).toEqual({ unit: 'hours', amount: 1 });
+    expect(relativeTime(ago(23 * hour + 59 * minute), now)).toEqual({ unit: 'hours', amount: 23 });
+    expect(relativeTime(ago(day), now)).toEqual({ unit: 'days', amount: 1 });
+    expect(relativeTime(ago(6 * day + 23 * hour), now)).toEqual({ unit: 'days', amount: 6 });
+  });
+
+  it('verlangt ab sieben Tagen das Datum', () => {
+    expect(relativeTime(ago(7 * day), now)).toEqual({ unit: 'date' });
+    expect(relativeTime(ago(400 * day), now)).toEqual({ unit: 'date' });
+  });
+
+  it('behandelt Zeitstempel in der Zukunft als "gerade eben" und unlesbare als fehlend', () => {
+    expect(relativeTime(new Date(now.getTime() + 5 * minute).toISOString(), now)).toEqual({ unit: 'now' });
+    expect(relativeTime('kaputt', now)).toBeNull();
   });
 });
