@@ -43,6 +43,26 @@ describe('SettingsScreen', () => {
     expect(screen.getByText('1.2.3')).toBeTruthy();
   });
 
+  it('zeigt den Tarif nur als Stand, ohne Kauf oder Link', async () => {
+    mockProfile = profile({ subscriptionStatus: 'active', subscriptionTier: 'trailblazer' });
+    await renderScreen(<SettingsScreen />);
+    const row = screen.getByTestId('settings-plan');
+    expect(screen.getByText('Plan')).toBeTruthy();
+    expect(screen.getByText('Trailblazer')).toBeTruthy();
+    await fireEvent.press(row);
+    expect(routerMock.router.push).not.toHaveBeenCalled();
+    expect(WebBrowser.openBrowserAsync).not.toHaveBeenCalled();
+  });
+
+  it('zeigt "Kostenlos" ohne Abo und lässt die Zeile ohne Profil weg', async () => {
+    const first = await renderScreen(<SettingsScreen />);
+    expect(screen.getByText('Free')).toBeTruthy();
+    await first.unmount();
+    mockProfile = undefined;
+    await renderScreen(<SettingsScreen />);
+    expect(screen.queryByTestId('settings-plan')).toBeNull();
+  });
+
   it('nimmt die E-Mail als Namen, solange es kein Profil gibt', async () => {
     mockProfile = undefined;
     await renderScreen(<SettingsScreen />);

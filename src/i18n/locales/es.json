@@ -197,6 +197,12 @@
         "label": "Aparecer en la búsqueda de miembros",
         "footer": "Si está desactivado, los demás no pueden encontrarte por el nombre para iniciar una conversación."
       }
+    },
+    "plan": {
+      "title": "Plan",
+      "free": "Gratis",
+      "trial": "Prueba",
+      "trailblazer": "Trailblazer"
     }
   },
   "inventory": {

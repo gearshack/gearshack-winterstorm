@@ -14,6 +14,7 @@ const profileSchema = z.object({
   preferred_currency: z.string().nullish(),
   subscription_tier: z.string().nullish(),
   subscription_status: z.string().nullish(),
+  trial_ends_at: z.string().nullish(),
   account_type: z.string().nullish(),
   trail_name: z.string().nullish(),
   bio: z.string().nullish(),
@@ -30,6 +31,8 @@ export interface Profile {
   currency: string;
   subscriptionTier: string;
   subscriptionStatus: string;
+  /** Ende der Testphase (ISO), sonst null. */
+  trialEndsAt: string | null;
   accountType: string;
   trailName: string | null;
   bio: string | null;
@@ -56,6 +59,7 @@ export function mapProfileRow(row: unknown): Profile | null {
     currency: p.preferred_currency?.trim() || 'EUR',
     subscriptionTier: p.subscription_tier ?? 'free',
     subscriptionStatus: p.subscription_status ?? 'free',
+    trialEndsAt: p.trial_ends_at ?? null,
     accountType: p.account_type ?? 'standard',
     trailName: p.trail_name ?? null,
     bio: p.bio ?? null,
@@ -65,7 +69,7 @@ export function mapProfileRow(row: unknown): Profile | null {
 }
 
 export const PROFILE_COLUMNS =
-  'id, display_name, avatar_url, cf_avatar_id, preferred_weight_unit, preferred_currency, subscription_tier, subscription_status, account_type, trail_name, bio, account_status, deleted_at';
+  'id, display_name, avatar_url, cf_avatar_id, preferred_weight_unit, preferred_currency, subscription_tier, subscription_status, trial_ends_at, account_type, trail_name, bio, account_status, deleted_at';
 
 /** Eigenes Profil. Liefert bei Fehlern Standardwerte statt zu blockieren (Einheiten sind nur Anzeige). */
 export function useProfile() {

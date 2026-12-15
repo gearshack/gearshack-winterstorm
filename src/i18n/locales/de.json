@@ -197,6 +197,12 @@
         "label": "In der Mitgliedersuche erscheinen",
         "footer": "Ist das aus, finden andere dich nicht per Namen, um eine Unterhaltung zu beginnen."
       }
+    },
+    "plan": {
+      "title": "Tarif",
+      "free": "Kostenlos",
+      "trial": "Testphase",
+      "trailblazer": "Trailblazer"
     }
   },
   "inventory": {

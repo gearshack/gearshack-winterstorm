@@ -14,6 +14,7 @@ import { signOut } from '@/features/auth/actions';
 import { useSession } from '@/features/auth/session-provider';
 import { Avatar } from '@/features/community/components/avatar';
 import { useOfferSummary } from '@/features/offers/queries';
+import { planOf } from '@/features/profile/plan';
 import { useProfile } from '@/features/profile/queries';
 import { useUnreadNotificationCount } from '@/features/social/notification-queries';
 import { env } from '@/lib/env';
@@ -111,6 +112,7 @@ export default function SettingsScreen() {
         </SettingsGroup>
 
         <SettingsGroup title={t('settings.account')}>
+          {profile ? <SettingsRow testID="settings-plan" title={t('settings.plan.title')} value={t(`settings.plan.${planOf(profile)}`)} /> : null}
           <SettingsRow testID="settings-sign-out" title={signingOut ? t('settings.signingOut') : t('nav.signOut')} onPress={signingOut ? undefined : () => void handleSignOut()} chevron={false} />
           <SettingsRow testID="settings-delete-account" title={t('settings.delete.action')} destructive onPress={() => router.push('/settings/delete-account')} />
         </SettingsGroup>

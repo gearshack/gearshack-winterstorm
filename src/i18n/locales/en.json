@@ -197,6 +197,12 @@
         "label": "Appear in member search",
         "footer": "When this is off, others cannot find you by name to start a conversation."
       }
+    },
+    "plan": {
+      "title": "Plan",
+      "free": "Free",
+      "trial": "Trial",
+      "trailblazer": "Trailblazer"
     }
   },
   "inventory": {

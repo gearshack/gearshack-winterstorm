@@ -60,6 +60,7 @@ describe('mapProfileRow', () => {
       currency: 'EUR',
       subscriptionTier: 'free',
       subscriptionStatus: 'free',
+      trialEndsAt: null,
       accountType: 'standard',
       trailName: null,
       bio: null,
@@ -71,6 +72,10 @@ describe('mapProfileRow', () => {
   it('liest Konto- und Profilfelder', () => {
     const mapped = mapProfileRow({ id: 'u1', display_name: 'Jyn', trail_name: 'Fuchs', bio: 'Hallo', account_status: 'deleted', deleted_at: '2026-12-01T00:00:00Z', preferred_weight_unit: 'oz', preferred_currency: ' usd ' });
     expect(mapped).toMatchObject({ displayName: 'Jyn', trailName: 'Fuchs', bio: 'Hallo', accountStatus: 'deleted', deletedAt: '2026-12-01T00:00:00Z', weightUnit: 'oz', currency: 'usd' });
+  });
+
+  it('liest das Ende der Testphase', () => {
+    expect(mapProfileRow({ id: 'u1', subscription_status: 'trial', trial_ends_at: '2027-01-13T16:38:52.994356+00:00' })).toMatchObject({ subscriptionStatus: 'trial', trialEndsAt: '2027-01-13T16:38:52.994356+00:00' });
   });
 
   it('fällt bei unbekannter Einheit auf Gramm zurück und liefert bei Müll null', () => {

@@ -197,6 +197,12 @@
         "label": "Apparaître dans la recherche de membres",
         "footer": "Si cette option est désactivée, les autres ne peuvent pas vous trouver par votre nom pour démarrer une conversation."
       }
+    },
+    "plan": {
+      "title": "Formule",
+      "free": "Gratuite",
+      "trial": "Essai",
+      "trailblazer": "Trailblazer"
     }
   },
   "inventory": {

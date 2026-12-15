@@ -11,6 +11,7 @@ export function profile(overrides: Partial<Profile> = {}): Profile {
     currency: 'EUR',
     subscriptionTier: 'free',
     subscriptionStatus: 'free',
+    trialEndsAt: null,
     accountType: 'standard',
     trailName: null,
     bio: null,
