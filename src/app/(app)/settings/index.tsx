@@ -14,6 +14,7 @@ import { signOut } from '@/features/auth/actions';
 import { useSession } from '@/features/auth/session-provider';
 import { Avatar } from '@/features/community/components/avatar';
 import { useProfile } from '@/features/profile/queries';
+import { useUnreadNotificationCount } from '@/features/social/notification-queries';
 import { env } from '@/lib/env';
 import { cfImageUrl } from '@/lib/images';
 import { radius, spacing } from '@/theme/tokens';
@@ -34,6 +35,7 @@ export default function SettingsScreen() {
   const palette = usePalette();
   const { session } = useSession();
   const { data: profile } = useProfile();
+  const unreadNotifications = useUnreadNotificationCount();
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -78,6 +80,10 @@ export default function SettingsScreen() {
           <Icon name="chevron" size={14} color={palette.textMuted} />
         </Pressable>
 
+        <SettingsGroup>
+          <SettingsRow testID="settings-notifications" title={t('notifications.title')} value={unreadNotifications > 0 ? String(unreadNotifications) : undefined} onPress={() => router.push('/settings/notifications')} />
+        </SettingsGroup>
+
         <SettingsGroup title={t('settings.preferences.title')}>
           <SettingsRow
             testID="settings-preferences"
@@ -89,6 +95,7 @@ export default function SettingsScreen() {
         </SettingsGroup>
 
         <SettingsGroup title={t('settings.safety.title')} footer={t('settings.safety.footer')}>
+          <SettingsRow testID="settings-privacy" title={t('settings.privacy.row')} onPress={() => router.push('/settings/privacy')} />
           <SettingsRow testID="settings-blocked" title={t('settings.safety.blocked')} onPress={() => router.push('/settings/blocked')} />
         </SettingsGroup>
 

@@ -11,6 +11,8 @@ import { Text } from '@/components/ui/text';
 import { useUserId } from '@/features/auth/use-user-id';
 import { useBlockedUserIds } from '@/features/community/blocks';
 import { FlagGate } from '@/features/flags/flag-gate';
+import { FriendError } from '@/features/social/friends';
+import { useFriendRequests, useFriends, useSendFriendRequest } from '@/features/social/friend-queries';
 import { Composer } from '@/features/messaging/components/composer';
 import { DaySeparator, MessageBubble } from '@/features/messaging/components/message-bubble';
 import { buildThreadItems, conversationName, directPartner, flattenMessages, isPendingId, MessagingError, parseMessageInput, type Message } from '@/features/messaging/messaging';
@@ -52,6 +54,9 @@ function ThreadContent() {
   const setFlag = useSetConversationFlag();
   const remove = useDeleteMessage(id);
   const moderate = useMessageModeration();
+  const friends = useFriends();
+  const friendRequests = useFriendRequests();
+  const sendFriendRequest = useSendFriendRequest();
 
   const [text, setText] = useState('');
   const [notice, setNotice] = useState<string | null>(null);
@@ -74,6 +79,33 @@ function ThreadContent() {
     const visible = flattenMessages(messagesQuery.data).filter((m) => m.senderId === userId || m.senderId === null || !blocked.has(m.senderId));
     return buildThreadItems(visible, { group: isGroup });
   }, [messagesQuery.data, blocked, userId, isGroup]);
+
+  // "Als Freund hinzufügen" nur, wenn man es noch nicht ist und keine Anfrage an die Person offen ist.
+  const canAddFriend =
+    partner !== null &&
+    friends.data !== undefined &&
+    friendRequests.data !== undefined &&
+    !friends.data.some((friend) => friend.id === partner.id) &&
+    !friendRequests.data.some((request) => request.userId === partner.id);
+
+  function addFriend() {
+    if (!partner) return;
+    sendFriendRequest.mutate(partner.id, {
+      onSuccess: () => Alert.alert(t('messages.friend.sent')),
+      onError: (error) => {
+        const code = error instanceof FriendError ? error.code : 'unknown';
+        Alert.alert(
+          code === 'no_message_exchange'
+            ? t('messages.friend.needExchange')
+            : code === 'already_friends'
+              ? t('messages.friend.alreadyFriends')
+              : code === 'request_already_sent'
+                ? t('messages.friend.alreadySent')
+                : t('messages.friend.failed'),
+        );
+      },
+    });
+  }
 
   function submit() {
     const parsed = parseMessageInput(text);
@@ -151,6 +183,11 @@ function ThreadContent() {
               }>
               {conversation.archived ? t('messages.actions.unarchive') : t('messages.actions.archive')}
             </Stack.Toolbar.MenuAction>
+            {canAddFriend ? (
+              <Stack.Toolbar.MenuAction icon="person.badge.plus" onPress={addFriend}>
+                {t('messages.friend.action')}
+              </Stack.Toolbar.MenuAction>
+            ) : null}
             {partner ? (
               <Stack.Toolbar.MenuAction icon="flag" destructive onPress={() => moderate({ userId: partner.id, userName: partner.name })}>
                 {t('messages.report.titleUser', { name: partner.name ?? t('community.unknownMember') })}

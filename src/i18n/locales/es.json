@@ -182,6 +182,21 @@
     "error": {
       "title": "No se pudieron cargar tus ajustes",
       "message": "Revisa tu conexión e inténtalo de nuevo."
+    },
+    "privacy": {
+      "row": "Privacidad",
+      "title": "Privacidad",
+      "messaging": {
+        "title": "Quién puede escribirte",
+        "everyone": "Todos",
+        "friends_only": "Amigos",
+        "nobody": "Nadie",
+        "footer": "Las personas que bloqueaste nunca pueden escribirte. Este ajuste también vale en la web."
+      },
+      "discoverable": {
+        "label": "Aparecer en la búsqueda de miembros",
+        "footer": "Si está desactivado, los demás no pueden encontrarte por el nombre para iniciar una conversación."
+      }
     }
   },
   "inventory": {
@@ -722,6 +737,10 @@
       "messages": {
         "title": "Mensajes",
         "description": "Escribe a otros miembros de la comunidad."
+      },
+      "friends": {
+        "title": "Amigos",
+        "description": "Solicitudes de amistad y tus amigos"
       }
     },
     "block": {
@@ -829,6 +848,66 @@
       "titleMessage": "Denunciar este mensaje",
       "titleUser": "Denunciar a {{name}}",
       "message": "¿Por qué quieres denunciarlo? También puedes bloquear a esta persona."
+    },
+    "friend": {
+      "action": "Añadir como amigo",
+      "sent": "Solicitud de amistad enviada.",
+      "alreadyFriends": "Ya sois amigos.",
+      "alreadySent": "Ya enviaste una solicitud de amistad.",
+      "needExchange": "Intercambiad primero algunos mensajes; después podrás enviar una solicitud de amistad.",
+      "failed": "No se pudo enviar la solicitud de amistad. Inténtalo de nuevo."
     }
+  },
+  "notifications": {
+    "title": "Notificaciones",
+    "markAllRead": "Marcar todo como leído",
+    "markRead": "Marcar como leída",
+    "delete": "Eliminar",
+    "failed": "No ha funcionado. Inténtalo de nuevo.",
+    "rowHint": "Abre la notificación. Mantén pulsado para más opciones.",
+    "unread": "Sin leer",
+    "limit": "Solo se muestran tus {{items}} notificaciones más recientes.",
+    "empty": {
+      "title": "Nada nuevo",
+      "message": "Aquí aparecen las solicitudes de amistad, los comentarios y otras novedades."
+    },
+    "error": {
+      "title": "No se pudieron cargar las notificaciones",
+      "message": "Comprueba tu conexión e inténtalo de nuevo."
+    },
+    "kinds": {
+      "friend_request": "Tienes una nueva solicitud de amistad",
+      "friend_accepted": "Tu solicitud de amistad fue aceptada"
+    }
+  },
+  "friends": {
+    "title": "Amigos",
+    "sections": {
+      "requests": "Solicitudes",
+      "sent": "Enviadas",
+      "friends": "Amigos"
+    },
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "withdraw": "Retirar",
+    "message": "Mensaje",
+    "remove": "Eliminar amistad",
+    "since": "Amigos desde {{date}}",
+    "pending": "Esperando respuesta",
+    "removeConfirm": {
+      "title": "¿Eliminar a {{name}}?",
+      "message": "Dejaréis de ser amigos. La otra persona no recibirá ningún aviso.",
+      "confirm": "Eliminar"
+    },
+    "empty": {
+      "title": "Aún no tienes amigos",
+      "message": "Cuando hayáis intercambiado mensajes, podrás enviar una solicitud de amistad desde la conversación."
+    },
+    "error": {
+      "title": "No se pudieron cargar los amigos",
+      "message": "Comprueba tu conexión e inténtalo de nuevo."
+    },
+    "failed": "No ha funcionado. Inténtalo de nuevo.",
+    "rowHint": "Abre la conversación. Mantén pulsado para más opciones."
   }
 }

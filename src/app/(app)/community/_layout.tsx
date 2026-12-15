@@ -5,7 +5,7 @@ import { FlagGate } from '@/features/flags/flag-gate';
 import { usePalette } from '@/theme/use-theme';
 
 /**
- * Navigationsstapel des Community-Tabs: Übersicht → Bereiche (Pinnwand, Nachrichten, später Wiki, Shakedowns) → Detail.
+ * Navigationsstapel des Community-Tabs: Übersicht → Bereiche (Pinnwand, Nachrichten, Freunde, später Wiki, Shakedowns) → Detail.
  * Der Tab ist offen, wenn `community` oder `messaging` im Web an ist; die einzelnen Bereiche prüfen zusätzlich ihren eigenen Schalter.
  */
 export default function CommunityLayout() {
@@ -26,6 +26,7 @@ export default function CommunityLayout() {
         <Stack.Screen name="messages/index" options={{ headerLargeTitle: true, headerLargeTitleShadowVisible: false, headerBackButtonDisplayMode: 'minimal' }} />
         <Stack.Screen name="messages/[id]" options={{ headerBackButtonDisplayMode: 'minimal' }} />
         <Stack.Screen name="messages/new" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="friends" options={{ headerBackButtonDisplayMode: 'minimal' }} />
       </Stack>
     </FlagGate>
   );

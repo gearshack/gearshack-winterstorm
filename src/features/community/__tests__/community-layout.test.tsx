@@ -27,9 +27,19 @@ jest.mock('@/features/flags/queries', () => ({
 let mockUnread = 0;
 jest.mock('@/features/messaging/queries', () => ({ useUnreadTotal: () => mockUnread }));
 
+let mockRequests: { direction: 'incoming' | 'outgoing' }[] | undefined;
+const mockUseFriendRequests = jest.fn();
+jest.mock('@/features/social/friend-queries', () => ({
+  useFriendRequests: (enabled: boolean) => {
+    mockUseFriendRequests(enabled);
+    return { data: mockRequests };
+  },
+}));
+
 beforeEach(() => {
   jest.clearAllMocks();
   mockUnread = 0;
+  mockRequests = [];
   mockFlagKeys.length = 0;
   mockFlag = { enabled: true, isLoading: false };
   mockFlags = { community: true, community_bulletin: true };
@@ -91,6 +101,31 @@ describe('CommunityHubScreen', () => {
     mockUnread = 0;
     await renderScreen(<CommunityHubScreen />);
     expect(screen.queryByText('0')).toBeNull();
+  });
+
+  it('zeigt Freunde mit der Zahl offener eingehender Anfragen', async () => {
+    mockFlags = { messaging: true };
+    mockRequests = [{ direction: 'incoming' }, { direction: 'incoming' }, { direction: 'outgoing' }];
+    await renderScreen(<CommunityHubScreen />);
+    expect(screen.getByText('Friends')).toBeTruthy();
+    expect(screen.getByText('2')).toBeTruthy();
+    expect(mockUseFriendRequests).toHaveBeenLastCalledWith(true);
+    await fireEvent.press(screen.getByTestId('community-section-friends'));
+    expect(routerMock.router.push).toHaveBeenCalledWith('/community/friends');
+  });
+
+  it('zeigt Freunde ohne Zähler, wenn nichts offen ist, und lädt Anfragen nur bei freigegebenen Nachrichten', async () => {
+    mockFlags = { messaging: true };
+    mockRequests = [{ direction: 'outgoing' }];
+    const first = await renderScreen(<CommunityHubScreen />);
+    expect(screen.getByTestId('community-section-friends')).toBeTruthy();
+    expect(screen.queryByText('1')).toBeNull();
+    await first.unmount();
+
+    mockFlags = { community: true, community_bulletin: true };
+    await renderScreen(<CommunityHubScreen />);
+    expect(mockUseFriendRequests).toHaveBeenLastCalledWith(false);
+    expect(screen.queryByTestId('community-section-friends')).toBeNull();
   });
 
   it('versteckt einen Bereich, dessen Schalter aus ist', async () => {

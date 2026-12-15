@@ -182,6 +182,21 @@
     "error": {
       "title": "Non è stato possibile caricare le tue impostazioni",
       "message": "Controlla la connessione e riprova."
+    },
+    "privacy": {
+      "row": "Privacy",
+      "title": "Privacy",
+      "messaging": {
+        "title": "Chi può scriverti",
+        "everyone": "Tutti",
+        "friends_only": "Amici",
+        "nobody": "Nessuno",
+        "footer": "Le persone che hai bloccato non possono mai scriverti. Questa impostazione vale anche sul web."
+      },
+      "discoverable": {
+        "label": "Compari nella ricerca dei membri",
+        "footer": "Se è disattivato, gli altri non possono trovarti per nome per avviare una conversazione."
+      }
     }
   },
   "inventory": {
@@ -722,6 +737,10 @@
       "messages": {
         "title": "Messaggi",
         "description": "Scrivi ad altri membri della community."
+      },
+      "friends": {
+        "title": "Amici",
+        "description": "Richieste di amicizia e i tuoi amici"
       }
     },
     "block": {
@@ -829,6 +848,66 @@
       "titleMessage": "Segnala questo messaggio",
       "titleUser": "Segnala {{name}}",
       "message": "Perché vuoi segnalarlo? Puoi anche bloccare questa persona."
+    },
+    "friend": {
+      "action": "Aggiungi come amico",
+      "sent": "Richiesta di amicizia inviata.",
+      "alreadyFriends": "Siete già amici.",
+      "alreadySent": "Hai già inviato una richiesta di amicizia.",
+      "needExchange": "Scambiatevi prima qualche messaggio, poi potrai inviare una richiesta di amicizia.",
+      "failed": "Impossibile inviare la richiesta di amicizia. Riprova."
     }
+  },
+  "notifications": {
+    "title": "Notifiche",
+    "markAllRead": "Segna tutto come letto",
+    "markRead": "Segna come letta",
+    "delete": "Elimina",
+    "failed": "Non ha funzionato. Riprova.",
+    "rowHint": "Apre la notifica. Tieni premuto per altre opzioni.",
+    "unread": "Non letta",
+    "limit": "Vengono mostrate solo le tue {{items}} notifiche più recenti.",
+    "empty": {
+      "title": "Niente di nuovo",
+      "message": "Qui compaiono le richieste di amicizia, i commenti e le altre novità."
+    },
+    "error": {
+      "title": "Impossibile caricare le notifiche",
+      "message": "Controlla la connessione e riprova."
+    },
+    "kinds": {
+      "friend_request": "Hai una nuova richiesta di amicizia",
+      "friend_accepted": "La tua richiesta di amicizia è stata accettata"
+    }
+  },
+  "friends": {
+    "title": "Amici",
+    "sections": {
+      "requests": "Richieste",
+      "sent": "Inviate",
+      "friends": "Amici"
+    },
+    "accept": "Accetta",
+    "decline": "Rifiuta",
+    "withdraw": "Ritira",
+    "message": "Messaggio",
+    "remove": "Rimuovi amicizia",
+    "since": "Amici dal {{date}}",
+    "pending": "In attesa di risposta",
+    "removeConfirm": {
+      "title": "Rimuovere {{name}}?",
+      "message": "Non sarete più amici. La persona non riceverà alcun avviso.",
+      "confirm": "Rimuovi"
+    },
+    "empty": {
+      "title": "Ancora nessun amico",
+      "message": "Dopo esservi scambiati dei messaggi, potrai inviare una richiesta di amicizia dalla conversazione."
+    },
+    "error": {
+      "title": "Impossibile caricare gli amici",
+      "message": "Controlla la connessione e riprova."
+    },
+    "failed": "Non ha funzionato. Riprova.",
+    "rowHint": "Apre la conversazione. Tieni premuto per altre opzioni."
   }
 }

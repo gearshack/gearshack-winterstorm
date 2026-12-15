@@ -17,11 +17,15 @@ const mockSignOut = jest.fn();
 jest.mock('@/features/auth/actions', () => ({ signOut: () => mockSignOut() }));
 jest.mock('@/features/auth/session-provider', () => ({ useSession: () => ({ session: { user: { email: 'jyn@example.com' } }, isLoading: false }) }));
 
+let mockUnreadNotifications = 0;
+jest.mock('@/features/social/notification-queries', () => ({ useUnreadNotificationCount: () => mockUnreadNotifications }));
+
 let mockProfile: ReturnType<typeof profile> | null | undefined;
 jest.mock('@/features/profile/queries', () => ({ useProfile: () => ({ data: mockProfile }) }));
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockUnreadNotifications = 0;
   mockProfile = profile({ displayName: 'Jyn Berg', weightUnit: 'kg', currency: 'USD' });
   mockSignOut.mockResolvedValue(undefined);
 });
@@ -41,13 +45,33 @@ describe('SettingsScreen', () => {
     expect(screen.getByLabelText('Edit profile: jyn@example.com')).toBeTruthy();
   });
 
-  it('führt zu Profil, Einheiten, Blockierten und Konto löschen', async () => {
+  it('führt zu Profil, Benachrichtigungen, Einheiten, Privatsphäre, Blockierten und Konto löschen', async () => {
     await renderScreen(<SettingsScreen />);
     await fireEvent.press(screen.getByTestId('settings-profile'));
+    await fireEvent.press(screen.getByTestId('settings-notifications'));
     await fireEvent.press(screen.getByTestId('settings-preferences'));
+    await fireEvent.press(screen.getByTestId('settings-privacy'));
     await fireEvent.press(screen.getByTestId('settings-blocked'));
     await fireEvent.press(screen.getByTestId('settings-delete-account'));
-    expect(routerMock.router.push.mock.calls.map((call) => call[0])).toEqual(['/settings/profile', '/settings/preferences', '/settings/blocked', '/settings/delete-account']);
+    expect(routerMock.router.push.mock.calls.map((call) => call[0])).toEqual([
+      '/settings/profile',
+      '/settings/notifications',
+      '/settings/preferences',
+      '/settings/privacy',
+      '/settings/blocked',
+      '/settings/delete-account',
+    ]);
+  });
+
+  it('zeigt die Zahl ungelesener Benachrichtigungen, aber bei null nichts', async () => {
+    mockUnreadNotifications = 4;
+    const first = await renderScreen(<SettingsScreen />);
+    expect(screen.getByLabelText('Notifications, 4')).toBeTruthy();
+    await first.unmount();
+
+    mockUnreadNotifications = 0;
+    await renderScreen(<SettingsScreen />);
+    expect(screen.getByLabelText('Notifications')).toBeTruthy();
   });
 
   it('öffnet die Rechtstexte der Web-App im Browserfenster', async () => {

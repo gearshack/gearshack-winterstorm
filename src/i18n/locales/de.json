@@ -182,6 +182,21 @@
     "error": {
       "title": "Deine Einstellungen konnten nicht geladen werden",
       "message": "Prüfe deine Verbindung und versuche es noch einmal."
+    },
+    "privacy": {
+      "row": "Privatsphäre",
+      "title": "Privatsphäre",
+      "messaging": {
+        "title": "Wer dir schreiben darf",
+        "everyone": "Alle",
+        "friends_only": "Freunde",
+        "nobody": "Niemand",
+        "footer": "Blockierte Personen können dir nie schreiben. Die Einstellung gilt auch im Web."
+      },
+      "discoverable": {
+        "label": "In der Mitgliedersuche erscheinen",
+        "footer": "Ist das aus, finden andere dich nicht per Namen, um eine Unterhaltung zu beginnen."
+      }
     }
   },
   "inventory": {
@@ -722,6 +737,10 @@
       "messages": {
         "title": "Nachrichten",
         "description": "Schreibe anderen Mitgliedern der Community."
+      },
+      "friends": {
+        "title": "Freunde",
+        "description": "Freundschaftsanfragen und deine Freunde"
       }
     },
     "block": {
@@ -829,6 +848,66 @@
       "titleMessage": "Diese Nachricht melden",
       "titleUser": "{{name}} melden",
       "message": "Warum möchtest du es melden? Du kannst die Person auch blockieren."
+    },
+    "friend": {
+      "action": "Als Freund hinzufügen",
+      "sent": "Freundschaftsanfrage gesendet.",
+      "alreadyFriends": "Ihr seid bereits befreundet.",
+      "alreadySent": "Du hast bereits eine Freundschaftsanfrage geschickt.",
+      "needExchange": "Tauscht erst ein paar Nachrichten aus, dann kannst du eine Freundschaftsanfrage schicken.",
+      "failed": "Die Freundschaftsanfrage konnte nicht gesendet werden. Bitte versuche es noch einmal."
     }
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "markAllRead": "Alle als gelesen markieren",
+    "markRead": "Als gelesen markieren",
+    "delete": "Löschen",
+    "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
+    "rowHint": "Öffnet die Benachrichtigung. Lange drücken für weitere Optionen.",
+    "unread": "Ungelesen",
+    "limit": "Es werden nur deine {{items}} neuesten Benachrichtigungen angezeigt.",
+    "empty": {
+      "title": "Nichts Neues",
+      "message": "Freundschaftsanfragen, Kommentare und andere Neuigkeiten erscheinen hier."
+    },
+    "error": {
+      "title": "Benachrichtigungen konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es noch einmal."
+    },
+    "kinds": {
+      "friend_request": "Du hast eine neue Freundschaftsanfrage",
+      "friend_accepted": "Deine Freundschaftsanfrage wurde angenommen"
+    }
+  },
+  "friends": {
+    "title": "Freunde",
+    "sections": {
+      "requests": "Anfragen",
+      "sent": "Gesendet",
+      "friends": "Freunde"
+    },
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "withdraw": "Zurückziehen",
+    "message": "Nachricht",
+    "remove": "Freundschaft beenden",
+    "since": "Befreundet seit {{date}}",
+    "pending": "Wartet auf Antwort",
+    "removeConfirm": {
+      "title": "{{name}} entfernen?",
+      "message": "Ihr seid dann nicht mehr befreundet. Die Person wird nicht benachrichtigt.",
+      "confirm": "Entfernen"
+    },
+    "empty": {
+      "title": "Noch keine Freunde",
+      "message": "Nachdem ihr Nachrichten ausgetauscht habt, kannst du aus der Unterhaltung eine Freundschaftsanfrage schicken."
+    },
+    "error": {
+      "title": "Freunde konnten nicht geladen werden",
+      "message": "Prüfe deine Verbindung und versuche es noch einmal."
+    },
+    "failed": "Das hat nicht geklappt. Bitte versuche es noch einmal.",
+    "rowHint": "Öffnet die Unterhaltung. Lange drücken für weitere Optionen."
   }
 }

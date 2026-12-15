@@ -4,7 +4,7 @@
  * `setResult('tabelle', …)` legt fest, was Abfragen an diese Tabelle liefern, `setResult('rpc:name', …)` für Funktionsaufrufe.
  * Alle Aufrufe stehen in `calls` ("tabelle.methode" bzw. "rpc.name" mit ihren Argumenten).
  */
-export type MockResult = { data: unknown; error: unknown };
+export type MockResult = { data: unknown; error: unknown; count?: number | null };
 type Resolver = MockResult | ((args: unknown[]) => MockResult);
 
 export const calls: { method: string; args: unknown[] }[] = [];
@@ -35,7 +35,7 @@ function resolve(key: string, args: unknown[] = []): MockResult {
   return typeof found === 'function' ? found(args) : found;
 }
 
-const METHODS = ['select', 'insert', 'update', 'delete', 'upsert', 'eq', 'neq', 'lt', 'gt', 'in', 'order', 'limit', 'range', 'single', 'maybeSingle'];
+const METHODS = ['select', 'insert', 'update', 'delete', 'upsert', 'eq', 'neq', 'lt', 'gt', 'in', 'or', 'order', 'limit', 'range', 'single', 'maybeSingle'];
 
 export const supabase = {
   from(table: string) {

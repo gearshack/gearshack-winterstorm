@@ -3,6 +3,7 @@ import { Alert } from 'react-native';
 
 import ThreadScreen from '@/app/(app)/community/messages/[id]';
 import { MessagingError } from '@/features/messaging/messaging';
+import { FriendError } from '@/features/social/friends';
 import { conversation, message, participant } from '@/test/messaging-fixtures';
 import * as routerMock from '@/test/expo-router-mock';
 import { renderScreen } from '@/test/render';
@@ -24,6 +25,15 @@ jest.mock('@/lib/action-sheet', () => ({ showActionSheet: (options: unknown) => 
 
 const mockModerate = jest.fn();
 jest.mock('@/features/messaging/moderation', () => ({ useMessageModeration: () => mockModerate }));
+
+const mockSendFriendRequest = jest.fn();
+let mockFriends: { id: string }[] | undefined;
+let mockFriendRequests: { userId: string }[] | undefined;
+jest.mock('@/features/social/friend-queries', () => ({
+  useFriends: () => ({ data: mockFriends }),
+  useFriendRequests: () => ({ data: mockFriendRequests }),
+  useSendFriendRequest: () => ({ mutate: mockSendFriendRequest }),
+}));
 
 const mockSend = jest.fn();
 const mockMarkRead = jest.fn();
@@ -72,6 +82,8 @@ beforeEach(() => {
   mockBlocked = new Set();
   mockFlag = { enabled: true, isLoading: false };
   routerMock.params.current = { id: 'c1' };
+  mockFriends = [];
+  mockFriendRequests = [];
   mockConversations = { data: [direct], isLoading: false, isError: false };
   mockMessages = {
     data: pages(
@@ -363,6 +375,62 @@ describe('ThreadScreen', () => {
       await renderScreen(<ThreadScreen />);
       await fireEvent.press(screen.getByLabelText('Report Mira Berg'));
       expect(mockModerate).toHaveBeenCalledWith({ userId: 'u2', userName: 'Mira Berg' });
+    });
+
+    describe('Freundschaftsanfrage', () => {
+      it('bietet "Als Freund hinzufügen" an und schickt die Anfrage an den Gesprächspartner', async () => {
+        const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+        await renderScreen(<ThreadScreen />);
+        await fireEvent.press(screen.getByLabelText('Add as friend'));
+        expect(mockSendFriendRequest).toHaveBeenCalledWith('u2', expect.any(Object));
+        (mockSendFriendRequest.mock.calls[0][1] as { onSuccess: () => void }).onSuccess();
+        expect(alert).toHaveBeenCalledWith('Friend request sent.');
+        alert.mockRestore();
+      });
+
+      it('übersetzt die Antworten des Servers', async () => {
+        const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => undefined);
+        await renderScreen(<ThreadScreen />);
+        await fireEvent.press(screen.getByLabelText('Add as friend'));
+        const { onError } = mockSendFriendRequest.mock.calls[0][1] as { onError: (error: unknown) => void };
+        onError(new FriendError('no_message_exchange'));
+        onError(new FriendError('already_friends'));
+        onError(new FriendError('request_already_sent'));
+        onError(new FriendError('unknown'));
+        onError(new Error('netz'));
+        expect(alert.mock.calls.map((call) => call[0])).toEqual([
+          'Exchange a few messages first, then you can send a friend request.',
+          'You are already friends.',
+          'You already sent a friend request.',
+          'The friend request could not be sent. Please try again.',
+          'The friend request could not be sent. Please try again.',
+        ]);
+        alert.mockRestore();
+      });
+
+      it('bietet es nicht an, wenn man schon befreundet ist', async () => {
+        mockFriends = [{ id: 'u2' }];
+        await renderScreen(<ThreadScreen />);
+        expect(screen.queryByLabelText('Add as friend')).toBeNull();
+      });
+
+      it('bietet es nicht an, solange eine Anfrage an die Person offen ist', async () => {
+        mockFriendRequests = [{ userId: 'u2' }];
+        await renderScreen(<ThreadScreen />);
+        expect(screen.queryByLabelText('Add as friend')).toBeNull();
+      });
+
+      it('bietet es nicht an, bevor Freunde und Anfragen geladen sind, und nicht in Gruppen', async () => {
+        mockFriends = undefined;
+        await renderScreen(<ThreadScreen />);
+        expect(screen.queryByLabelText('Add as friend')).toBeNull();
+      });
+
+      it('bietet es in Gruppen nicht an', async () => {
+        mockConversations = { data: [group], isLoading: false, isError: false };
+        await renderScreen(<ThreadScreen />);
+        expect(screen.queryByLabelText('Add as friend')).toBeNull();
+      });
     });
 
     it('bietet in Gruppen kein Melden des "Partners" an', async () => {

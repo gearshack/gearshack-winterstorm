@@ -182,6 +182,21 @@
     "error": {
       "title": "Your settings could not be loaded",
       "message": "Check your connection and try again."
+    },
+    "privacy": {
+      "row": "Privacy",
+      "title": "Privacy",
+      "messaging": {
+        "title": "Who can message you",
+        "everyone": "Everyone",
+        "friends_only": "Friends",
+        "nobody": "Nobody",
+        "footer": "People you blocked can never message you. This setting also applies on the web."
+      },
+      "discoverable": {
+        "label": "Appear in member search",
+        "footer": "When this is off, others cannot find you by name to start a conversation."
+      }
     }
   },
   "inventory": {
@@ -722,6 +737,10 @@
       "messages": {
         "title": "Messages",
         "description": "Write to other members of the community."
+      },
+      "friends": {
+        "title": "Friends",
+        "description": "Friend requests and your friends"
       }
     },
     "block": {
@@ -829,6 +848,66 @@
       "titleMessage": "Report this message",
       "titleUser": "Report {{name}}",
       "message": "Why do you want to report it? You can also block this person."
+    },
+    "friend": {
+      "action": "Add as friend",
+      "sent": "Friend request sent.",
+      "alreadyFriends": "You are already friends.",
+      "alreadySent": "You already sent a friend request.",
+      "needExchange": "Exchange a few messages first, then you can send a friend request.",
+      "failed": "The friend request could not be sent. Please try again."
     }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all as read",
+    "markRead": "Mark as read",
+    "delete": "Delete",
+    "failed": "That did not work. Please try again.",
+    "rowHint": "Opens the notification. Press and hold for more options.",
+    "unread": "Unread",
+    "limit": "Only your {{items}} latest notifications are shown.",
+    "empty": {
+      "title": "Nothing new",
+      "message": "Friend requests, comments and other news show up here."
+    },
+    "error": {
+      "title": "Notifications could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "kinds": {
+      "friend_request": "You have a new friend request",
+      "friend_accepted": "Your friend request was accepted"
+    }
+  },
+  "friends": {
+    "title": "Friends",
+    "sections": {
+      "requests": "Requests",
+      "sent": "Sent",
+      "friends": "Friends"
+    },
+    "accept": "Accept",
+    "decline": "Decline",
+    "withdraw": "Withdraw",
+    "message": "Message",
+    "remove": "Remove friend",
+    "since": "Friends since {{date}}",
+    "pending": "Waiting for an answer",
+    "removeConfirm": {
+      "title": "Remove {{name}}?",
+      "message": "You will no longer be friends. They will not be notified.",
+      "confirm": "Remove"
+    },
+    "empty": {
+      "title": "No friends yet",
+      "message": "After you exchanged messages with someone, you can send a friend request from the conversation."
+    },
+    "error": {
+      "title": "Friends could not be loaded",
+      "message": "Check your connection and try again."
+    },
+    "failed": "That did not work. Please try again.",
+    "rowHint": "Opens the conversation. Press and hold for more options."
   }
 }

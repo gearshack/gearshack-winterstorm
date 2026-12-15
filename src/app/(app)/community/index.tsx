@@ -8,11 +8,12 @@ import { Icon, type IconName } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { useFeatureFlags } from '@/features/flags/queries';
 import { useUnreadTotal } from '@/features/messaging/queries';
+import { useFriendRequests } from '@/features/social/friend-queries';
 import { fontFamily, radius, spacing } from '@/theme/tokens';
 import { usePalette } from '@/theme/use-theme';
 
 interface Section {
-  key: 'board' | 'messages';
+  key: 'board' | 'messages' | 'friends';
   /** Schalter des Webs, der den Bereich freigibt (hängt am Schalter `community`). */
   flag: string;
   href: Href;
@@ -22,6 +23,7 @@ interface Section {
 const SECTIONS: readonly Section[] = [
   { key: 'board', flag: 'community_bulletin', href: '/community/board', icon: 'comment' },
   { key: 'messages', flag: 'messaging', href: '/community/messages', icon: 'messages' },
+  { key: 'friends', flag: 'messaging', href: '/community/friends', icon: 'friends' },
 ];
 
 /** Einstieg in die Community: je ein Eintrag für jeden Bereich, den der Nutzer sehen darf. */
@@ -31,6 +33,11 @@ export default function CommunityHubScreen() {
   const { flags } = useFeatureFlags();
   const sections = SECTIONS.filter((section) => flags[section.flag] === true);
   const unread = useUnreadTotal(flags.messaging === true);
+  const { data: requests } = useFriendRequests(flags.messaging === true);
+  const incomingRequests = (requests ?? []).filter((request) => request.direction === 'incoming').length;
+
+  /** Zahl am Eintrag: ungelesene Nachrichten, offene Freundschaftsanfragen. */
+  const count = (key: Section['key']) => (key === 'messages' ? unread : key === 'friends' ? incomingRequests : 0);
 
   return (
     <>
@@ -55,10 +62,10 @@ export default function CommunityHubScreen() {
                     {t(`community.hub.${section.key}.description`)}
                   </Text>
                 </View>
-                {section.key === 'messages' && unread > 0 ? (
-                  <View style={[styles.unread, { backgroundColor: palette.primary }]} accessibilityLabel={t('messages.row.unread', { items: String(unread) })}>
+                {count(section.key) > 0 ? (
+                  <View style={[styles.unread, { backgroundColor: palette.primary }]} accessibilityLabel={section.key === 'messages' ? t('messages.row.unread', { items: String(count(section.key)) }) : t('friends.sections.requests')}>
                     <Text variant="caption" style={{ color: palette.onPrimary, fontFamily: fontFamily.sansSemiBold }}>
-                      {unread > 99 ? '99+' : String(unread)}
+                      {count(section.key) > 99 ? '99+' : String(count(section.key))}
                     </Text>
                   </View>
                 ) : null}

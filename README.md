@@ -26,10 +26,13 @@ Dieses Repo enthält das **Grundgerüst** und die Fachbereiche **Inventar**, **L
   (Apple 1.2). Der Bereich folgt dem Schalter `community` des Webs.
 - **Nachrichten:** Unterhaltungen mit Archiv und Stummschalten, Chat mit Senden und Wiederholen, neue Unterhaltung per Suche,
   Löschen, Melden und Blockieren, Echtzeit und Zähler am Community-Tab. Folgt dem Schalter `messaging` des Webs.
+- **Freunde:** Anfragen annehmen, ablehnen oder zurückziehen, Freundesliste, Anfrage aus dem Chat senden (Schalter `messaging`).
+- **Benachrichtigungen und Privatsphäre:** Liste mit Gelesen-Markierung und Löschen, Zähler in den Einstellungen; wer schreiben darf
+  und ob man in der Mitgliedersuche erscheint.
 - **Einstellungen:** Profil bearbeiten, Gewichtseinheit und Währung, Blockierte verwalten, Rechtstexte, Support, Abmelden und
   **Konto löschen** (30 Tage Frist, danach wiederherstellbar; Apple 5.1.1 v).
 
-Noch nicht enthalten: Freunde und Folgen, Benachrichtigungen, Wiki, Shakedowns, Angebote, In-App-Kauf für das Abo,
+Noch nicht enthalten: Folgen, Wiki, Shakedowns, Angebote, In-App-Kauf für das Abo,
 Push, Fehler-Tracking.
 
 ## Loslegen
