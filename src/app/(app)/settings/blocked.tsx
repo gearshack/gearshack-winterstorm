@@ -4,6 +4,7 @@ import { Alert, FlatList, RefreshControl, StyleSheet, View } from 'react-native'
 
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
 import { useBlockedUsers, useUnblockUser, type BlockedUser } from '@/features/community/blocks';
@@ -33,11 +34,11 @@ export default function BlockedUsersScreen() {
     <>
       <Stack.Screen options={{ title: t('settings.blocked.title') }} />
       {isLoading ? (
-        <View style={styles.skeletons} accessibilityLabel="loading" accessibilityRole="progressbar">
+        <LoadingGroup style={styles.skeletons}>
           {Array.from({ length: 3 }, (_, i) => (
             <Skeleton key={i} height={64} />
           ))}
-        </View>
+        </LoadingGroup>
       ) : isError && !data ? (
         <EmptyState icon="warning" title={t('settings.blocked.error.title')} message={t('settings.blocked.error.message')} actionLabel={t('common.retry')} onAction={() => void refetch()} />
       ) : (
@@ -84,5 +85,5 @@ const styles = StyleSheet.create({
   separator: { height: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.sm, paddingLeft: spacing.md, borderWidth: StyleSheet.hairlineWidth, borderRadius: 12 },
   name: { flex: 1 },
-  button: { minHeight: 40, paddingHorizontal: spacing.md },
+  button: { minHeight: 44, paddingHorizontal: spacing.md },
 });

@@ -30,7 +30,7 @@ describe('TripsLayout', () => {
   it('wartet mit Platzhaltern, bis der Schalter bekannt ist, und leitet nicht vorzeitig um', async () => {
     mockFlag = { enabled: false, isLoading: true };
     await renderScreen(<TripsLayout />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
     expect(screen.queryByText(/weiter-zu/)).toBeNull();
   });
 });

@@ -55,7 +55,7 @@ describe('BlockedMerchantsScreen', () => {
   it('zeigt beim Laden Platzhalter', async () => {
     mockBlocked = { data: undefined, isLoading: true, isError: false };
     await renderScreen(<BlockedMerchantsScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
   });
 
   it('zeigt bei einem Fehler eine Meldung und lädt auf Wunsch neu', async () => {

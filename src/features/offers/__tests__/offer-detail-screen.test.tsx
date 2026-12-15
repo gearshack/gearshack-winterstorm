@@ -201,7 +201,7 @@ describe('OfferDetailScreen', () => {
     it('zeigt beim Laden Platzhalter', async () => {
       mockOffer = { data: undefined, isLoading: true, isError: false };
       await renderScreen(<OfferDetailScreen />);
-      expect(screen.getByLabelText('loading')).toBeTruthy();
+      expect(screen.getByLabelText('Loading...')).toBeTruthy();
     });
 
     it('zeigt bei einem Fehler eine Meldung und lädt auf Wunsch neu', async () => {

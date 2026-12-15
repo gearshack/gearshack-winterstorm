@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { RefreshControl, SectionList, StyleSheet, View } from 'react-native';
 
 import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
 import { useActivityLabel } from '@/features/loadouts/labels';
@@ -48,11 +49,11 @@ export default function TripsScreen() {
       </Stack.Toolbar>
 
       {isLoading ? (
-        <View style={styles.content} accessibilityLabel="loading" accessibilityRole="progressbar">
+        <LoadingGroup style={styles.content}>
           {Array.from({ length: 4 }, (_, i) => (
             <Skeleton key={i} height={104} style={styles.skeletonRow} />
           ))}
-        </View>
+        </LoadingGroup>
       ) : isError && !trips ? (
         <EmptyState
           icon="warning"

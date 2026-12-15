@@ -134,7 +134,7 @@ describe('BoardScreen', () => {
   it('zeigt beim ersten Laden Platzhalter', async () => {
     mockQuery = { ...mockQuery, data: undefined, isLoading: true };
     await renderScreen(<BoardScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
   });
 
   it('meldet einen Ladefehler mit Wiederholen', async () => {
@@ -177,7 +177,7 @@ describe('BoardScreen', () => {
   it('wartet auf den Schalter, statt vorzeitig umzuleiten', async () => {
     mockFlag = { enabled: false, isLoading: true };
     await renderScreen(<BoardScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
     expect(screen.queryByText(/weiter-zu/)).toBeNull();
     expect(mockUseBulletinPosts).not.toHaveBeenCalled();
   });

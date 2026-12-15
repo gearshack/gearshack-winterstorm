@@ -17,7 +17,7 @@ Jede Phase ist ein eigener Pull Request mit Tests. Vor dem Abschluss: `npm run l
 | 7 | VIP-Loadouts und Angebote | 7a Angebote fertig (Liste mit Filter, Detail mit Annehmen/Ablehnen, Melden, Händler blockieren, Verwaltung blockierter Händler, Sprung aus der Benachrichtigung). 7b VIP fertig (Verzeichnis mit Suche, Profil mit Folgen, Links und Videos, Packlisten ansehen und als eigene kopieren). Nicht umgesetzt: VIP-Lesezeichen, Partnerangebote (`personal_offers`), Händlerportal. Siehe „Bekannte Lücken“ |
 | 8 | Abo per In-App-Kauf (StoreKit), Abgleich mit dem Konto im Web | offen, braucht Produkte in App Store Connect |
 | 9 | Einstellungen, Profil, Konto löschen (Apple 5.1.1 v), Datenexport | Einstellungen fertig (Profil bearbeiten, Einheiten und Währung, Blockierte verwalten, Rechtliches, Support, Konto löschen und wiederherstellen); Datenexport und Abo-Zeile folgen (Abo mit Phase 8) |
-| 10 | Fehler-Tracking (Sentry), Datenschutz-Manifest, Barrierefreiheit-Durchgang, App-Store-Material | offen |
+| 10 | Fehler-Tracking (Sentry), Datenschutz-Manifest, Barrierefreiheit-Durchgang, App-Store-Material | fertig soweit ohne Gerät und Konten möglich: Sentry (aktiv erst mit `EXPO_PUBLIC_SENTRY_DSN`, datensparsam, Fehlerseite statt Absturz), Datenschutz-Manifest in `app.config.ts`, Ladehinweise und Tippflächen für VoiceOver und Bedienbarkeit, Texte in 5 Sprachen und Prüfhinweise in `docs/APP_STORE.md`. Offen: Test mit VoiceOver, großer Schrift und Dunkelmodus auf einem Gerät, Screenshots, Sentry-Projekt von Jyn |
 
 ## Was nur Jyn erledigen kann
 

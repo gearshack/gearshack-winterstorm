@@ -1,7 +1,7 @@
 import { Redirect, type Href } from 'expo-router';
 import type { PropsWithChildren } from 'react';
-import { View } from 'react-native';
 
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { spacing } from '@/theme/tokens';
 
@@ -19,10 +19,10 @@ export function FlagGate({ flag, redirectTo, children }: FlagGateProps) {
   const { enabled, isLoading } = useFeatureFlag(flag);
   if (isLoading) {
     return (
-      <View style={{ padding: spacing.md, gap: spacing.md }} accessibilityLabel="loading" accessibilityRole="progressbar">
+      <LoadingGroup style={{ padding: spacing.md, gap: spacing.md }}>
         <Skeleton height={32} width="50%" />
         <Skeleton height={104} />
-      </View>
+      </LoadingGroup>
     );
   }
   if (!enabled) return <Redirect href={redirectTo} />;

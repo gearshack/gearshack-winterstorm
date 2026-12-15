@@ -4,6 +4,7 @@ import { Alert, FlatList, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
 import { Avatar } from '@/features/community/components/avatar';
@@ -23,10 +24,10 @@ export default function BlockedMerchantsScreen() {
   let empty;
   if (blocked.isLoading) {
     empty = (
-      <View style={styles.skeletons} accessibilityLabel="loading" accessibilityRole="progressbar">
+      <LoadingGroup style={styles.skeletons}>
         <Skeleton height={64} />
         <Skeleton height={64} />
-      </View>
+      </LoadingGroup>
     );
   } else if (blocked.isError) {
     empty = <EmptyState icon="warning" title={t('offers.error.title')} message={t('offers.error.message')} actionLabel={t('common.retry')} onAction={() => void blocked.refetch()} />;
@@ -81,5 +82,5 @@ const styles = StyleSheet.create({
   separator: { height: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.sm, paddingLeft: spacing.md, borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.lg, minHeight: 64 },
   text: { flex: 1, gap: spacing.xxs },
-  button: { minHeight: 40, paddingHorizontal: spacing.md },
+  button: { minHeight: 44, paddingHorizontal: spacing.md },
 });

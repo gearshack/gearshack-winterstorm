@@ -5,6 +5,7 @@ import { Alert, FlatList, RefreshControl, StyleSheet, View } from 'react-native'
 
 import { Chip } from '@/components/ui/chip';
 import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useUserId } from '@/features/auth/use-user-id';
 import { FlagGate } from '@/features/flags/flag-gate';
@@ -60,11 +61,11 @@ function MessagesContent() {
   let empty;
   if (isLoading) {
     empty = (
-      <View style={styles.skeletons} accessibilityLabel="loading" accessibilityRole="progressbar">
+      <LoadingGroup style={styles.skeletons}>
         {Array.from({ length: 5 }, (_, i) => (
           <Skeleton key={i} height={72} />
         ))}
-      </View>
+      </LoadingGroup>
     );
   } else if (isError && !data) {
     empty = <EmptyState icon="warning" title={t('messages.error.title')} message={t('messages.error.message')} actionLabel={t('common.retry')} onAction={() => void refetch()} />;

@@ -5,6 +5,7 @@ import { ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, Sty
 
 import { EmptyState } from '@/components/ui/empty-state';
 import { Chip } from '@/components/ui/chip';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
 import { useUserId } from '@/features/auth/use-user-id';
@@ -70,11 +71,11 @@ function BoardContent() {
   let empty;
   if (isLoading) {
     empty = (
-      <View style={styles.skeletons} accessibilityLabel="loading" accessibilityRole="progressbar">
+      <LoadingGroup style={styles.skeletons}>
         {Array.from({ length: 4 }, (_, i) => (
           <Skeleton key={i} height={132} />
         ))}
-      </View>
+      </LoadingGroup>
     );
   } else if (isError && posts.length === 0) {
     empty = (

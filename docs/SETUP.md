@@ -53,3 +53,12 @@ Jyn hat sie am 2026-12-15 bestätigt. Nach dem ersten Eintrag in App Store Conne
 - App in App Store Connect anlegen, gleiche Bundle-ID.
 - `eas.json` → `submit.production` mit der App-Store-Connect-App-ID füllen, sobald sie existiert.
 - Für das Abo später: In-App-Käufe/Abos in App Store Connect anlegen.
+
+## 5. Fehler-Tracking (Sentry, optional)
+
+Die App kann Abstürze und Fehler an Sentry melden (`src/lib/monitoring.ts`). Ohne Einrichtung bleibt es aus, die App läuft normal.
+
+1. In Sentry ein Projekt vom Typ „React Native“ anlegen und die DSN kopieren (öffentlich).
+2. `EXPO_PUBLIC_SENTRY_DSN` als EAS-Umgebungsvariable für `preview` und `production` setzen. In Entwicklungs-Builds (`__DEV__`) meldet die App nie.
+3. Für lesbare Fehlerberichte (Quellkarten und Debug-Symbole beim Build hochladen) zusätzlich in EAS setzen: `SENTRY_ORG` und `SENTRY_PROJECT` (Umgebungsvariablen) sowie `SENTRY_AUTH_TOKEN` (**Geheimnis**, nur EAS, nie im Repo). Ohne `SENTRY_ORG`/`SENTRY_PROJECT` wird der Upload-Schritt gar nicht in das Xcode-Projekt aufgenommen.
+4. Datensparsamkeit (Entscheidung für den Datenschutz, bitte gegenlesen): keine personenbezogenen Standarddaten, keine Bildschirmfotos, kein Nutzerbezug am Ereignis, keine Konsolenausgaben, Netzwerkadressen ohne Abfrageteil, keine Leistungsmessung. In Sentry zusätzlich „Prevent Storing of IP Addresses“ einschalten (Projekteinstellungen > Security & Privacy).

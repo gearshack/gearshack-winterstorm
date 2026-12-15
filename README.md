@@ -36,7 +36,7 @@ Dieses Repo enthält das **Grundgerüst** und die Fachbereiche **Inventar**, **L
   **Konto löschen** (30 Tage Frist, danach wiederherstellbar; Apple 5.1.1 v).
 
 Noch nicht enthalten: Folgen von Mitgliedern, Wiki, Shakedowns, In-App-Kauf für das Abo,
-Push, Fehler-Tracking.
+Push. Fehler-Tracking (Sentry) ist eingebaut und startet erst mit einer Sentry-Adresse (docs/SETUP.md).
 
 ## Loslegen
 
@@ -88,7 +88,8 @@ src/
   test/                 Hilfen für Tests (Render mit Safe Area, Router-Mock, Fixtures)
   theme/                Farben, Abstände, Typografie
 assets/images/          Icon, Splash, Logo (vorläufig aus dem Web-Logo abgeleitet)
-docs/SETUP.md           Einrichtung von Supabase, Apple, Google, EAS
+docs/SETUP.md           Einrichtung von Supabase, Apple, Google, EAS, Sentry
+docs/APP_STORE.md       Texte, Datenschutzangaben und Prüfhinweise für App Store Connect
 ```
 
 ## Wichtige Entscheidungen

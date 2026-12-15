@@ -1,22 +1,32 @@
 import '@/i18n';
 
 import { QueryClientProvider } from '@tanstack/react-query';
-import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
 import { ConfigErrorScreen } from '@/components/config-error-screen';
+import { ErrorFallback } from '@/components/error-fallback';
 import { SessionProvider, useSession } from '@/features/auth/session-provider';
 import { env, isConfigured } from '@/lib/env';
 import { useAppFonts } from '@/lib/fonts';
+import { initMonitoring, wrapRoot } from '@/lib/monitoring';
 import { queryClient } from '@/lib/query-client';
 import { darkPalette, lightPalette } from '@/theme/tokens';
+
+// Fehler-Tracking so früh wie möglich starten (nur mit gesetzter Sentry-Adresse, siehe src/lib/monitoring.ts).
+initMonitoring();
 
 // Splash bleibt stehen, bis Schriften und gespeicherte Session geladen sind.
 void SplashScreen.preventAutoHideAsync();
 
-export default function RootLayout() {
+/** Fehlergrenze für alle Bildschirme: zeigt eine verständliche Ersatzansicht statt eines Absturzes. */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  return <ErrorFallback error={error} retry={retry} />;
+}
+
+function RootLayout() {
   if (!isConfigured) return <ConfigGate />;
 
   return (
@@ -83,3 +93,5 @@ function AppShell() {
     </ThemeProvider>
   );
 }
+
+export default wrapRoot(RootLayout);

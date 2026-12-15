@@ -6,6 +6,7 @@ import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 
 import { EmptyState } from '@/components/ui/empty-state';
 import { FormSection } from '@/components/ui/form';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Notice } from '@/components/ui/notice';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
@@ -21,11 +22,11 @@ export default function ProfileScreen() {
 
   if (isLoading) {
     return (
-      <View style={styles.loading} accessibilityLabel="loading" accessibilityRole="progressbar">
+      <LoadingGroup style={styles.loading}>
         <Skeleton height={48} />
         <Skeleton height={48} />
         <Skeleton height={120} />
-      </View>
+      </LoadingGroup>
     );
   }
   if (!profile) {

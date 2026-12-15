@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Icon } from '@/components/ui/icon';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Notice } from '@/components/ui/notice';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
@@ -42,11 +43,11 @@ export default function OfferDetailScreen() {
     return (
       <>
         <Stack.Screen options={{ title: t('offers.detail.title') }} />
-        <View style={styles.skeletons} accessibilityLabel="loading" accessibilityRole="progressbar">
+        <LoadingGroup style={styles.skeletons}>
           <Skeleton height={160} />
           <Skeleton height={28} width="70%" />
           <Skeleton height={64} />
-        </View>
+        </LoadingGroup>
       </>
     );
   }

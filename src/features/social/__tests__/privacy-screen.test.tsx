@@ -58,7 +58,7 @@ describe('PrivacyScreen', () => {
   it('zeigt beim Laden Platzhalter', async () => {
     mockQuery = { data: undefined, isLoading: true };
     await renderScreen(<PrivacyScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
   });
 
   it('zeigt ohne Einstellungen eine Meldung und lädt auf Wunsch neu', async () => {

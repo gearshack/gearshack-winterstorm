@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Icon } from '@/components/ui/icon';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Notice } from '@/components/ui/notice';
 import { SettingsGroup, SettingsRow } from '@/components/ui/settings-list';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -39,11 +40,11 @@ function VipProfileContent() {
     return (
       <>
         <Stack.Screen options={{ title: '' }} />
-        <View style={styles.skeletons} accessibilityLabel="loading" accessibilityRole="progressbar">
+        <LoadingGroup style={styles.skeletons}>
           <Skeleton height={88} />
           <Skeleton height={20} width="60%" />
           <Skeleton height={96} />
-        </View>
+        </LoadingGroup>
       </>
     );
   }

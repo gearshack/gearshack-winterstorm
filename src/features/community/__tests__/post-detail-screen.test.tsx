@@ -178,7 +178,7 @@ describe('PostDetailScreen', () => {
   it('zeigt Platzhalter für die Antworten beim Laden', async () => {
     mockReplies = { data: undefined, isLoading: true, isError: false };
     await renderScreen(<PostDetailScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
     expect(screen.getByText('Welche Isomatte für den Winter?')).toBeTruthy();
   });
 
@@ -193,7 +193,7 @@ describe('PostDetailScreen', () => {
   it('zeigt Platzhalter, solange der Beitrag lädt', async () => {
     mockPost = { data: undefined, isLoading: true };
     await renderScreen(<PostDetailScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
   });
 
   it('sagt, wenn der Beitrag nicht mehr da ist, und führt zurück', async () => {

@@ -5,6 +5,7 @@ import { Alert, FlatList, Pressable, RefreshControl, StyleSheet, View } from 're
 
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
 import { Avatar } from '@/features/community/components/avatar';
@@ -80,11 +81,11 @@ function FriendsContent() {
   let empty;
   if (isLoading) {
     empty = (
-      <View style={styles.skeletons} accessibilityLabel="loading" accessibilityRole="progressbar">
+      <LoadingGroup style={styles.skeletons}>
         {Array.from({ length: 4 }, (_, i) => (
           <Skeleton key={i} height={64} />
         ))}
-      </View>
+      </LoadingGroup>
     );
   } else if (isError) {
     empty = <EmptyState icon="warning" title={t('friends.error.title')} message={t('friends.error.message')} actionLabel={t('common.retry')} onAction={refetch} />;
@@ -190,5 +191,5 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.sm, paddingLeft: spacing.md, borderWidth: StyleSheet.hairlineWidth, borderRadius: radius.lg, minHeight: 64 },
   text: { flex: 1, gap: spacing.xxs },
   actions: { gap: spacing.xs },
-  button: { minHeight: 40, paddingHorizontal: spacing.md },
+  button: { minHeight: 44, paddingHorizontal: spacing.md },
 });

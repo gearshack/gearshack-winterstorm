@@ -6,6 +6,7 @@ import { Alert, FlatList, Pressable, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
 import { useUserId } from '@/features/auth/use-user-id';
@@ -42,11 +43,11 @@ function PostDetailContent() {
 
   if (isLoading) {
     return (
-      <View style={styles.loading} accessibilityLabel="loading" accessibilityRole="progressbar">
+      <LoadingGroup style={styles.loading}>
         <Skeleton height={140} />
         <Skeleton height={64} />
         <Skeleton height={64} />
-      </View>
+      </LoadingGroup>
     );
   }
 
@@ -107,10 +108,10 @@ function PostDetailContent() {
   let empty = null;
   if (repliesQuery.isLoading) {
     empty = (
-      <View style={styles.skeletons} accessibilityLabel="loading" accessibilityRole="progressbar">
+      <LoadingGroup style={styles.skeletons}>
         <Skeleton height={56} />
         <Skeleton height={56} />
-      </View>
+      </LoadingGroup>
     );
   } else if (repliesQuery.isError) {
     empty = (

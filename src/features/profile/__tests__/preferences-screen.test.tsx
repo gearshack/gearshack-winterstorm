@@ -61,7 +61,7 @@ describe('PreferencesScreen', () => {
   it('zeigt Platzhalter beim Laden und bietet bei Fehlern erneutes Laden an', async () => {
     mockState = { data: undefined, isLoading: true };
     const first = await renderScreen(<PreferencesScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
     await first.unmount();
 
     mockState = { data: null, isLoading: false };

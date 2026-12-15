@@ -34,7 +34,7 @@ describe('ProfileScreen', () => {
   it('zeigt beim Laden Platzhalter', async () => {
     mockState = { data: undefined, isLoading: true };
     await renderScreen(<ProfileScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
   });
 
   it('bietet bei einem Ladefehler erneutes Laden an', async () => {

@@ -164,7 +164,7 @@ describe('NotificationsScreen', () => {
   it('zeigt beim Laden Platzhalter', async () => {
     mockQuery = { data: undefined, isLoading: true, isError: false, isRefetching: false };
     await renderScreen(<NotificationsScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
     expect(screen.queryByText('Nothing new')).toBeNull();
   });
 

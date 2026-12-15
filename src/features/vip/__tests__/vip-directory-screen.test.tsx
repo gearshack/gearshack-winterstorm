@@ -63,7 +63,7 @@ describe('VipDirectoryScreen', () => {
   it('zeigt beim Laden Platzhalter', async () => {
     mockQuery = { data: undefined, isLoading: true, isError: false, isRefetching: false };
     await renderScreen(<VipDirectoryScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
   });
 
   it('zeigt einen Fehler mit Wiederholen', async () => {
@@ -90,7 +90,7 @@ describe('VipDirectoryScreen', () => {
   it('wartet auf den Schalter, statt vorschnell umzuleiten', async () => {
     mockFlag = { enabled: false, isLoading: true };
     await renderScreen(<VipDirectoryScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
     expect(screen.queryByText('weiter-zu-/community')).toBeNull();
   });
 });

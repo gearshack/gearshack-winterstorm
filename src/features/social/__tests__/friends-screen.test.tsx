@@ -165,7 +165,7 @@ describe('FriendsScreen', () => {
       mockFriends = { data: undefined, isLoading: true, isError: false, isRefetching: false };
       mockRequests = { data: undefined, isLoading: true, isError: false, isRefetching: false };
       await renderScreen(<FriendsScreen />);
-      expect(screen.getByLabelText('loading')).toBeTruthy();
+      expect(screen.getByLabelText('Loading...')).toBeTruthy();
     });
 
     it('zeigt bei einem Fehler eine Meldung und lädt beides neu', async () => {

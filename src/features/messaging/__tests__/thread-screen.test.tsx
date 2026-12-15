@@ -144,7 +144,7 @@ describe('ThreadScreen', () => {
     it('zeigt beim Laden Platzhalter statt Nachrichten', async () => {
       mockMessages = { ...mockMessages, data: undefined, isLoading: true };
       await renderScreen(<ThreadScreen />);
-      expect(screen.getByLabelText('loading')).toBeTruthy();
+      expect(screen.getByLabelText('Loading...')).toBeTruthy();
       expect(screen.queryByTestId('message-input')).toBeNull();
     });
 

@@ -55,7 +55,7 @@ describe('BlockedUsersScreen', () => {
   it('zeigt Platzhalter beim Laden', async () => {
     mockState = { data: undefined, isLoading: true, isError: false, isRefetching: false };
     await renderScreen(<BlockedUsersScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
   });
 
   it('bietet bei einem Fehler erneutes Laden an', async () => {

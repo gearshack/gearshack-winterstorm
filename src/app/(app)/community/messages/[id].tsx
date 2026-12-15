@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Notice } from '@/components/ui/notice';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
@@ -203,11 +204,11 @@ function ThreadContent() {
     return (
       <>
         {header}
-        <View style={styles.skeletons} accessibilityLabel="loading" accessibilityRole="progressbar">
+        <LoadingGroup style={styles.skeletons}>
           <Skeleton height={44} width="60%" />
           <Skeleton height={44} width="45%" />
           <Skeleton height={44} width="70%" />
-        </View>
+        </LoadingGroup>
       </>
     );
   }

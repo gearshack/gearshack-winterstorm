@@ -160,7 +160,7 @@ describe('ComposeScreen: Beitrag ändern', () => {
   it('zeigt Platzhalter, solange der Beitrag lädt', async () => {
     mockEditing = { data: undefined, isLoading: true };
     await renderScreen(<ComposeScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
   });
 });
 

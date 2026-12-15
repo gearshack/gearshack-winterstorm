@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl, StyleSheet, Switch, View } from 'react-native';
 
 import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { SettingsGroup, SettingsRow } from '@/components/ui/settings-list';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
@@ -39,11 +40,11 @@ export default function OffersScreen() {
   let empty;
   if (offers.isLoading) {
     empty = (
-      <View style={styles.skeletons} accessibilityLabel="loading" accessibilityRole="progressbar">
+      <LoadingGroup style={styles.skeletons}>
         {Array.from({ length: 3 }, (_, i) => (
           <Skeleton key={i} height={88} />
         ))}
-      </View>
+      </LoadingGroup>
     );
   } else if (offers.isError) {
     empty = <EmptyState icon="warning" title={t('offers.error.title')} message={t('offers.error.message')} actionLabel={t('common.retry')} onAction={refetch} />;

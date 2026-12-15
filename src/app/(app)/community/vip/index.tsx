@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Text } from '@/components/ui/text';
 import { FlagGate } from '@/features/flags/flag-gate';
@@ -36,11 +37,11 @@ function VipDirectoryContent() {
   let empty;
   if (query.isLoading) {
     empty = (
-      <View style={styles.skeletons} accessibilityLabel="loading" accessibilityRole="progressbar">
+      <LoadingGroup style={styles.skeletons}>
         {Array.from({ length: 3 }, (_, i) => (
           <Skeleton key={i} height={80} />
         ))}
-      </View>
+      </LoadingGroup>
     );
   } else if (query.isError) {
     empty = <EmptyState icon="warning" title={t('vip.error.title')} message={t('vip.error.message')} actionLabel={t('common.retry')} onAction={() => void query.refetch()} />;

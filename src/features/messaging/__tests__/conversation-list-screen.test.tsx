@@ -85,7 +85,7 @@ describe('MessagesScreen', () => {
   it('zeigt beim Laden Platzhalter', async () => {
     mockQuery = { data: undefined, isLoading: true, isError: false, isRefetching: false };
     await renderScreen(<MessagesScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
     expect(screen.queryByText('No messages yet')).toBeNull();
   });
 

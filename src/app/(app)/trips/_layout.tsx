@@ -1,6 +1,6 @@
 import { Redirect, Stack } from 'expo-router';
-import { View } from 'react-native';
 
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useFeatureFlag } from '@/features/flags/queries';
 import { spacing } from '@/theme/tokens';
@@ -16,10 +16,10 @@ export default function TripsLayout() {
 
   if (isLoading) {
     return (
-      <View style={{ padding: spacing.md, gap: spacing.md }} accessibilityLabel="loading" accessibilityRole="progressbar">
+      <LoadingGroup style={{ padding: spacing.md, gap: spacing.md }}>
         <Skeleton height={32} width="50%" />
         <Skeleton height={104} />
-      </View>
+      </LoadingGroup>
     );
   }
   if (!enabled) return <Redirect href="/inventory" />;

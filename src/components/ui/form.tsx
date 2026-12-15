@@ -151,5 +151,5 @@ const styles = StyleSheet.create({
   },
   switchRow: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   segmented: { flexDirection: 'row', borderRadius: radius.md, padding: 3, gap: 3 },
-  segment: { flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md - 2, paddingHorizontal: spacing.xs },
+  segment: { flex: 1, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: radius.md - 2, paddingHorizontal: spacing.xs },
 });

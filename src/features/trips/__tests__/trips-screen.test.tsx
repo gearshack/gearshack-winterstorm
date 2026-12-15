@@ -84,7 +84,7 @@ describe('TripsScreen', () => {
   it('zeigt beim Laden Platzhalter statt einer leeren Liste', async () => {
     mockQuery = { data: undefined, isLoading: true, isError: false, isRefetching: false };
     await renderScreen(<TripsScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
     expect(screen.queryByText('No trips yet')).toBeNull();
   });
 });

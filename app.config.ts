@@ -13,6 +13,16 @@ const BUNDLE_ID = 'app.gearshack.app';
 const CAMERA_PERMISSION = 'Gearshack uses the camera so you can take photos of your gear.';
 const PHOTOS_PERMISSION = 'Gearshack accesses your photos so you can add pictures of your gear.';
 
+/**
+ * Quellkarten-Upload zu Sentry beim Build (lesbare Fehlerberichte). Nur aktiv, wenn Organisation und Projekt als
+ * Umgebungsvariablen gesetzt sind (EAS); das Geheimnis SENTRY_AUTH_TOKEN liegt nur in EAS, nie im Repo.
+ * Ohne diese Werte läuft der Build unverändert und ohne Upload.
+ */
+const sentryUpload =
+  process.env.SENTRY_ORG && process.env.SENTRY_PROJECT
+    ? ([['@sentry/react-native/expo', { organization: process.env.SENTRY_ORG, project: process.env.SENTRY_PROJECT }]] as ExpoConfig['plugins'] & unknown[])
+    : [];
+
 const config: ExpoConfig = {
   name: 'Gearshack',
   slug: 'gearshack',
@@ -31,6 +41,24 @@ const config: ExpoConfig = {
     infoPlist: {
       // Die App nutzt nur Standard-Verschlüsselung (HTTPS). Spart die Export-Compliance-Rückfrage.
       ITSAppUsesNonExemptEncryption: false,
+    },
+    // Datenschutz-Manifest (PrivacyInfo.xcprivacy). Muss zu den Angaben „App-Datenschutz“ in App Store Connect passen,
+    // siehe docs/APP_STORE.md. Die Required-Reason-APIs der Bibliotheken bringen React Native, Expo und Sentry selbst mit.
+    privacyManifests: {
+      NSPrivacyTracking: false,
+      NSPrivacyTrackingDomains: [],
+      NSPrivacyCollectedDataTypes: [
+        // Konto: E-Mail, Anzeigename und Nutzerkennung (Anmeldung, Profil, Community).
+        { NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeEmailAddress', NSPrivacyCollectedDataTypeLinked: true, NSPrivacyCollectedDataTypeTracking: false, NSPrivacyCollectedDataTypePurposes: ['NSPrivacyCollectedDataTypePurposeAppFunctionality'] },
+        { NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeName', NSPrivacyCollectedDataTypeLinked: true, NSPrivacyCollectedDataTypeTracking: false, NSPrivacyCollectedDataTypePurposes: ['NSPrivacyCollectedDataTypePurposeAppFunctionality'] },
+        { NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeUserID', NSPrivacyCollectedDataTypeLinked: true, NSPrivacyCollectedDataTypeTracking: false, NSPrivacyCollectedDataTypePurposes: ['NSPrivacyCollectedDataTypePurposeAppFunctionality'] },
+        // Inhalte der Nutzer: Ausrüstung, Packlisten, Touren, Beiträge, Nachrichten, Fotos der Ausrüstung.
+        { NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeOtherUserContent', NSPrivacyCollectedDataTypeLinked: true, NSPrivacyCollectedDataTypeTracking: false, NSPrivacyCollectedDataTypePurposes: ['NSPrivacyCollectedDataTypePurposeAppFunctionality'] },
+        { NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeEmailsOrTextMessages', NSPrivacyCollectedDataTypeLinked: true, NSPrivacyCollectedDataTypeTracking: false, NSPrivacyCollectedDataTypePurposes: ['NSPrivacyCollectedDataTypePurposeAppFunctionality'] },
+        { NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypePhotosorVideos', NSPrivacyCollectedDataTypeLinked: true, NSPrivacyCollectedDataTypeTracking: false, NSPrivacyCollectedDataTypePurposes: ['NSPrivacyCollectedDataTypePurposeAppFunctionality'] },
+        // Absturzberichte (nur mit gesetzter Sentry-Adresse), ohne Nutzerbezug und ohne Tracking.
+        { NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeCrashData', NSPrivacyCollectedDataTypeLinked: false, NSPrivacyCollectedDataTypeTracking: false, NSPrivacyCollectedDataTypePurposes: ['NSPrivacyCollectedDataTypePurposeAppFunctionality'] },
+      ],
     },
   },
   android: {
@@ -79,6 +107,7 @@ const config: ExpoConfig = {
         supportedLocales: ['en', 'de', 'es', 'fr', 'it'],
       },
     ],
+    ...sentryUpload,
   ],
   experiments: {
     typedRoutes: true,

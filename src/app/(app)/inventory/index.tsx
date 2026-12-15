@@ -6,6 +6,7 @@ import * as Haptics from 'expo-haptics';
 
 import { Chip } from '@/components/ui/chip';
 import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { categoryName } from '@/features/categories';
 import { useCategoryIndex } from '@/features/categories/queries';
@@ -195,11 +196,11 @@ function Separator() {
 
 function LoadingList() {
   return (
-    <View style={styles.content} accessibilityLabel="loading" accessibilityRole="progressbar">
+    <LoadingGroup style={styles.content}>
       {Array.from({ length: 6 }, (_, i) => (
         <Skeleton key={i} height={76} style={styles.skeletonRow} />
       ))}
-    </View>
+    </LoadingGroup>
   );
 }
 

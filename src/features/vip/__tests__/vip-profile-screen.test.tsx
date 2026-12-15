@@ -180,7 +180,7 @@ describe('VipProfileScreen', () => {
   it('zeigt beim Laden Platzhalter', async () => {
     mockVip = { data: undefined, isLoading: true, isError: false };
     await renderScreen(<VipProfileScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
   });
 
   it('leitet zur Community-Übersicht, wenn der Bereich aus ist', async () => {

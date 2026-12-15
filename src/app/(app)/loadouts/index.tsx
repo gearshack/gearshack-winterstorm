@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 
 import { EmptyState } from '@/components/ui/empty-state';
+import { LoadingGroup } from '@/components/ui/loading-group';
 import { Skeleton } from '@/components/ui/skeleton';
 import { LoadoutRow } from '@/features/loadouts/components/loadout-row';
 import { useLoadoutTags } from '@/features/loadouts/labels';
@@ -55,11 +56,11 @@ export default function LoadoutsScreen() {
       </Stack.Toolbar>
 
       {isLoading ? (
-        <View style={styles.content} accessibilityLabel="loading" accessibilityRole="progressbar">
+        <LoadingGroup style={styles.content}>
           {Array.from({ length: 5 }, (_, i) => (
             <Skeleton key={i} height={96} style={styles.skeletonRow} />
           ))}
-        </View>
+        </LoadingGroup>
       ) : isError && !loadouts ? (
         <EmptyState
           icon="warning"

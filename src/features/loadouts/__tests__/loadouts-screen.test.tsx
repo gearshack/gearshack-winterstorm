@@ -82,7 +82,7 @@ describe('LoadoutsScreen', () => {
   it('zeigt beim Laden Platzhalter statt einer leeren Liste', async () => {
     mockQuery = { data: undefined, isLoading: true, isError: false, isRefetching: false };
     await renderScreen(<LoadoutsScreen />);
-    expect(screen.getByLabelText('loading')).toBeTruthy();
+    expect(screen.getByLabelText('Loading...')).toBeTruthy();
     expect(screen.queryByText('No loadouts yet')).toBeNull();
   });
 });
