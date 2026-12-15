@@ -1,0 +1,6 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Gearshack utilise l'appareil photo pour que vous puissiez photographier votre matériel.",
+    "NSPhotoLibraryUsageDescription": "Gearshack accède à vos photos pour que vous puissiez ajouter des images de votre matériel."
+  }
+}

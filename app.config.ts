@@ -9,6 +9,10 @@ import type { ExpoConfig } from 'expo/config';
  */
 const BUNDLE_ID = 'app.gearshack.app';
 
+/** Berechtigungstexte der Basissprache (Englisch). Übersetzungen liegen in src/i18n/native/*.json. */
+const CAMERA_PERMISSION = 'Gearshack uses the camera so you can take photos of your gear.';
+const PHOTOS_PERMISSION = 'Gearshack accesses your photos so you can add pictures of your gear.';
+
 const config: ExpoConfig = {
   name: 'Gearshack',
   slug: 'gearshack',
@@ -37,8 +41,25 @@ const config: ExpoConfig = {
     },
     predictiveBackGestureEnabled: false,
   },
+  // Übersetzte Texte der Systemdialoge (Kamera, Fotos). Die Sprachen entsprechen den App-Sprachen.
+  locales: {
+    en: './src/i18n/native/en.json',
+    de: './src/i18n/native/de.json',
+    es: './src/i18n/native/es.json',
+    fr: './src/i18n/native/fr.json',
+    it: './src/i18n/native/it.json',
+  },
   plugins: [
     'expo-router',
+    [
+      'expo-image-picker',
+      {
+        photosPermission: PHOTOS_PERMISSION,
+        cameraPermission: CAMERA_PERMISSION,
+        // Nur Fotos, kein Video: so fragt die App nie nach dem Mikrofon.
+        microphonePermission: false,
+      },
+    ],
     [
       'expo-splash-screen',
       {

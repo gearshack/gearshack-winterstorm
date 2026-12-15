@@ -6,17 +6,19 @@ bleibt Quelle für Daten, Backend und Texte.
 
 ## Stand
 
-Dieses Repo enthält das **Grundgerüst**:
+Dieses Repo enthält das **Grundgerüst** und den ersten Fachbereich **Inventar** (Plan und Fortschritt: [docs/ROADMAP.md](docs/ROADMAP.md)):
 
 - Projektstruktur, Navigation (Expo Router, Tab-Leiste mit Inventar, Loadouts, Trips, Community, Einstellungen)
 - Supabase-Client mit Session in der Keychain (verschlüsselter Speicher des Geräts)
 - Registrierung und Anmeldung per E-Mail und Passwort, Magic Link, Google und Sign in with Apple, Passwort-vergessen
 - Mehrsprachigkeit in den 5 Sprachen der Web-App (en, de, es, fr, it), folgt der Gerätesprache
 - Design-Tokens und Schriften aus dem Web-Design („Topographic Journal“), helles und dunkles Theme
-- Die Tabs sind noch Platzhalter. Fachliche Screens kommen in späteren Schritten.
+- **Inventar:** Liste mit Suche, Filtern, Sortierung und Kennzahlen, Detailansicht, Anlegen und Bearbeiten
+  (Kategorie-Auswahl, Foto per Kamera oder Mediathek, Gewicht in der Einheit des Profils), Löschen, Favoriten
+- Loadouts, Trips, Community und die Einstellungen sind noch Platzhalter.
 
-Noch nicht enthalten: In-App-Kauf für das Abo, Push, Konto löschen in der App, Fehler-Tracking,
-die eigentlichen Funktionen (Inventar, Loadouts, Nachrichten, Social, Community, Angebote).
+Noch nicht enthalten: Loadouts, Trips, Nachrichten, Social, Community, Angebote, In-App-Kauf für das Abo,
+Push, Konto löschen in der App, Fehler-Tracking.
 
 ## Loslegen
 
@@ -60,8 +62,12 @@ src/
     auth/callback.tsx   Rückkehr-Link von Supabase (Magic Link, Google)
   components/           Gemeinsame Bausteine (ui/: Text, Button, Eingabefeld, …)
   features/auth/        Auth-Logik: Aktionen, Session, Validierung, Fehlertexte, Deep Links
+  features/categories/  Kategoriebaum (3 Ebenen), Namen je Sprache, Suche
+  features/inventory/   Ausrüstung: Datenmodell, Formularlogik, Filter/Sortierung, Abfragen, Komponenten
+  features/profile/     Profil und Einheiten (Gewicht, Währung)
   i18n/                 i18next, Übersetzungen in locales/*.json (en ist die Referenz)
-  lib/                  Umgebung, Supabase-Client, Schriften, React-Query
+  lib/                  Umgebung, Supabase-Client, API-Client (Bearer-Token), Formatierung, Einheiten, Bild-URLs
+  test/                 Hilfen für Tests (Render mit Safe Area, Router-Mock, Fixtures)
   theme/                Farben, Abstände, Typografie
 assets/images/          Icon, Splash, Logo (vorläufig aus dem Web-Logo abgeleitet)
 docs/SETUP.md           Einrichtung von Supabase, Apple, Google, EAS
@@ -76,5 +82,14 @@ docs/SETUP.md           Einrichtung von Supabase, Apple, Google, EAS
 - **Sprache:** Folgt der Systemsprache. Ein eigener Umschalter in der App ist nicht vorgesehen, die Einstellungen verlinken in die iOS-Spracheinstellung.
 - **Typisierte Routen:** `typedRoutes` ist aktiv. Die Typen entstehen erst beim Start des Dev-Servers (`.expo/types`), `npm run typecheck` ohne vorherigen Start prüft `href`-Strings daher nicht.
 - **Geheimnisse:** Nichts davon gehört ins Repo. `EXPO_PUBLIC_*` landet im App-Bundle und ist öffentlich lesbar, dort nie den Service-Role-Key eintragen.
+
+## Daten und Backend
+
+- **Direkt auf Supabase (unter RLS des Nutzers):** Inventar, Loadouts, Trips, Profil, Kategorien. Dafür reicht der anon-Key.
+- **Über die Web-API `/api/*`:** alles, was Server-Logik braucht (Foto-Upload zu Cloudflare Images, KI-Assistent,
+  Konto löschen, Stripe-Themen im Web). Der Client [`src/lib/api.ts`](src/lib/api.ts) sendet das Supabase-Access-Token als
+  Bearer-Token. Das Web-Backend braucht dafür die Token-Authentifizierung (Web-Repo, `docs/guides/mobile-app-api-auth.md`);
+  sie ist in `development` gemergt, **aber erst mit dem Release auf `main` und dem Vercel-Deploy in Produktion**.
+  Bis dahin schlägt der Foto-Upload gegen die Produktions-API mit 401 fehl.
 
 Für KI-Assistenten gelten zusätzlich die Hinweise in [AGENTS.md](AGENTS.md).

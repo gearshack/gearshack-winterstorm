@@ -1,0 +1,47 @@
+import { SymbolView, type SymbolViewProps } from 'expo-symbols';
+import type { ColorValue } from 'react-native';
+
+/** Alle in der App genutzten Symbole: SF Symbols auf iOS, Material Symbols auf Android. */
+const symbols = {
+  add: { ios: 'plus', android: 'add' },
+  back: { ios: 'chevron.left', android: 'arrow_back' },
+  camera: { ios: 'camera', android: 'photo_camera' },
+  check: { ios: 'checkmark', android: 'check' },
+  chevron: { ios: 'chevron.right', android: 'chevron_right' },
+  close: { ios: 'xmark', android: 'close' },
+  delete: { ios: 'trash', android: 'delete' },
+  edit: { ios: 'pencil', android: 'edit' },
+  filter: { ios: 'line.3.horizontal.decrease', android: 'filter_list' },
+  gear: { ios: 'backpack', android: 'backpack' },
+  link: { ios: 'link', android: 'link' },
+  photo: { ios: 'photo', android: 'image' },
+  search: { ios: 'magnifyingglass', android: 'search' },
+  sort: { ios: 'arrow.up.arrow.down', android: 'swap_vert' },
+  star: { ios: 'star', android: 'star' },
+  starFilled: { ios: 'star.fill', android: 'star' },
+  warning: { ios: 'exclamationmark.triangle', android: 'warning' },
+  weight: { ios: 'scalemass', android: 'scale' },
+} as const satisfies Record<string, { ios: string; android: string }>;
+
+export type IconName = keyof typeof symbols;
+
+export interface IconProps {
+  name: IconName;
+  size?: number;
+  color: ColorValue;
+  weight?: SymbolViewProps['weight'];
+}
+
+export function Icon({ name, size = 20, color, weight }: IconProps) {
+  const symbol = symbols[name];
+  return (
+    <SymbolView
+      name={symbol as unknown as SymbolViewProps['name']}
+      size={size}
+      tintColor={color}
+      weight={weight}
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+    />
+  );
+}

@@ -14,7 +14,9 @@ export default function AppTabsLayout() {
 
   return (
     <NativeTabs tintColor={palette.primary} backgroundColor={palette.background} indicatorColor={palette.primaryTint}>
-      <NativeTabs.Trigger name="index">
+      <NativeTabs.Trigger name="index" hidden />
+
+      <NativeTabs.Trigger name="inventory">
         <NativeTabs.Trigger.Label>{t('nav.inventory')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'shippingbox', selected: 'shippingbox.fill' }} md="inventory_2" />
       </NativeTabs.Trigger>

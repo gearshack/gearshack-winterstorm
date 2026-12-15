@@ -4,7 +4,17 @@
     "cancel": "Abbrechen",
     "error": "Etwas ist schief gelaufen",
     "tryAgain": "Erneut versuchen",
-    "close": "Schließen"
+    "close": "Schließen",
+    "back": "Zurück",
+    "save": "Speichern",
+    "saving": "Speichern…",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "retry": "Erneut versuchen",
+    "done": "Fertig",
+    "optional": "Optional",
+    "unknownError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "offline": "Keine Verbindung. Prüfe deine Internetverbindung und versuche es erneut."
   },
   "nav": {
     "inventory": "Inventar",
@@ -88,5 +98,167 @@
   "placeholder": {
     "title": "Kommt bald",
     "body": "{{section}} wird in einer der nächsten Phasen gebaut. Bis dahin findest du alles in der Web-App."
+  },
+  "inventory": {
+    "title": "Inventar",
+    "searchPlaceholder": "Ausrüstung suchen",
+    "add": "Ausrüstung hinzufügen",
+    "row": {
+      "openHint": "Öffnet die Details der Ausrüstung"
+    },
+    "summary": {
+      "items": "Einträge",
+      "pieces": "Stück",
+      "weight": "Gewicht",
+      "missingWeight": "{{missing}} ohne Gewicht, die Summe ist daher ein Mindestwert."
+    },
+    "filter": {
+      "all": "Alle",
+      "favourites": "Favoriten",
+      "allCategories": "Alle Kategorien",
+      "reset": "Filter zurücksetzen"
+    },
+    "sort": {
+      "label": "Sortieren",
+      "recent": "Zuletzt hinzugefügt",
+      "name": "Name",
+      "weightDesc": "Schwerste zuerst",
+      "weightAsc": "Leichteste zuerst",
+      "priceDesc": "Teuerste zuerst"
+    },
+    "status": {
+      "own": "Im Besitz",
+      "wishlist": "Wunschliste",
+      "lent": "Verliehen",
+      "sold": "Verkauft",
+      "retired": "Ausgemustert"
+    },
+    "condition": {
+      "new": "Neu",
+      "used": "Gebraucht",
+      "worn": "Abgenutzt"
+    },
+    "empty": {
+      "title": "Dein Rucksack ist leer",
+      "message": "Füge dein erstes Ausrüstungsteil hinzu, um dein Equipment im Blick zu behalten.",
+      "action": "Ausrüstung hinzufügen"
+    },
+    "emptyFiltered": {
+      "title": "Keine passende Ausrüstung",
+      "message": "Probiere eine andere Suche oder setze die Filter zurück."
+    },
+    "error": {
+      "title": "Ausrüstung konnte nicht geladen werden",
+      "message": "Dein Inventar ist sicher. Prüfe deine Verbindung und versuche es erneut."
+    },
+    "category": {
+      "title": "Kategorie",
+      "search": "Kategorien durchsuchen",
+      "noResults": "Keine Kategorien gefunden.",
+      "useThis": "„{{name}}“ verwenden",
+      "clear": "Kategorie entfernen"
+    },
+    "detail": {
+      "notFound": "Diese Ausrüstung gibt es nicht mehr.",
+      "favourite": "Zu Favoriten hinzufügen",
+      "unfavourite": "Aus Favoriten entfernen",
+      "edit": "Bearbeiten",
+      "delete": "Ausrüstung löschen",
+      "deleteTitle": "„{{name}}“ löschen?",
+      "deleteMessage": "Das entfernt sie aus deinem Inventar und aus allen Packlisten. Das lässt sich nicht rückgängig machen.",
+      "deleteFailed": "Die Ausrüstung konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "productLink": "Produktseite öffnen",
+      "sections": {
+        "specs": "Details",
+        "purchase": "Kauf",
+        "notes": "Notizen",
+        "description": "Beschreibung"
+      },
+      "fields": {
+        "weight": "Gewicht",
+        "quantity": "Anzahl",
+        "totalWeight": "Gesamtgewicht",
+        "condition": "Zustand",
+        "status": "Status",
+        "category": "Kategorie",
+        "model": "Modell",
+        "size": "Größe",
+        "color": "Farbe",
+        "volume": "Volumen",
+        "materials": "Materialien",
+        "price": "Kaufpreis",
+        "purchaseDate": "Gekauft am",
+        "retailer": "Händler"
+      },
+      "liters": "{{value}} l"
+    },
+    "form": {
+      "addTitle": "Neue Ausrüstung",
+      "editTitle": "Ausrüstung bearbeiten",
+      "discardTitle": "Änderungen verwerfen?",
+      "discardMessage": "Deine Änderungen wurden nicht gespeichert.",
+      "discard": "Verwerfen",
+      "keepEditing": "Weiter bearbeiten",
+      "saveFailed": "Speichern fehlgeschlagen. Bitte versuche es erneut.",
+      "sections": {
+        "basics": "Grunddaten",
+        "photo": "Foto",
+        "details": "Details",
+        "purchase": "Kauf",
+        "state": "Status",
+        "notes": "Notizen"
+      },
+      "fields": {
+        "name": "Name",
+        "brand": "Marke",
+        "model": "Modell",
+        "category": "Kategorie",
+        "weight": "Gewicht",
+        "quantity": "Anzahl",
+        "size": "Größe",
+        "color": "Farbe",
+        "volume": "Volumen",
+        "materials": "Materialien",
+        "price": "Kaufpreis",
+        "currency": "Währung",
+        "purchaseDate": "Kaufdatum",
+        "retailer": "Händler",
+        "productUrl": "Produktlink",
+        "condition": "Zustand",
+        "status": "Status",
+        "favourite": "Favorit",
+        "description": "Beschreibung",
+        "notes": "Notizen"
+      },
+      "placeholders": {
+        "name": "z. B. Hornet 2P",
+        "brand": "z. B. NEMO",
+        "category": "Kategorie wählen",
+        "purchaseDate": "Datum wählen",
+        "productUrl": "https://"
+      },
+      "clearDate": "Datum entfernen",
+      "errors": {
+        "nameRequired": "Bitte gib einen Namen ein.",
+        "nameTooLong": "Der Name ist zu lang (höchstens 200 Zeichen).",
+        "weightInvalid": "Gib das Gewicht als Zahl ein, z. B. 850.",
+        "weightTooLarge": "Dieses Gewicht ist zu groß.",
+        "priceInvalid": "Gib den Preis als Zahl ein, z. B. 129,90.",
+        "quantityInvalid": "Gib eine ganze Zahl von 1 bis 999 ein.",
+        "volumeInvalid": "Gib das Volumen in Litern als Zahl ein.",
+        "urlInvalid": "Gib eine Webadresse ein, die mit https:// beginnt."
+      },
+      "photo": {
+        "add": "Foto hinzufügen",
+        "change": "Foto ändern",
+        "remove": "Foto entfernen",
+        "camera": "Foto aufnehmen",
+        "library": "Aus Mediathek wählen",
+        "uploading": "Foto wird hochgeladen…",
+        "uploadFailed": "Das Foto konnte nicht hochgeladen werden. Bitte versuche es erneut.",
+        "denied": "Gearshack braucht Zugriff auf deine Kamera oder Fotos.",
+        "openSettings": "Einstellungen öffnen"
+      }
+    }
   }
 }

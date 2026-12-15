@@ -11,6 +11,7 @@ Was außerhalb des Codes eingerichtet werden muss, damit Anmeldung und Build fun
 | `EXPO_PUBLIC_SUPABASE_URL`      | URL des Supabase-Projekts der Web-App                       |
 | `EXPO_PUBLIC_SUPABASE_ANON_KEY` | anon/publishable Key, derselbe wie `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
 | `EXPO_PUBLIC_API_URL`           | Web-Backend, Standard `https://gearshack.app`               |
+| `EXPO_PUBLIC_CF_IMAGES_ACCOUNT_HASH` | Account-Hash von Cloudflare Images, derselbe wie `NEXT_PUBLIC_CF_IMAGES_ACCOUNT_HASH` der Web-App (steckt in jeder Bild-URL, ist nicht geheim). Ohne ihn zeigt die App Platzhalter statt Fotos. |
 
 Für Cloud-Builds dieselben Werte als EAS-Umgebungsvariablen anlegen
 (`npx eas-cli@latest env:create`), je Umgebung (development, preview, production).

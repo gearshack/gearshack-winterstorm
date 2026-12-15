@@ -4,7 +4,17 @@
     "cancel": "Cancelar",
     "error": "Algo ha salido mal",
     "tryAgain": "Intentar de nuevo",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "back": "Atrás",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "retry": "Reintentar",
+    "done": "Listo",
+    "optional": "Opcional",
+    "unknownError": "Algo salió mal. Inténtalo de nuevo.",
+    "offline": "Sin conexión. Comprueba tu internet e inténtalo de nuevo."
   },
   "nav": {
     "inventory": "Inventario",
@@ -88,5 +98,167 @@
   "placeholder": {
     "title": "Próximamente",
     "body": "{{section}} se construirá en una de las próximas fases. Hasta entonces encontrarás todo en la app web."
+  },
+  "inventory": {
+    "title": "Inventario",
+    "searchPlaceholder": "Buscar equipo",
+    "add": "Añadir equipo",
+    "row": {
+      "openHint": "Abre los detalles del equipo"
+    },
+    "summary": {
+      "items": "Artículos",
+      "pieces": "Piezas",
+      "weight": "Peso",
+      "missingWeight": "{{missing}} sin peso, por lo que el total es un mínimo."
+    },
+    "filter": {
+      "all": "Todos",
+      "favourites": "Favoritos",
+      "allCategories": "Todas las categorías",
+      "reset": "Quitar filtros"
+    },
+    "sort": {
+      "label": "Ordenar",
+      "recent": "Añadidos recientemente",
+      "name": "Nombre",
+      "weightDesc": "Más pesados primero",
+      "weightAsc": "Más ligeros primero",
+      "priceDesc": "Más caros primero"
+    },
+    "status": {
+      "own": "En propiedad",
+      "wishlist": "Lista de deseos",
+      "lent": "Prestado",
+      "sold": "Vendido",
+      "retired": "Retirado"
+    },
+    "condition": {
+      "new": "Nuevo",
+      "used": "Usado",
+      "worn": "Desgastado"
+    },
+    "empty": {
+      "title": "Tu mochila está vacía",
+      "message": "Añade tu primer equipo para empezar a controlar tu material.",
+      "action": "Añadir equipo"
+    },
+    "emptyFiltered": {
+      "title": "Ningún equipo coincide",
+      "message": "Prueba otra búsqueda o quita los filtros."
+    },
+    "error": {
+      "title": "No se pudo cargar tu equipo",
+      "message": "Tu inventario está a salvo. Comprueba tu conexión e inténtalo de nuevo."
+    },
+    "category": {
+      "title": "Categoría",
+      "search": "Buscar categorías",
+      "noResults": "No se encontraron categorías.",
+      "useThis": "Usar «{{name}}»",
+      "clear": "Quitar categoría"
+    },
+    "detail": {
+      "notFound": "Este equipo ya no existe.",
+      "favourite": "Añadir a favoritos",
+      "unfavourite": "Quitar de favoritos",
+      "edit": "Editar",
+      "delete": "Eliminar equipo",
+      "deleteTitle": "¿Eliminar «{{name}}»?",
+      "deleteMessage": "Se quitará de tu inventario y de todas tus listas de equipaje. No se puede deshacer.",
+      "deleteFailed": "No se pudo eliminar el equipo. Inténtalo de nuevo.",
+      "productLink": "Abrir página del producto",
+      "sections": {
+        "specs": "Detalles",
+        "purchase": "Compra",
+        "notes": "Notas",
+        "description": "Descripción"
+      },
+      "fields": {
+        "weight": "Peso",
+        "quantity": "Cantidad",
+        "totalWeight": "Peso total",
+        "condition": "Estado",
+        "status": "Situación",
+        "category": "Categoría",
+        "model": "Modelo",
+        "size": "Talla",
+        "color": "Color",
+        "volume": "Volumen",
+        "materials": "Materiales",
+        "price": "Precio de compra",
+        "purchaseDate": "Comprado el",
+        "retailer": "Tienda"
+      },
+      "liters": "{{value}} L"
+    },
+    "form": {
+      "addTitle": "Nuevo equipo",
+      "editTitle": "Editar equipo",
+      "discardTitle": "¿Descartar los cambios?",
+      "discardMessage": "Tus cambios no se han guardado.",
+      "discard": "Descartar",
+      "keepEditing": "Seguir editando",
+      "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+      "sections": {
+        "basics": "Datos básicos",
+        "photo": "Foto",
+        "details": "Detalles",
+        "purchase": "Compra",
+        "state": "Situación",
+        "notes": "Notas"
+      },
+      "fields": {
+        "name": "Nombre",
+        "brand": "Marca",
+        "model": "Modelo",
+        "category": "Categoría",
+        "weight": "Peso",
+        "quantity": "Cantidad",
+        "size": "Talla",
+        "color": "Color",
+        "volume": "Volumen",
+        "materials": "Materiales",
+        "price": "Precio de compra",
+        "currency": "Moneda",
+        "purchaseDate": "Fecha de compra",
+        "retailer": "Tienda",
+        "productUrl": "Enlace del producto",
+        "condition": "Estado",
+        "status": "Situación",
+        "favourite": "Favorito",
+        "description": "Descripción",
+        "notes": "Notas"
+      },
+      "placeholders": {
+        "name": "p. ej. Hornet 2P",
+        "brand": "p. ej. NEMO",
+        "category": "Elige una categoría",
+        "purchaseDate": "Elige una fecha",
+        "productUrl": "https://"
+      },
+      "clearDate": "Quitar fecha",
+      "errors": {
+        "nameRequired": "Introduce un nombre.",
+        "nameTooLong": "El nombre es demasiado largo (máximo 200 caracteres).",
+        "weightInvalid": "Introduce el peso como número, p. ej. 850.",
+        "weightTooLarge": "Ese peso es demasiado grande.",
+        "priceInvalid": "Introduce el precio como número, p. ej. 129,90.",
+        "quantityInvalid": "Introduce un número entero del 1 al 999.",
+        "volumeInvalid": "Introduce el volumen en litros como número.",
+        "urlInvalid": "Introduce una dirección web que empiece por https://"
+      },
+      "photo": {
+        "add": "Añadir foto",
+        "change": "Cambiar foto",
+        "remove": "Quitar foto",
+        "camera": "Hacer una foto",
+        "library": "Elegir de la fototeca",
+        "uploading": "Subiendo foto…",
+        "uploadFailed": "No se pudo subir la foto. Inténtalo de nuevo.",
+        "denied": "Gearshack necesita acceso a tu cámara o fotos.",
+        "openSettings": "Abrir ajustes"
+      }
+    }
   }
 }

@@ -4,7 +4,17 @@
     "cancel": "Cancel",
     "error": "Something went wrong",
     "tryAgain": "Try Again",
-    "close": "Close"
+    "close": "Close",
+    "back": "Back",
+    "save": "Save",
+    "saving": "Saving…",
+    "delete": "Delete",
+    "edit": "Edit",
+    "retry": "Try again",
+    "done": "Done",
+    "optional": "Optional",
+    "unknownError": "Something went wrong. Please try again.",
+    "offline": "No connection. Check your internet and try again."
   },
   "nav": {
     "inventory": "Inventory",
@@ -88,5 +98,167 @@
   "placeholder": {
     "title": "Coming soon",
     "body": "{{section}} will be built in an upcoming phase. Until then you'll find everything in the web app."
+  },
+  "inventory": {
+    "title": "Inventory",
+    "searchPlaceholder": "Search gear",
+    "add": "Add gear",
+    "row": {
+      "openHint": "Opens the gear details"
+    },
+    "summary": {
+      "items": "Items",
+      "pieces": "Pieces",
+      "weight": "Weight",
+      "missingWeight": "{{missing}} without weight, so the total is a minimum."
+    },
+    "filter": {
+      "all": "All",
+      "favourites": "Favourites",
+      "allCategories": "All categories",
+      "reset": "Clear filters"
+    },
+    "sort": {
+      "label": "Sort",
+      "recent": "Recently added",
+      "name": "Name",
+      "weightDesc": "Heaviest first",
+      "weightAsc": "Lightest first",
+      "priceDesc": "Most expensive first"
+    },
+    "status": {
+      "own": "Owned",
+      "wishlist": "Wishlist",
+      "lent": "Lent out",
+      "sold": "Sold",
+      "retired": "Retired"
+    },
+    "condition": {
+      "new": "New",
+      "used": "Used",
+      "worn": "Worn"
+    },
+    "empty": {
+      "title": "Your pack is empty",
+      "message": "Add your first piece of gear to start tracking your kit.",
+      "action": "Add gear"
+    },
+    "emptyFiltered": {
+      "title": "No matching gear",
+      "message": "Try a different search or clear the filters."
+    },
+    "error": {
+      "title": "Couldn't load your gear",
+      "message": "Your inventory is safe. Check your connection and try again."
+    },
+    "category": {
+      "title": "Category",
+      "search": "Search categories",
+      "noResults": "No categories found.",
+      "useThis": "Use “{{name}}”",
+      "clear": "Remove category"
+    },
+    "detail": {
+      "notFound": "This gear no longer exists.",
+      "favourite": "Add to favourites",
+      "unfavourite": "Remove from favourites",
+      "edit": "Edit",
+      "delete": "Delete gear",
+      "deleteTitle": "Delete “{{name}}”?",
+      "deleteMessage": "This removes it from your inventory and from all your loadouts. This can't be undone.",
+      "deleteFailed": "Couldn't delete this gear. Please try again.",
+      "productLink": "Open product page",
+      "sections": {
+        "specs": "Details",
+        "purchase": "Purchase",
+        "notes": "Notes",
+        "description": "Description"
+      },
+      "fields": {
+        "weight": "Weight",
+        "quantity": "Quantity",
+        "totalWeight": "Total weight",
+        "condition": "Condition",
+        "status": "Status",
+        "category": "Category",
+        "model": "Model",
+        "size": "Size",
+        "color": "Colour",
+        "volume": "Volume",
+        "materials": "Materials",
+        "price": "Price paid",
+        "purchaseDate": "Purchased",
+        "retailer": "Retailer"
+      },
+      "liters": "{{value}} L"
+    },
+    "form": {
+      "addTitle": "New gear",
+      "editTitle": "Edit gear",
+      "discardTitle": "Discard changes?",
+      "discardMessage": "Your changes haven't been saved.",
+      "discard": "Discard",
+      "keepEditing": "Keep editing",
+      "saveFailed": "Couldn't save. Please try again.",
+      "sections": {
+        "basics": "Basics",
+        "photo": "Photo",
+        "details": "Details",
+        "purchase": "Purchase",
+        "state": "Status",
+        "notes": "Notes"
+      },
+      "fields": {
+        "name": "Name",
+        "brand": "Brand",
+        "model": "Model",
+        "category": "Category",
+        "weight": "Weight",
+        "quantity": "Quantity",
+        "size": "Size",
+        "color": "Colour",
+        "volume": "Volume",
+        "materials": "Materials",
+        "price": "Price paid",
+        "currency": "Currency",
+        "purchaseDate": "Purchase date",
+        "retailer": "Retailer",
+        "productUrl": "Product link",
+        "condition": "Condition",
+        "status": "Status",
+        "favourite": "Favourite",
+        "description": "Description",
+        "notes": "Notes"
+      },
+      "placeholders": {
+        "name": "e.g. Hornet 2P",
+        "brand": "e.g. NEMO",
+        "category": "Choose a category",
+        "purchaseDate": "Choose a date",
+        "productUrl": "https://"
+      },
+      "clearDate": "Remove date",
+      "errors": {
+        "nameRequired": "Please enter a name.",
+        "nameTooLong": "The name is too long (200 characters at most).",
+        "weightInvalid": "Enter a weight as a number, e.g. 850.",
+        "weightTooLarge": "That weight is too large.",
+        "priceInvalid": "Enter a price as a number, e.g. 129.90.",
+        "quantityInvalid": "Enter a whole number from 1 to 999.",
+        "volumeInvalid": "Enter a volume in litres as a number.",
+        "urlInvalid": "Enter a web address starting with https://"
+      },
+      "photo": {
+        "add": "Add photo",
+        "change": "Change photo",
+        "remove": "Remove photo",
+        "camera": "Take photo",
+        "library": "Choose from library",
+        "uploading": "Uploading photo…",
+        "uploadFailed": "The photo couldn't be uploaded. Please try again.",
+        "denied": "Gearshack needs access to your camera or photos.",
+        "openSettings": "Open settings"
+      }
+    }
   }
 }

@@ -12,9 +12,11 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style'> {
   error?: string;
   /** Blendet für Passwortfelder einen Anzeigen/Verbergen-Schalter ein. */
   revealable?: boolean;
+  /** Kurzer Zusatz rechts im Feld, z. B. die Einheit "g". */
+  suffix?: string;
 }
 
-export function TextField({ label, error, revealable = false, secureTextEntry, ...inputProps }: TextFieldProps) {
+export function TextField({ label, error, revealable = false, suffix, secureTextEntry, ...inputProps }: TextFieldProps) {
   const palette = usePalette();
   const { t } = useTranslation();
   const [revealed, setRevealed] = useState(false);
@@ -43,8 +45,18 @@ export function TextField({ label, error, revealable = false, secureTextEntry, .
             setFocused(false);
             inputProps.onBlur?.(event);
           }}
-          style={[styles.input, typeScale.body, { color: palette.text, fontFamily: fontFamily.sans }]}
+          style={[
+            styles.input,
+            typeScale.body,
+            { color: palette.text, fontFamily: fontFamily.sans },
+            inputProps.multiline && styles.multiline,
+          ]}
         />
+        {suffix ? (
+          <Text variant="bodySm" tone="muted">
+            {suffix}
+          </Text>
+        ) : null}
         {secureTextEntry && revealable ? (
           <Pressable
             accessibilityRole="button"
@@ -79,4 +91,5 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   input: { flex: 1, paddingVertical: spacing.sm },
+  multiline: { minHeight: 96, textAlignVertical: 'top' },
 });

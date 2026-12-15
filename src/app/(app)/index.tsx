@@ -1,8 +1,6 @@
-import { useTranslation } from 'react-i18next';
+import { Redirect } from 'expo-router';
 
-import { PlaceholderScreen } from '@/components/placeholder-screen';
-
-export default function InventoryScreen() {
-  const { t } = useTranslation();
-  return <PlaceholderScreen section={t('nav.inventory')} />;
+/** Der Einstieg "/" führt in den ersten Tab. */
+export default function AppIndex() {
+  return <Redirect href="/inventory" />;
 }
