@@ -1,0 +1,92 @@
+{
+  "common": {
+    "loading": "Caricamento...",
+    "cancel": "Annulla",
+    "error": "Qualcosa è andato storto",
+    "tryAgain": "Riprova",
+    "close": "Chiudi"
+  },
+  "nav": {
+    "inventory": "Inventario",
+    "loadouts": "Configurazioni",
+    "trips": "Viaggi",
+    "community": "Community",
+    "settings": "Impostazioni",
+    "signOut": "Esci"
+  },
+  "auth": {
+    "loginTitle": "Di nuovo qui",
+    "loginSubtitle": "Accedi per consultare l'inventario della tua attrezzatura",
+    "registerTitle": "Crea il tuo account",
+    "registerSubtitle": "Inizia oggi a organizzare la tua attrezzatura outdoor",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "confirmPasswordLabel": "Conferma password",
+    "loginButton": "Accedi",
+    "registerButton": "Crea account",
+    "forgotPassword": "Password dimenticata?",
+    "noAccount": "Non hai un account?",
+    "hasAccount": "Hai già un account?",
+    "signUpLink": "Registrati",
+    "signInLink": "Accedi",
+    "backToSignIn": "Torna all'accesso",
+    "orDivider": "oppure",
+    "googleButton": "Continua con Google",
+    "showPassword": "Mostra la password",
+    "hidePassword": "Nascondi la password",
+    "emailPlaceholder": "tu@esempio.com",
+    "createPasswordPlaceholder": "Scegli una password",
+    "enterPasswordPlaceholder": "Inserisci la password",
+    "confirmPasswordPlaceholder": "Conferma la password",
+    "confirmation": {
+      "checkEmail": "Controlla la tua email",
+      "sentTo": "Abbiamo inviato un link di conferma a {{email}}. Clicca sul link per verificare la tua email e completare la registrazione."
+    },
+    "magicLink": {
+      "link": "Ricevi invece un link di accesso via email",
+      "title": "Link di accesso",
+      "description": "Inserisci la tua email e ti inviamo un link per accedere senza password.",
+      "send": "Invia il link di accesso",
+      "checkEmail": "Controlla la tua email",
+      "instructions": "Se esiste un account con quell'email, ti abbiamo inviato un link di accesso. Aprilo su questo dispositivo."
+    },
+    "passwordReset": {
+      "title": "Password dimenticata?",
+      "description": "Inserisci la tua email e ti inviamo le istruzioni per reimpostarla.",
+      "sendResetLink": "Invia il link di reimpostazione",
+      "checkEmail": "Controlla la tua email",
+      "instructions": "Se esiste un account con quell'email, abbiamo inviato le istruzioni per reimpostare la password.",
+      "webNotice": "Il link si apre nel browser. Lì imposti una nuova password e poi accedi qui.",
+      "passwordsDoNotMatch": "Le password non corrispondono",
+      "passwordTooShort": "La password deve contenere almeno 8 caratteri"
+    },
+    "errors": {
+      "invalidEmail": "Inserisci un indirizzo email valido",
+      "invalidPassword": "La password deve contenere almeno 8 caratteri",
+      "passwordRequired": "La password è obbligatoria",
+      "invalidCredentials": "Email o password non validi. Riprova.",
+      "emailNotConfirmed": "Controlla la tua email e clicca sul link di conferma prima di accedere.",
+      "loginFailed": "Accesso non riuscito. Controlla le tue credenziali.",
+      "registerFailed": "Registrazione non riuscita. Riprova.",
+      "emailInUse": "Questa email è già registrata",
+      "weakPassword": "La password è troppo debole",
+      "signInFailed": "Accesso non riuscito",
+      "rateLimited": "Troppi tentativi. Attendi un momento e riprova.",
+      "network": "Impossibile raggiungere il server. Controlla la connessione a internet."
+    }
+  },
+  "settings": {
+    "account": "Account",
+    "signedInAs": "Accesso effettuato come",
+    "language": "Lingua",
+    "languageHint": "Gearshack usa la lingua del dispositivo. Puoi cambiarla per questa app nelle impostazioni di sistema.",
+    "openSystemSettings": "Apri le impostazioni di sistema",
+    "about": "Informazioni",
+    "version": "Versione",
+    "signOutError": "Disconnessione non riuscita. Riprova."
+  },
+  "placeholder": {
+    "title": "Presto disponibile",
+    "body": "{{section}} verrà realizzato in una delle prossime fasi. Fino ad allora trovi tutto nell'app web."
+  }
+}

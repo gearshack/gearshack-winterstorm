@@ -1,0 +1,92 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "cancel": "Cancelar",
+    "error": "Algo ha salido mal",
+    "tryAgain": "Intentar de nuevo",
+    "close": "Cerrar"
+  },
+  "nav": {
+    "inventory": "Inventario",
+    "loadouts": "Equipos",
+    "trips": "Viajes",
+    "community": "Comunidad",
+    "settings": "Ajustes",
+    "signOut": "Cerrar sesión"
+  },
+  "auth": {
+    "loginTitle": "Hola de nuevo",
+    "loginSubtitle": "Inicia sesión para acceder a tu inventario de material",
+    "registerTitle": "Crea tu cuenta",
+    "registerSubtitle": "Empieza hoy a organizar tu material outdoor",
+    "emailLabel": "Email",
+    "passwordLabel": "Contraseña",
+    "confirmPasswordLabel": "Confirmar la contraseña",
+    "loginButton": "Iniciar sesión",
+    "registerButton": "Crear cuenta",
+    "forgotPassword": "¿Has olvidado tu contraseña?",
+    "noAccount": "¿Aún no tienes cuenta?",
+    "hasAccount": "¿Ya tienes cuenta?",
+    "signUpLink": "Registrarse",
+    "signInLink": "Iniciar sesión",
+    "backToSignIn": "Volver al inicio de sesión",
+    "orDivider": "o",
+    "googleButton": "Continuar con Google",
+    "showPassword": "Mostrar la contraseña",
+    "hidePassword": "Ocultar la contraseña",
+    "emailPlaceholder": "tu@ejemplo.com",
+    "createPasswordPlaceholder": "Crea una contraseña",
+    "enterPasswordPlaceholder": "Introduce tu contraseña",
+    "confirmPasswordPlaceholder": "Confirma tu contraseña",
+    "confirmation": {
+      "checkEmail": "Revisa tu correo",
+      "sentTo": "Hemos enviado un enlace de confirmación a {{email}}. Haz clic en el enlace para verificar tu correo y completar el registro."
+    },
+    "magicLink": {
+      "link": "Enviarme un enlace de acceso por correo",
+      "title": "Enlace de acceso",
+      "description": "Introduce tu correo y te enviaremos un enlace para iniciar sesión sin contraseña.",
+      "send": "Enviar el enlace de acceso",
+      "checkEmail": "Revisa tu correo",
+      "instructions": "Si existe una cuenta con ese correo, te hemos enviado un enlace de acceso. Ábrelo en este dispositivo."
+    },
+    "passwordReset": {
+      "title": "¿Has olvidado tu contraseña?",
+      "description": "Introduce tu correo y te enviaremos las instrucciones para restablecerla.",
+      "sendResetLink": "Enviar el enlace de restablecimiento",
+      "checkEmail": "Revisa tu correo",
+      "instructions": "Si existe una cuenta con ese correo, hemos enviado las instrucciones para restablecer la contraseña.",
+      "webNotice": "El enlace se abre en el navegador. Allí estableces una contraseña nueva y después inicias sesión aquí.",
+      "passwordsDoNotMatch": "Las contraseñas no coinciden",
+      "passwordTooShort": "La contraseña debe tener al menos 8 caracteres"
+    },
+    "errors": {
+      "invalidEmail": "Introduce una dirección de correo válida",
+      "invalidPassword": "La contraseña debe tener al menos 8 caracteres",
+      "passwordRequired": "La contraseña es obligatoria",
+      "invalidCredentials": "Correo o contraseña incorrectos. Vuelve a intentarlo.",
+      "emailNotConfirmed": "Revisa tu correo y haz clic en el enlace de confirmación antes de iniciar sesión.",
+      "loginFailed": "No se ha podido iniciar sesión. Comprueba tus datos de acceso.",
+      "registerFailed": "No se ha podido completar el registro. Vuelve a intentarlo.",
+      "emailInUse": "Este correo ya está registrado",
+      "weakPassword": "La contraseña es demasiado débil",
+      "signInFailed": "No se ha podido iniciar sesión",
+      "rateLimited": "Demasiados intentos. Espera un momento y vuelve a intentarlo.",
+      "network": "No se puede conectar con el servidor. Comprueba tu conexión a internet."
+    }
+  },
+  "settings": {
+    "account": "Cuenta",
+    "signedInAs": "Sesión iniciada como",
+    "language": "Idioma",
+    "languageHint": "Gearshack usa el idioma de tu dispositivo. Puedes cambiarlo para esta app en los ajustes del sistema.",
+    "openSystemSettings": "Abrir los ajustes del sistema",
+    "about": "Acerca de",
+    "version": "Versión",
+    "signOutError": "No se ha podido cerrar la sesión. Vuelve a intentarlo."
+  },
+  "placeholder": {
+    "title": "Próximamente",
+    "body": "{{section}} se construirá en una de las próximas fases. Hasta entonces encontrarás todo en la app web."
+  }
+}
