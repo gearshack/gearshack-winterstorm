@@ -1,0 +1,94 @@
+{
+  "common": {
+    "loading": "Chargement...",
+    "cancel": "Annuler",
+    "error": "Une erreur s'est produite",
+    "tryAgain": "Réessayer",
+    "close": "Fermer"
+  },
+  "nav": {
+    "inventory": "Inventaire",
+    "loadouts": "Configurations",
+    "trips": "Sorties",
+    "community": "Communauté",
+    "settings": "Paramètres",
+    "signOut": "Déconnexion"
+  },
+  "auth": {
+    "loginTitle": "Content de vous revoir",
+    "loginSubtitle": "Connectez-vous pour accéder à votre inventaire de matériel",
+    "registerTitle": "Créez votre compte",
+    "registerSubtitle": "Commencez à organiser votre matériel outdoor dès aujourd'hui",
+    "signupDisabledNotice": "Les nouvelles inscriptions ne sont pas encore ouvertes. Rejoignez la liste d'attente et nous vous préviendrons dès que vous pourrez créer un compte.",
+    "waitlistLink": "Rejoindre la liste d'attente",
+    "emailLabel": "Email",
+    "passwordLabel": "Mot de passe",
+    "confirmPasswordLabel": "Confirmer le mot de passe",
+    "loginButton": "Se connecter",
+    "registerButton": "Créer un compte",
+    "forgotPassword": "Mot de passe oublié ?",
+    "noAccount": "Vous n'avez pas de compte ?",
+    "hasAccount": "Vous avez déjà un compte ?",
+    "signUpLink": "S'inscrire",
+    "signInLink": "Se connecter",
+    "backToSignIn": "Retour à la connexion",
+    "orDivider": "ou",
+    "googleButton": "Continuer avec Google",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
+    "emailPlaceholder": "vous@exemple.com",
+    "createPasswordPlaceholder": "Créez un mot de passe",
+    "enterPasswordPlaceholder": "Entrez votre mot de passe",
+    "confirmPasswordPlaceholder": "Confirmez votre mot de passe",
+    "confirmation": {
+      "checkEmail": "Consultez votre email",
+      "sentTo": "Nous avons envoyé un lien de confirmation à {{email}}. Veuillez cliquer sur ce lien pour vérifier votre email et terminer votre inscription."
+    },
+    "magicLink": {
+      "link": "Recevoir plutôt un lien de connexion par email",
+      "title": "Lien de connexion",
+      "description": "Saisissez votre email et nous vous enverrons un lien pour vous connecter sans mot de passe.",
+      "send": "Envoyer le lien de connexion",
+      "checkEmail": "Consultez votre email",
+      "instructions": "Si un compte existe avec cet email, nous vous avons envoyé un lien de connexion. Ouvrez-le sur cet appareil."
+    },
+    "passwordReset": {
+      "title": "Mot de passe oublié ?",
+      "description": "Saisissez votre email et nous vous enverrons les instructions de réinitialisation.",
+      "sendResetLink": "Envoyer le lien de réinitialisation",
+      "checkEmail": "Consultez votre email",
+      "instructions": "Si un compte existe avec cet email, nous avons envoyé les instructions de réinitialisation du mot de passe.",
+      "webNotice": "Le lien s'ouvre dans votre navigateur. Vous y définissez un nouveau mot de passe, puis vous vous connectez ici.",
+      "passwordsDoNotMatch": "Les mots de passe ne correspondent pas",
+      "passwordTooShort": "Le mot de passe doit contenir au moins 8 caractères"
+    },
+    "errors": {
+      "invalidEmail": "Veuillez saisir une adresse email valide",
+      "invalidPassword": "Le mot de passe doit contenir au moins 8 caractères",
+      "passwordRequired": "Le mot de passe est requis",
+      "invalidCredentials": "Email ou mot de passe invalide. Veuillez réessayer.",
+      "emailNotConfirmed": "Veuillez vérifier votre email et cliquer sur le lien de confirmation avant de vous connecter.",
+      "loginFailed": "Échec de la connexion. Veuillez vérifier vos identifiants.",
+      "registerFailed": "Échec de l'inscription. Veuillez réessayer.",
+      "emailInUse": "Cet email est déjà enregistré",
+      "weakPassword": "Le mot de passe est trop faible",
+      "signInFailed": "Échec de la connexion",
+      "rateLimited": "Trop de tentatives. Veuillez patienter un instant, puis réessayer.",
+      "network": "Impossible de joindre le serveur. Veuillez vérifier votre connexion internet."
+    }
+  },
+  "settings": {
+    "account": "Compte",
+    "signedInAs": "Connecté en tant que",
+    "language": "Langue",
+    "languageHint": "Gearshack utilise la langue de votre appareil. Vous pouvez la modifier pour cette app dans les réglages système.",
+    "openSystemSettings": "Ouvrir les réglages système",
+    "about": "À propos",
+    "version": "Version",
+    "signOutError": "Échec de la déconnexion. Veuillez réessayer."
+  },
+  "placeholder": {
+    "title": "Bientôt disponible",
+    "body": "{{section}} sera développé dans une prochaine phase. D'ici là, vous trouverez tout dans l'application web."
+  }
+}

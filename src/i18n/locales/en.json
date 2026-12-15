@@ -1,0 +1,94 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "cancel": "Cancel",
+    "error": "Something went wrong",
+    "tryAgain": "Try Again",
+    "close": "Close"
+  },
+  "nav": {
+    "inventory": "Inventory",
+    "loadouts": "Loadouts",
+    "trips": "Trips",
+    "community": "Community",
+    "settings": "Settings",
+    "signOut": "Sign out"
+  },
+  "auth": {
+    "loginTitle": "Welcome Back",
+    "loginSubtitle": "Sign in to access your gear inventory",
+    "registerTitle": "Create Your Account",
+    "registerSubtitle": "Start organizing your outdoor gear today",
+    "signupDisabledNotice": "New signups aren't open yet. Join the waitlist and we'll let you know when you can create an account.",
+    "waitlistLink": "Join the waitlist",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "confirmPasswordLabel": "Confirm Password",
+    "loginButton": "Log In",
+    "registerButton": "Create Account",
+    "forgotPassword": "Forgot Password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?",
+    "signUpLink": "Sign up",
+    "signInLink": "Sign in",
+    "backToSignIn": "Back to Sign In",
+    "orDivider": "or",
+    "googleButton": "Continue with Google",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "emailPlaceholder": "you@example.com",
+    "createPasswordPlaceholder": "Create a password",
+    "enterPasswordPlaceholder": "Enter your password",
+    "confirmPasswordPlaceholder": "Confirm your password",
+    "confirmation": {
+      "checkEmail": "Check your email",
+      "sentTo": "We've sent a confirmation link to {{email}}. Please click the link to verify your email and complete your registration."
+    },
+    "magicLink": {
+      "link": "Email me a sign-in link instead",
+      "title": "Sign-in link",
+      "description": "Enter your email and we'll send you a link that signs you in without a password.",
+      "send": "Send sign-in link",
+      "checkEmail": "Check your email",
+      "instructions": "If an account exists with that email, we've sent you a sign-in link. Open it on this device."
+    },
+    "passwordReset": {
+      "title": "Forgot password?",
+      "description": "Enter your email and we'll send you reset instructions.",
+      "sendResetLink": "Send Reset Link",
+      "checkEmail": "Check your email",
+      "instructions": "If an account exists with that email, we've sent password reset instructions.",
+      "webNotice": "The link opens in your browser. There you set a new password, then sign in here.",
+      "passwordsDoNotMatch": "Passwords do not match",
+      "passwordTooShort": "Password must be at least 8 characters"
+    },
+    "errors": {
+      "invalidEmail": "Please enter a valid email address",
+      "invalidPassword": "Password must be at least 8 characters",
+      "passwordRequired": "Password is required",
+      "invalidCredentials": "Invalid email or password. Please try again.",
+      "emailNotConfirmed": "Please check your email and click the confirmation link before logging in.",
+      "loginFailed": "Login failed. Please check your credentials.",
+      "registerFailed": "Registration failed. Please try again.",
+      "emailInUse": "This email is already registered",
+      "weakPassword": "Password is too weak",
+      "signInFailed": "Sign in failed",
+      "rateLimited": "Too many attempts. Please wait a moment and try again.",
+      "network": "Can't reach the server. Please check your internet connection."
+    }
+  },
+  "settings": {
+    "account": "Account",
+    "signedInAs": "Signed in as",
+    "language": "Language",
+    "languageHint": "Gearshack uses your device language. You can change it for this app in the system settings.",
+    "openSystemSettings": "Open system settings",
+    "about": "About",
+    "version": "Version",
+    "signOutError": "Sign out failed. Please try again."
+  },
+  "placeholder": {
+    "title": "Coming soon",
+    "body": "{{section}} will be built in an upcoming phase. Until then you'll find everything in the web app."
+  }
+}
