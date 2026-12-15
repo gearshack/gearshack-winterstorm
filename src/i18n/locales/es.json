@@ -19,8 +19,6 @@
     "loginSubtitle": "Inicia sesión para acceder a tu inventario de material",
     "registerTitle": "Crea tu cuenta",
     "registerSubtitle": "Empieza hoy a organizar tu material outdoor",
-    "signupDisabledNotice": "Los registros aún no están abiertos. Apúntate a la lista de espera y te avisamos cuando puedas crear una cuenta.",
-    "waitlistLink": "Unirme a la lista de espera",
     "emailLabel": "Email",
     "passwordLabel": "Contraseña",
     "confirmPasswordLabel": "Confirmar la contraseña",

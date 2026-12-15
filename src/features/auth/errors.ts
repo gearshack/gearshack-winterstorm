@@ -12,8 +12,7 @@ export type AuthErrorKey =
   | 'auth.errors.weakPassword'
   | 'auth.errors.signInFailed'
   | 'auth.errors.rateLimited'
-  | 'auth.errors.network'
-  | 'auth.signupDisabledNotice';
+  | 'auth.errors.network';
 
 interface ErrorLike {
   code?: unknown;
@@ -41,8 +40,6 @@ export function mapAuthError(
       return 'auth.errors.emailInUse';
     case 'weak_password':
       return 'auth.errors.weakPassword';
-    case 'signup_disabled':
-      return 'auth.signupDisabledNotice';
     case 'over_request_rate_limit':
     case 'over_email_send_rate_limit':
       return 'auth.errors.rateLimited';

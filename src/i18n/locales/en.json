@@ -19,8 +19,6 @@
     "loginSubtitle": "Sign in to access your gear inventory",
     "registerTitle": "Create Your Account",
     "registerSubtitle": "Start organizing your outdoor gear today",
-    "signupDisabledNotice": "New signups aren't open yet. Join the waitlist and we'll let you know when you can create an account.",
-    "waitlistLink": "Join the waitlist",
     "emailLabel": "Email",
     "passwordLabel": "Password",
     "confirmPasswordLabel": "Confirm Password",

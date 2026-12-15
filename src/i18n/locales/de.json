@@ -19,8 +19,6 @@
     "loginSubtitle": "Melde dich an, um auf dein Ausrüstungsinventar zuzugreifen",
     "registerTitle": "Konto erstellen",
     "registerSubtitle": "Beginne noch heute, deine Outdoor-Ausrüstung zu organisieren",
-    "signupDisabledNotice": "Neue Registrierungen sind noch nicht freigeschaltet. Trag dich in die Warteliste ein und wir sagen dir Bescheid, sobald du einen Account erstellen kannst.",
-    "waitlistLink": "Zur Warteliste",
     "emailLabel": "E-Mail",
     "passwordLabel": "Passwort",
     "confirmPasswordLabel": "Passwort bestätigen",

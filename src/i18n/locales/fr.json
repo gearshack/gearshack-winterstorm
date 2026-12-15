@@ -19,8 +19,6 @@
     "loginSubtitle": "Connectez-vous pour accéder à votre inventaire de matériel",
     "registerTitle": "Créez votre compte",
     "registerSubtitle": "Commencez à organiser votre matériel outdoor dès aujourd'hui",
-    "signupDisabledNotice": "Les nouvelles inscriptions ne sont pas encore ouvertes. Rejoignez la liste d'attente et nous vous préviendrons dès que vous pourrez créer un compte.",
-    "waitlistLink": "Rejoindre la liste d'attente",
     "emailLabel": "Email",
     "passwordLabel": "Mot de passe",
     "confirmPasswordLabel": "Confirmer le mot de passe",

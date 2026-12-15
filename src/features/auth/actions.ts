@@ -62,7 +62,7 @@ export async function sendMagicLink(email: string): Promise<void> {
     email: email.trim(),
     options: {
       emailRedirectTo: getAuthRedirectUrl(),
-      // Konten entstehen nur über Registrierung, Apple oder Google (und dort unter dem public_signup-Gate).
+      // Konten entstehen nur über Registrierung, Apple oder Google, nicht über den Magic Link.
       shouldCreateUser: false,
     },
   });

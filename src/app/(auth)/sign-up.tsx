@@ -1,5 +1,4 @@
 import { Link } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -13,14 +12,11 @@ import { signInWithApple, signInWithGoogle, signUpWithPassword } from '@/feature
 import { AuthHeader } from '@/features/auth/components/auth-header';
 import { OrDivider, SocialButtons } from '@/features/auth/components/social-buttons';
 import { useAsyncAction } from '@/features/auth/use-async-action';
-import { usePublicSignupEnabled } from '@/features/auth/use-public-signup';
 import { signUpSchema, validate, type FieldErrors } from '@/features/auth/validation';
-import { env } from '@/lib/env';
 import { spacing } from '@/theme/tokens';
 
 export default function SignUpScreen() {
-  const { t, i18n } = useTranslation();
-  const { enabled: signupEnabled, isLoading: flagLoading } = usePublicSignupEnabled();
+  const { t } = useTranslation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -45,24 +41,6 @@ export default function SignUpScreen() {
     } finally {
       setSocialBusy(null);
     }
-  }
-
-  if (!flagLoading && !signupEnabled) {
-    return (
-      <Screen>
-        <AuthHeader title={t('auth.registerTitle')} />
-        <Notice tone="info" message={t('auth.signupDisabledNotice')} />
-        <Button
-          title={t('auth.waitlistLink')}
-          onPress={() => void WebBrowser.openBrowserAsync(`${env.apiUrl}/${i18n.language}/coming-soon`)}
-        />
-        <Link href="/sign-in" replace accessibilityRole="link">
-          <Text variant="bodySm" tone="primary">
-            {t('auth.backToSignIn')}
-          </Text>
-        </Link>
-      </Screen>
-    );
   }
 
   if (confirmationEmail) {

@@ -10,7 +10,7 @@ Dieses Repo enthält das **Grundgerüst**:
 
 - Projektstruktur, Navigation (Expo Router, Tab-Leiste mit Inventar, Loadouts, Trips, Community, Einstellungen)
 - Supabase-Client mit Session in der Keychain (verschlüsselter Speicher des Geräts)
-- Anmeldung per E-Mail und Passwort, Magic Link, Google und Sign in with Apple, Passwort-vergessen
+- Registrierung und Anmeldung per E-Mail und Passwort, Magic Link, Google und Sign in with Apple, Passwort-vergessen
 - Mehrsprachigkeit in den 5 Sprachen der Web-App (en, de, es, fr, it), folgt der Gerätesprache
 - Design-Tokens und Schriften aus dem Web-Design („Topographic Journal“), helles und dunkles Theme
 - Die Tabs sind noch Platzhalter. Fachliche Screens kommen in späteren Schritten.
@@ -71,7 +71,7 @@ docs/SETUP.md           Einrichtung von Supabase, Apple, Google, EAS
 
 - **Abo:** In der App nur über In-App-Kauf. Stripe bleibt im Web. Es gibt in der App keinen Link zum Bezahlen im Web.
 - **Anmeldung:** Sign in with Apple wird zusammen mit Google angeboten. Die App-Store-Richtlinie 4.8 verlangt bei Drittanbieter-Login eine gleichwertige, datensparsame Alternative.
-- **Registrierung:** Folgt dem Feature-Flag `public_signup` der Web-App. Ist es aus, zeigt die App stattdessen den Hinweis auf die Warteliste.
+- **Registrierung:** Offen für alle, die App prüft kein Feature-Flag. Die frühere Sperre `public_signup` der Web-App (nur für die Zeit vor dem Start) wird nicht mehr gebraucht.
 - **Passwort zurücksetzen:** Nutzt die bestehende Web-Route `/api/auth/forgot-password`. Der Link in der Mail öffnet die Web-Seite. Danach meldet man sich in der App neu an.
 - **Sprache:** Folgt der Systemsprache. Ein eigener Umschalter in der App ist nicht vorgesehen, die Einstellungen verlinken in die iOS-Spracheinstellung.
 - **Typisierte Routen:** `typedRoutes` ist aktiv. Die Typen entstehen erst beim Start des Dev-Servers (`.expo/types`), `npm run typecheck` ohne vorherigen Start prüft `href`-Strings daher nicht.

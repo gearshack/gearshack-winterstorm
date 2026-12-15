@@ -11,14 +11,12 @@ import { TextField } from '@/components/ui/text-field';
 import { signInWithApple, signInWithGoogle, signInWithPassword } from '@/features/auth/actions';
 import { AuthHeader } from '@/features/auth/components/auth-header';
 import { OrDivider, SocialButtons } from '@/features/auth/components/social-buttons';
-import { usePublicSignupEnabled } from '@/features/auth/use-public-signup';
 import { useAsyncAction } from '@/features/auth/use-async-action';
 import { signInSchema, validate, type FieldErrors } from '@/features/auth/validation';
 import { spacing } from '@/theme/tokens';
 
 export default function SignInScreen() {
   const { t } = useTranslation();
-  const { enabled: signupEnabled } = usePublicSignupEnabled();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fieldErrors, setFieldErrors] = useState<FieldErrors<'email' | 'password'>>({});
@@ -104,18 +102,14 @@ export default function SignInScreen() {
         </Link>
       </View>
 
-      {signupEnabled ? (
-        <Text variant="bodySm" tone="muted">
-          {t('auth.noAccount')}{' '}
-          <Link href="/sign-up" accessibilityRole="link">
-            <Text variant="bodySm" tone="primary">
-              {t('auth.signUpLink')}
-            </Text>
-          </Link>
-        </Text>
-      ) : (
-        <Notice tone="info" message={t('auth.signupDisabledNotice')} />
-      )}
+      <Text variant="bodySm" tone="muted">
+        {t('auth.noAccount')}{' '}
+        <Link href="/sign-up" accessibilityRole="link">
+          <Text variant="bodySm" tone="primary">
+            {t('auth.signUpLink')}
+          </Text>
+        </Link>
+      </Text>
     </Screen>
   );
 }

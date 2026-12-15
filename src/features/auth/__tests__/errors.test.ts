@@ -7,7 +7,6 @@ describe('mapAuthError', () => {
     ['user_already_exists', 'auth.errors.emailInUse'],
     ['email_exists', 'auth.errors.emailInUse'],
     ['weak_password', 'auth.errors.weakPassword'],
-    ['signup_disabled', 'auth.signupDisabledNotice'],
     ['over_request_rate_limit', 'auth.errors.rateLimited'],
     ['over_email_send_rate_limit', 'auth.errors.rateLimited'],
   ])('übersetzt Code %s', (code, expected) => {
