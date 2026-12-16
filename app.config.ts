@@ -116,6 +116,10 @@ const config: ExpoConfig = {
     typedRoutes: true,
     reactCompiler: true,
   },
+  // EAS-Projekt (Konto gearshack-app). Die Projekt-ID ist nicht geheim.
+  extra: {
+    eas: { projectId: '3750e8dd-bc17-4364-8d0c-d93f84145a8c' },
+  },
 };
 
 export default config;
