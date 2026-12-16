@@ -58,7 +58,7 @@ Jyn hat sie am 2026-12-15 bestätigt. Nach dem ersten Eintrag in App Store Conne
 
 Die App kann Abstürze und Fehler an Sentry melden (`src/lib/monitoring.ts`). Ohne Einrichtung bleibt es aus, die App läuft normal.
 
-1. In Sentry ein Projekt vom Typ „React Native“ anlegen und die DSN kopieren (öffentlich).
+1. Das Projekt `gearshack-ios` (Typ React Native) existiert seit 2026-12-16 in der Sentry-Organisation `gearshack` (EU-Region, `https://gearshack.sentry.io`); die DSN steht dort unter Projekteinstellungen > Client Keys und ist öffentlich.
 2. `EXPO_PUBLIC_SENTRY_DSN` als EAS-Umgebungsvariable für `preview` und `production` setzen. In Entwicklungs-Builds (`__DEV__`) meldet die App nie.
-3. Für lesbare Fehlerberichte (Quellkarten und Debug-Symbole beim Build hochladen) zusätzlich in EAS setzen: `SENTRY_ORG` und `SENTRY_PROJECT` (Umgebungsvariablen) sowie `SENTRY_AUTH_TOKEN` (**Geheimnis**, nur EAS, nie im Repo). Ohne `SENTRY_ORG`/`SENTRY_PROJECT` wird der Upload-Schritt gar nicht in das Xcode-Projekt aufgenommen.
+3. Für lesbare Fehlerberichte (Quellkarten und Debug-Symbole beim Build hochladen) zusätzlich in EAS setzen: `SENTRY_ORG=gearshack` und `SENTRY_PROJECT=gearshack-ios` (Umgebungsvariablen; `SENTRY_URL` steht standardmäßig auf die EU-Region `https://de.sentry.io/`) sowie `SENTRY_AUTH_TOKEN` (**Geheimnis**, nur EAS, nie im Repo). Ohne `SENTRY_ORG`/`SENTRY_PROJECT` wird der Upload-Schritt gar nicht in das Xcode-Projekt aufgenommen.
 4. Datensparsamkeit (Entscheidung für den Datenschutz, bitte gegenlesen): keine personenbezogenen Standarddaten, keine Bildschirmfotos, kein Nutzerbezug am Ereignis, keine Konsolenausgaben, Netzwerkadressen ohne Abfrageteil, keine Leistungsmessung. In Sentry zusätzlich „Prevent Storing of IP Addresses“ einschalten (Projekteinstellungen > Security & Privacy).

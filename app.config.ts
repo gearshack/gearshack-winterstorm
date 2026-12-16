@@ -18,9 +18,12 @@ const PHOTOS_PERMISSION = 'Gearshack accesses your photos so you can add picture
  * Umgebungsvariablen gesetzt sind (EAS); das Geheimnis SENTRY_AUTH_TOKEN liegt nur in EAS, nie im Repo.
  * Ohne diese Werte läuft der Build unverändert und ohne Upload.
  */
+/** Sentry-Organisation `gearshack` liegt in der EU-Region (Standard wäre sentry.io). Per Umgebungsvariable `SENTRY_URL` überschreibbar. */
+const SENTRY_URL = 'https://de.sentry.io/';
+
 const sentryUpload =
   process.env.SENTRY_ORG && process.env.SENTRY_PROJECT
-    ? ([['@sentry/react-native/expo', { organization: process.env.SENTRY_ORG, project: process.env.SENTRY_PROJECT }]] as ExpoConfig['plugins'] & unknown[])
+    ? ([['@sentry/react-native/expo', { organization: process.env.SENTRY_ORG, project: process.env.SENTRY_PROJECT, url: process.env.SENTRY_URL ?? SENTRY_URL }]] as ExpoConfig['plugins'] & unknown[])
     : [];
 
 const config: ExpoConfig = {
